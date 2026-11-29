@@ -1,35 +1,935 @@
--- Banlı cihazlar
-create table if not exists public.banned_users (
-  id uuid primary key default gen_random_uuid(),
-  device_id text not null unique,
-  reason text,
-  created_at timestamptz not null default now()
-);
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F1">
+<title>Kapış – Oyna & Sohbet Et</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['Roboto', 'system-ui', 'sans-serif'] },
+    colors: {
+      bg:'#FBF7F1', surf:'#FFFCF8', surf2:'#F5EFE6', surf3:'#EDE5D8',
+      ink:'#1F1B16', mute:'#6F6A60',
+      pri:'#5560B0', pric:'#E1E3FF', onpric:'#12185E',
+      sec:'#5E8467', secc:'#DCEBDD', onsecc:'#112B18',
+      ter:'#D9715E', terc:'#FFDFD8', onterc:'#4A140A',
+      err:'#BA3B3B', errc:'#FFDAD6'
+    },
+    boxShadow: {
+      e1:'0 1px 2px rgba(60,50,30,.10),0 1px 3px 1px rgba(60,50,30,.08)',
+      e2:'0 1px 2px rgba(60,50,30,.12),0 2px 6px 2px rgba(60,50,30,.08)',
+      e3:'0 4px 8px 3px rgba(60,50,30,.10),0 1px 3px rgba(60,50,30,.12)'
+    }
+  } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;-webkit-tap-highlight-color:transparent}
+  body{overscroll-behavior:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:3rem;padding:0 1.25rem;border-radius:9999px;font-weight:500;font-size:15px;transition:transform .12s,box-shadow .2s,background .2s;user-select:none;cursor:pointer;border:0}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.5;pointer-events:none}
+  .btn-fill{background:#5560B0;color:#fff;box-shadow:0 1px 3px rgba(60,50,30,.2)}
+  .btn-tonal{background:#E1E3FF;color:#12185E}
+  .btn-soft{background:#EDE5D8;color:#1F1B16}
+  .btn-err{background:#BA3B3B;color:#fff}
+  .btn-sec{background:#DCEBDD;color:#112B18}
+  .btn-sm{height:2.25rem;padding:0 .9rem;font-size:13px}
+  .card{background:#FFFCF8;border-radius:1.75rem;box-shadow:0 1px 2px rgba(60,50,30,.10),0 1px 3px 1px rgba(60,50,30,.08)}
+  .gbtn{background:#FFFCF8;border-radius:1.5rem;box-shadow:0 1px 2px rgba(60,50,30,.12),0 2px 6px 2px rgba(60,50,30,.08);transition:transform .12s,background .2s;cursor:pointer;border:0}
+  .gbtn:active{transform:scale(.95)}
+  .gbtn:disabled{opacity:.45;pointer-events:none}
+  .roll{animation:roll .5s ease}
+  @keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+  .ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #5560B0;opacity:0;animation:pulse 2.4s ease-out infinite}
+  .ring:nth-child(2){animation-delay:.8s}.ring:nth-child(3){animation-delay:1.6s}
+  @keyframes pulse{0%{transform:scale(.35);opacity:.5}100%{transform:scale(1.15);opacity:0}}
+  .shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .slide-in{animation:slideIn .28s ease-out}
+  @keyframes slideIn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+  .sheet-in{animation:sheetIn .28s ease-out}
+  @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+  .pop{animation:pop .3s ease-out}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+  .dots span{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:9999px;background:#5560B0;animation:dot 1.2s infinite}
+  .dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+  @keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+  .safe-b{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}
+  input,button{font-family:inherit}
+  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#D9D0C2;border-radius:9px}
+  input[type=range]{accent-color:#5560B0}
+</style>
+</head>
+<body class="bg-surf3 font-sans text-ink">
+<div id="app" class="relative mx-auto max-w-md w-full overflow-hidden bg-bg sm:shadow-e3" style="height:100dvh">
 
--- Şikayetler
-create table if not exists public.reports (
-  id uuid primary key default gen_random_uuid(),
-  reported_device_id text not null,
-  reported_name text,
-  reporter_device_id text,
-  reason text not null,
-  messages jsonb not null default '[]'::jsonb,
-  created_at timestamptz not null default now()
-);
+  <!-- BAN -->
+  <section id="scr-ban" class="screen hidden absolute inset-0 flex-col items-center justify-center p-6">
+    <div class="card p-8 text-center w-full pop">
+      <div class="w-20 h-20 mx-auto rounded-full bg-errc flex items-center justify-center text-4xl">🚫</div>
+      <h1 class="text-2xl font-bold mt-5">Erişim kısıtlandı</h1>
+      <p class="text-mute mt-3 leading-relaxed">Topluluk kurallarını ihlal ettiğiniz için erişiminiz kısıtlandı.</p>
+      <p class="text-[11px] text-mute mt-6 break-all">Cihaz kimliği: <span id="banDev"></span></p>
+    </div>
+  </section>
 
-create index if not exists reports_created_idx on public.reports (created_at desc);
+  <!-- LOGIN -->
+  <section id="scr-login" class="screen hidden absolute inset-0 flex-col overflow-y-auto px-5 py-8">
+    <div class="m-auto w-full">
+      <div class="text-center mb-6">
+        <div class="w-20 h-20 mx-auto rounded-[28px] bg-pric flex items-center justify-center text-4xl shadow-e1">🎮</div>
+        <h1 class="mt-4 text-3xl font-bold">Kapış</h1>
+        <p class="text-mute mt-1">Biriyle mini oyunda kapış, sonra sohbet et.</p>
+      </div>
+      <div class="card p-5">
+        <label class="text-sm font-medium text-mute">Takma adın</label>
+        <div class="mt-2 flex items-center gap-2">
+          <input id="nick" maxlength="16" autocomplete="off" placeholder="Bir isim yaz…" class="flex-1 min-w-0 h-14 rounded-2xl bg-surf2 px-4 text-lg outline-none focus:ring-2 focus:ring-pri/50">
+          <button id="dice" title="Rastgele isim" class="shrink-0 w-14 h-14 rounded-2xl bg-terc text-2xl shadow-e1 active:scale-95 transition border-0 cursor-pointer">🎲</button>
+        </div>
+        <button id="btnFind" class="btn btn-fill w-full mt-4 h-14 text-base">🔍 Eşleşme Bul</button>
+        <p class="text-xs text-mute text-center mt-3">Kayıt gerekmez. Sadece bir takma ad yeterli.</p>
+      </div>
+      <div id="gameChips" class="flex flex-wrap justify-center gap-2 mt-5"></div>
+    </div>
+  </section>
 
--- Satır seviyesi güvenlik
-alter table public.banned_users enable row level security;
-alter table public.reports enable row level security;
+  <!-- SEARCH -->
+  <section id="scr-search" class="screen hidden absolute inset-0 flex-col items-center justify-center px-6 text-center">
+    <div id="sRadar" class="relative w-48 h-48 flex items-center justify-center">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div id="sIcon" class="relative w-24 h-24 rounded-full bg-pric flex items-center justify-center text-4xl shadow-e2">🔍</div>
+    </div>
+    <h2 id="sTitle" class="text-2xl font-bold mt-6">Rakip aranıyor…</h2>
+    <p id="sSub" class="text-mute mt-1">Birazdan biri katılabilir</p>
+    <p id="sCount" class="text-xs text-mute mt-2"></p>
+    <div id="sBotBox" class="hidden card p-4 mt-6 w-full pop">
+      <p class="text-sm text-mute">Şu an kimse yok gibi. Uygulamayı test etmek için botla oynayabilirsin.</p>
+      <button id="btnBot" class="btn btn-sec w-full mt-3">🤖 Yapay Zeka (Bot) ile Eşleş</button>
+    </div>
+    <button id="sCancel" class="btn btn-soft mt-6">Vazgeç</button>
+  </section>
 
--- banned_users: ban kontrolü (select), admin işlemleri (insert/update/delete)
-create policy "banned_select" on public.banned_users for select to anon using (true);
-create policy "banned_insert" on public.banned_users for insert to anon with check (true);
-create policy "banned_update" on public.banned_users for update to anon using (true) with check (true);
-create policy "banned_delete" on public.banned_users for delete to anon using (true);
+  <!-- GAME -->
+  <section id="scr-game" class="screen hidden absolute inset-0 flex-col">
+    <div class="px-4 pt-4 pb-3 flex items-center gap-3 shrink-0">
+      <div id="gIcon" class="w-12 h-12 rounded-2xl bg-pric flex items-center justify-center text-2xl"></div>
+      <div class="min-w-0">
+        <div id="gTitle" class="font-bold text-lg leading-tight truncate"></div>
+        <div class="text-xs text-mute truncate"><span id="gMe"></span> <span class="mx-1">vs</span> <span id="gOpp"></span></div>
+      </div>
+    </div>
+    <div id="gameBody" class="flex-1 overflow-y-auto px-5 pb-6 flex flex-col items-center justify-center"></div>
+    <div id="gResult" class="hidden absolute inset-0 z-30 bg-bg/80 backdrop-blur-sm flex items-center justify-center p-6">
+      <div class="card p-8 text-center w-full pop shadow-e3">
+        <div id="grEmoji" class="text-6xl"></div>
+        <div id="grTitle" class="text-2xl font-bold mt-3"></div>
+        <div id="grSub" class="text-mute mt-1 text-sm"></div>
+      </div>
+    </div>
+  </section>
 
--- reports: kullanıcı şikayet eder (insert), admin okur/siler
-create policy "reports_insert" on public.reports for insert to anon with check (true);
-create policy "reports_select" on public.reports for select to anon using (true);
-create policy "reports_delete" on public.reports for delete to anon using (true);
+  <!-- TOPIC -->
+  <section id="scr-topic" class="screen hidden absolute inset-0 flex-col overflow-y-auto px-5 py-8">
+    <div id="tPick" class="hidden m-auto w-full">
+      <div class="text-center mb-5">
+        <div class="text-5xl">🏆</div>
+        <h2 class="text-2xl font-bold mt-3">Kazandın!</h2>
+        <p class="text-mute mt-1">Sohbeti başlatacak bir soru kartı seç</p>
+      </div>
+      <div id="tCards" class="flex flex-col gap-3"></div>
+    </div>
+    <div id="tWait" class="hidden m-auto text-center">
+      <div class="text-5xl">💭</div>
+      <h2 class="text-xl font-bold mt-4">Rakibin sohbet konusunu seçiyor…</h2>
+      <div class="dots mt-4"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="scr-chat" class="screen hidden absolute inset-0 flex-col">
+    <div class="bg-surf shadow-e1 px-3 pt-3 pb-3 shrink-0 z-10">
+      <div class="flex items-center gap-3 px-1">
+        <div id="chAvatar" class="w-11 h-11 rounded-full bg-secc text-onsecc font-bold text-lg flex items-center justify-center"></div>
+        <div class="min-w-0 flex-1">
+          <div id="chName" class="font-bold truncate"></div>
+          <div id="chatStatus" class="text-xs text-sec">çevrimiçi</div>
+        </div>
+      </div>
+      <div class="flex gap-2 mt-3">
+        <button id="btnGames" class="btn btn-tonal btn-sm flex-1 px-2">🎮 Oyunlar</button>
+        <button id="btnNew" class="btn btn-soft btn-sm flex-1 px-2">🔄 Yeni Eşleşme</button>
+        <button id="btnReport" class="btn btn-sm flex-1 px-2" style="background:#FFDAD6;color:#7A1D1D">🚩 Şikayet Et</button>
+      </div>
+    </div>
+    <div id="pin" class="hidden mx-3 mt-3 rounded-2xl bg-terc text-onterc px-4 py-3 shadow-e1 shrink-0">
+      <div class="text-[11px] font-medium uppercase tracking-wide opacity-70">📌 Sohbet konusu</div>
+      <div id="pinTxt" class="font-medium mt-0.5 leading-snug"></div>
+    </div>
+    <div id="msgs" class="flex-1 overflow-y-auto px-3 py-3 flex flex-col gap-2"></div>
+    <form id="chatForm" class="shrink-0 px-3 pt-2 safe-b flex items-center gap-2 bg-bg">
+      <input id="chatInput" maxlength="300" autocomplete="off" placeholder="Mesaj yaz…" class="flex-1 min-w-0 h-12 rounded-full bg-surf shadow-e1 px-5 outline-none focus:ring-2 focus:ring-pri/40">
+      <button id="chatSend" type="submit" class="shrink-0 w-12 h-12 rounded-full bg-pri text-white flex items-center justify-center shadow-e2 border-0 cursor-pointer active:scale-95 transition">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="scr-admin" class="screen hidden absolute inset-0 flex-col overflow-y-auto">
+    <div id="admLogin" class="hidden m-auto w-full p-6">
+      <div class="card p-6 text-center">
+        <div class="text-4xl">🔐</div>
+        <h2 class="text-xl font-bold mt-3">Yönetim Paneli</h2>
+        <input id="admPass" type="password" placeholder="Şifre" class="mt-4 w-full h-12 rounded-2xl bg-surf2 px-4 outline-none focus:ring-2 focus:ring-pri/50">
+        <button id="admEnter" class="btn btn-fill w-full mt-3">Giriş</button>
+        <p id="admErr" class="text-err text-sm mt-2 hidden">Şifre hatalı</p>
+        <button id="admBack1" class="btn btn-soft btn-sm mt-4">← Siteye dön</button>
+      </div>
+    </div>
+    <div id="admPanel" class="hidden p-4">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold">🛡️ Yönetim</h2>
+        <div class="flex gap-2">
+          <button id="admRefresh" class="btn btn-tonal btn-sm">Yenile</button>
+          <button id="admLogout" class="btn btn-soft btn-sm">Çıkış</button>
+        </div>
+      </div>
+      <div id="admMsg" class="hidden mb-3 rounded-2xl bg-errc text-err text-sm p-3"></div>
+      <h3 class="font-bold text-mute text-sm uppercase tracking-wide mb-2">Şikayetler</h3>
+      <div id="admReports" class="flex flex-col gap-3"></div>
+      <h3 class="font-bold text-mute text-sm uppercase tracking-wide mt-8 mb-2">Banlı Kullanıcılar</h3>
+      <div id="admBans" class="flex flex-col gap-2 pb-10"></div>
+    </div>
+  </section>
+
+  <!-- OVERLAYS -->
+  <div id="invBanner" class="hidden absolute top-3 inset-x-3 z-40 card shadow-e3 p-4 slide-in">
+    <div class="flex gap-3 items-center">
+      <div id="invIcon" class="w-12 h-12 rounded-2xl bg-secc text-2xl flex items-center justify-center shrink-0"></div>
+      <div id="invTxt" class="flex-1 text-sm leading-snug"></div>
+    </div>
+    <div class="flex gap-2 mt-3">
+      <button id="invNo" class="btn btn-soft btn-sm flex-1">Reddet</button>
+      <button id="invYes" class="btn btn-fill btn-sm flex-1">Kabul Et</button>
+    </div>
+  </div>
+
+  <div id="sheetGames" class="hidden absolute inset-0 z-40 bg-black/40 flex items-end">
+    <div class="sheet-in w-full bg-bg rounded-t-[28px] p-4 safe-b max-h-[85%] overflow-y-auto">
+      <div class="w-10 h-1 rounded-full bg-surf3 mx-auto mb-3"></div>
+      <div class="font-bold text-lg px-1">Oyun daveti gönder</div>
+      <div class="text-sm text-mute px-1 mb-3">Rakibin kabul ederse sohbet duraklar ve oyun başlar.</div>
+      <div id="sheetList" class="flex flex-col gap-2"></div>
+      <button id="sheetClose" class="btn btn-soft w-full mt-3">Kapat</button>
+    </div>
+  </div>
+
+  <div id="modalReport" class="hidden absolute inset-0 z-40 bg-black/40 flex items-center justify-center p-5">
+    <div class="card p-5 w-full pop shadow-e3">
+      <div class="font-bold text-lg">Kullanıcıyı şikayet et</div>
+      <div class="text-sm text-mute mt-1">Sebep seç. Son mesajlar yöneticilere iletilir.</div>
+      <div id="reasons" class="flex flex-col gap-2 mt-4"></div>
+      <div class="flex gap-2 mt-4">
+        <button id="repNo" class="btn btn-soft flex-1">İptal</button>
+        <button id="repYes" class="btn btn-err flex-1">Şikayet Et</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalConfirm" class="hidden absolute inset-0 z-50 bg-black/40 flex items-center justify-center p-5">
+    <div class="card p-5 w-full pop shadow-e3">
+      <div id="cfTitle" class="font-bold text-lg"></div>
+      <div id="cfText" class="text-sm text-mute mt-1"></div>
+      <div class="flex gap-2 mt-4">
+        <button id="cfNo" class="btn btn-soft flex-1">Vazgeç</button>
+        <button id="cfOk" class="btn btn-fill flex-1">Evet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden absolute bottom-24 inset-x-0 z-50 flex justify-center px-6 pointer-events-none">
+    <div id="toastTxt" class="bg-ink text-white text-sm rounded-2xl px-4 py-3 shadow-e3 pop max-w-full"></div>
+  </div>
+</div>
+
+<script>
+/* ================= AYARLAR ================= */
+const SUPABASE_URL = 'https://fdxsoihfrigedunqdjbz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3prGi4crSQVTn4XNd9IEEw_YhI_-OuS';
+const ADMIN_PASSWORD = 'admin1234';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ================= YARDIMCILAR ================= */
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = rnd(0, i); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function runBar(el, ms) { if (!el) return; el.style.transition = 'none'; el.style.width = '100%'; void el.offsetWidth; el.style.transition = 'width ' + ms + 'ms linear'; el.style.width = '0%'; }
+let toastT;
+function toast(m) { $('toastTxt').textContent = m; $('toast').classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.add('hidden'), 2600); }
+function askConfirm(title, text, ok) {
+  return new Promise(res => {
+    $('cfTitle').textContent = title; $('cfText').textContent = text; $('cfOk').textContent = ok || 'Evet';
+    $('modalConfirm').classList.remove('hidden');
+    const close = v => { $('modalConfirm').classList.add('hidden'); res(v); };
+    $('cfOk').onclick = () => close(true); $('cfNo').onclick = () => close(false);
+  });
+}
+const SCREENS = ['scr-ban', 'scr-login', 'scr-search', 'scr-game', 'scr-topic', 'scr-chat', 'scr-admin'];
+function show(id) { SCREENS.forEach(s => { const e = $(s), on = s === id; e.classList.toggle('hidden', !on); e.classList.toggle('flex', on); }); }
+
+function getDeviceId() {
+  let id = null;
+  try { id = localStorage.getItem('device_id'); } catch (e) {}
+  if (!id) {
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'd-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem('device_id', id); } catch (e) {}
+  }
+  return id;
+}
+const DEVICE_ID = getDeviceId();
+const SESSION_ID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+/* ================= VERİ ================= */
+const NAMES = ['Emre','Zeynep','Mert','Elif','Can','Selin','Kerem','İrem','Burak','Defne','Kaan','Yağmur','Deniz','Melis','Arda','Naz','Ece','Berk','Ayşe','Ahmet','Cem','Gizem','Onur','Buse','Efe','Ada','Eren','Ceren','Baran','Derya','Tolga','Sena','Yiğit','Pelin','Umut','Aslı','Batuhan','Merve','Ozan','Dilara','Barış','Hande','Serkan','Ebru'];
+const TOPICS = [
+  'Hayatında aldığın en riskli karar neydi?','Görünmez olsan ilk ne yapardın?','Şu an dünyanın herhangi bir yerinde olsan nereyi seçerdin?',
+  'Çocukken en büyük hayalin neydi?','Bir günlüğüne herhangi biriyle yer değiştirebilsen kim olurdu?','En son ne zaman kahkaha atarak güldün?',
+  'Unutamadığın bir yolculuk anın var mı?','Zaman makinen olsa geçmişe mi geleceğe mi giderdin?','Bir süper gücün olsa ne olmasını isterdin?',
+  'Ömür boyu tek bir yemek yiyebilsen hangisi olurdu?','Sana en çok ilham veren kişi kim?','Sabah insanı mısın, gece kuşu mu?',
+  'En sevdiğin dizi ya da film hangisi, neden?','Bir yıl her şey bedava olsa ilk neyi alırdın?','Aldığın en iyi tavsiye neydi?',
+  'Bir beceriyi anında öğrenebilsen hangisi olurdu?','Issız bir adaya sadece üç şey götürebilsen ne götürürdün?','Yaşadığın en garip tesadüf neydi?'
+];
+const REPLIES = ['Haha evet, ben de öyle düşünüyordum 😄','Ooo ilginç, biraz daha anlatsana!','Valla bunu hiç düşünmemiştim','Aynen, çok doğru bir nokta','Peki sen ne yapardın?','😂😂 çok iyi','Bence de kesinlikle','Hmm, bunu biraz düşünmem lazım','Bir oyun oynayalım mı? Üstteki 🎮 butonuna bas ;)','Çok güzel, devam et dinliyorum'];
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const winLine = b => LINES.find(l => b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) || null;
+const GKEYS = ['rps', 'reflex', 'guess', 'math', 'xox'];
+
+/* ================= DURUM ================= */
+const S = { name:'', opp:null, bot:false, room:null, channel:null, lobby:null, leader:false, msgs:[], topic:null, phase:'login',
+  game:null, pendingInvite:null, sentInvite:null, oppLeft:false, matched:false, roomReady:false, botTimer:null, joinTimer:null, invTimer:null, sentTimer:null, ending:false };
+
+/* ================= AĞ KATMANI ================= */
+function send(t, d) {
+  if (S.bot) { Bot.recv(t, d); return Promise.resolve(); }
+  if (S.channel) { try { return S.channel.send({ type:'broadcast', event:'m', payload:{ t, d } }).catch(() => {}); } catch (e) {} }
+  return Promise.resolve();
+}
+function onNet(t, d) {
+  d = d || {};
+  switch (t) {
+    case 'gs': launchGame(d.g, d.seed, false, d.ctx); break;
+    case 'gm': if (S.game && !S.game.done && S.game.key === d.g) S.game.inst.onMsg(d.d); break;
+    case 'chat': addMsg(false, d.text); break;
+    case 'inv': onInvite(d.g); break;
+    case 'invr': onInviteReply(d); break;
+    case 'tp': if (!S.topic) setTopic(d.q); break;
+    case 'bye': oppGone(); break;
+  }
+}
+
+/* ================= BOT ================= */
+const Bot = {
+  token: 0, cur: null, xb: null, ct: null,
+  recv(t, d) {
+    if (t === 'chat') this.chat();
+    else if (t === 'inv') setTimeout(() => { if (!S.bot) return; onNet('invr', { g: d.g, ok: Math.random() < 0.85 }); }, 1200 + Math.random() * 1200);
+    else if (t === 'gs') this.gameStart(d);
+    else if (t === 'gm') this.gameMsg(d);
+  },
+  chat() {
+    clearTimeout(this.ct); $('chatStatus').textContent = 'yazıyor…';
+    this.ct = setTimeout(() => { if (!S.bot) return; $('chatStatus').textContent = 'çevrimiçi'; onNet('chat', { text: pick(REPLIES) }); }, 1200 + Math.random() * 1800);
+  },
+  emit(tk, g, d) { if (!S.bot || this.token !== tk || !S.game || S.game.key !== g) return; onNet('gm', { g, d }); },
+  gameStart(d) {
+    this.token++; const tk = this.token, g = d.g, rng = mulberry32(d.seed);
+    this.cur = { g, tk, sent: false };
+    if (g === 'reflex') { const delay = 2000 + Math.floor(rng() * 3000), rt = rnd(260, 620); setTimeout(() => { if (this.cur && !this.cur.sent) { this.cur.sent = true; this.emit(tk, 'reflex', { rt }); } }, delay + rt); }
+    if (g === 'guess') setTimeout(() => this.emit(tk, 'guess', { n: rnd(1, 50) }), rnd(2500, 5500));
+    if (g === 'math') { const t = rnd(3500, 8000); setTimeout(() => this.emit(tk, 'math', { t }), t); }
+    if (g === 'xox') this.xb = Array(9).fill('');
+  },
+  gameMsg(m) {
+    const c = this.cur; if (!c || c.tk !== this.token) return;
+    const tk = c.tk, g = m.g, d = m.d;
+    if (g === 'rps') setTimeout(() => this.emit(tk, 'rps', { r: d.r, c: rnd(0, 2) }), 500 + Math.random() * 700);
+    if (g === 'reflex' && d.rt === -1 && !c.sent) { c.sent = true; this.emit(tk, 'reflex', { rt: 9999 }); }
+    if (g === 'xox') {
+      const b = this.xb; b[d.c] = 'X';
+      if (winLine(b) || b.every(Boolean)) return;
+      setTimeout(() => { if (this.token !== tk) return; const mv = this.move(b); b[mv] = 'O'; this.emit(tk, 'xox', { c: mv }); }, 600 + Math.random() * 600);
+    }
+  },
+  move(b) {
+    if (Math.random() > 0.25) {
+      for (const mk of ['O', 'X']) for (const l of LINES) {
+        const cnt = l.filter(i => b[i] === mk).length, em = l.filter(i => !b[i]);
+        if (cnt === 2 && em.length === 1) return em[0];
+      }
+      if (!b[4]) return 4;
+    }
+    return pick(b.map((v, i) => v ? -1 : i).filter(i => i >= 0));
+  }
+};
+
+/* ================= BAN KONTROLÜ & AÇILIŞ ================= */
+async function checkBan() {
+  try {
+    const { data, error } = await sb.from('banned_users').select('device_id').eq('device_id', DEVICE_ID).maybeSingle();
+    if (error) { console.warn('Ban kontrolü yapılamadı:', error.message); return false; }
+    return !!data;
+  } catch (e) { return false; }
+}
+function isAdminRoute() { return location.hash.toLowerCase().startsWith('#admin') || /\/admin\/?$/i.test(location.pathname); }
+async function boot() {
+  if (isAdminRoute()) { showAdmin(); return; }
+  const banned = await checkBan();
+  if (banned) { $('banDev').textContent = DEVICE_ID; show('scr-ban'); return; }
+  let saved = ''; try { saved = localStorage.getItem('nick') || ''; } catch (e) {}
+  $('nick').value = saved || pick(NAMES);
+  show('scr-login');
+}
+window.addEventListener('hashchange', () => { if (isAdminRoute()) showAdmin(); else location.reload(); });
+window.addEventListener('pagehide', () => { try { sb.removeAllChannels(); } catch (e) {} });
+
+/* ================= GİRİŞ ================= */
+const GAMES = {
+  rps:    { name:'Taş • Kâğıt • Makas', icon:'✂️', desc:'3 turluk hızlı kapışma' },
+  reflex: { name:'Hızlı Refleks',       icon:'⚡', desc:'Yeşile dönünce ilk basan kazanır' },
+  guess:  { name:'Sayı Tahmin Düellosu',icon:'🎯', desc:'1-50 arası gizli sayıya en yakın olan kazanır' },
+  math:   { name:'Hızlı Matematik',     icon:'🧮', desc:'İşlemi ilk doğru bilen kazanır' },
+  xox:    { name:'XOX',                 icon:'⭕', desc:'Klasik 3x3, hızlı tur' }
+};
+$('gameChips').innerHTML = GKEYS.map(k => `<span class="text-xs bg-surf rounded-full px-3 py-1.5 shadow-e1">${GAMES[k].icon} ${GAMES[k].name}</span>`).join('');
+$('dice').onclick = () => {
+  const d = $('dice'); d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
+  let n; do { n = pick(NAMES); } while (n === $('nick').value && NAMES.length > 1);
+  $('nick').value = n;
+};
+$('btnFind').onclick = () => {
+  const n = $('nick').value.trim();
+  if (n.length < 2) { toast('Lütfen en az 2 harfli bir isim yaz ya da 🎲 e bas'); return; }
+  S.name = n; try { localStorage.setItem('nick', n); } catch (e) {}
+  startSearch();
+};
+$('nick').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnFind').click(); });
+
+/* ================= EŞLEŞME ================= */
+function resetSearchUi() {
+  $('sTitle').textContent = 'Rakip aranıyor…'; $('sSub').textContent = 'Birazdan biri katılabilir';
+  $('sIcon').textContent = '🔍'; $('sBotBox').classList.add('hidden'); $('sCancel').classList.remove('hidden'); $('sCount').textContent = '';
+  $('sRadar').classList.remove('hidden');
+}
+function resetSession() {
+  S.opp = null; S.bot = false; S.room = null; S.msgs = []; S.topic = null; S.game = null; S.pendingInvite = null; S.sentInvite = null;
+  S.oppLeft = false; S.matched = false; S.roomReady = false; S.ending = false; S.phase = 'search';
+  Bot.token++; clearTimeout(S.joinTimer); clearTimeout(S.invTimer); clearTimeout(S.sentTimer);
+  $('invBanner').classList.add('hidden'); $('sheetGames').classList.add('hidden'); $('gResult').classList.add('hidden');
+  $('pin').classList.add('hidden'); $('msgs').innerHTML = ''; $('chatInput').disabled = false; $('chatInput').placeholder = 'Mesaj yaz…'; $('chatInput').value = '';
+  $('chatStatus').textContent = 'çevrimiçi';
+}
+function leaveLobby() { if (S.lobby) { try { sb.removeChannel(S.lobby); } catch (e) {} S.lobby = null; } clearTimeout(S.botTimer); }
+async function leaveRoom(notify) {
+  const ch = S.channel; S.channel = null;
+  if (ch) { try { if (notify && !S.bot) await ch.send({ type:'broadcast', event:'m', payload:{ t:'bye', d:{} } }); } catch (e) {} try { sb.removeChannel(ch); } catch (e) {} }
+}
+function startSearch() {
+  resetSession(); resetSearchUi(); show('scr-search');
+  const ts = Date.now();
+  S.lobby = sb.channel('lobby-kapis-v1', { config: { presence: { key: SESSION_ID } } });
+  S.lobby.on('presence', { event: 'sync' }, onLobbySync).subscribe(async st => {
+    if (st === 'SUBSCRIBED') { try { await S.lobby.track({ name: S.name, device: DEVICE_ID, ts, sid: SESSION_ID }); } catch (e) {} }
+    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { $('sSub').textContent = 'Bağlantı kurulamadı. Botla devam edebilirsin.'; $('sBotBox').classList.remove('hidden'); }
+  });
+  S.botTimer = setTimeout(() => { if (S.phase === 'search' && !S.matched) $('sBotBox').classList.remove('hidden'); }, 5000);
+}
+function onLobbySync() {
+  if (S.matched || !S.lobby) return;
+  const st = S.lobby.presenceState(), list = [];
+  for (const k in st) { const m = st[k][0]; if (m && m.sid) list.push(m); }
+  $('sCount').textContent = list.length > 1 ? (list.length + ' kişi aranıyor') : '';
+  list.sort((a, b) => (a.ts - b.ts) || (a.sid < b.sid ? -1 : 1));
+  const i = list.findIndex(m => m.sid === SESSION_ID); if (i < 0) return;
+  const p = list[i % 2 === 0 ? i + 1 : i - 1]; if (!p) return;
+  S.matched = true;
+  enterRoom(p, 'r-' + [SESSION_ID, p.sid].sort().join('-'));
+}
+function showMatched() {
+  $('sTitle').textContent = 'Rakip bulundu! 🎉'; $('sSub').textContent = S.opp.name + ' ile eşleştin'; $('sIcon').textContent = '🤝';
+  $('sBotBox').classList.add('hidden'); $('sCancel').classList.add('hidden'); $('sCount').textContent = '';
+}
+function enterRoom(p, roomId) {
+  leaveLobby();
+  S.opp = { name: p.name, device: p.device, sid: p.sid }; S.room = roomId; S.leader = SESSION_ID < p.sid; S.roomReady = false;
+  showMatched();
+  const ch = sb.channel(roomId, { config: { broadcast: { self: false }, presence: { key: SESSION_ID } } });
+  S.channel = ch;
+  ch.on('broadcast', { event: 'm' }, ({ payload }) => onNet(payload.t, payload.d))
+    .on('presence', { event: 'sync' }, onRoomSync)
+    .on('presence', { event: 'leave' }, () => { if (S.roomReady && !S.bot && !S.ending) oppGone(); })
+    .subscribe(async st => { if (st === 'SUBSCRIBED') { try { await ch.track({ sid: SESSION_ID }); } catch (e) {} } });
+  S.joinTimer = setTimeout(async () => { if (!S.roomReady) { await leaveRoom(false); startSearch(); } }, 8000);
+}
+function onRoomSync() {
+  if (S.roomReady || !S.channel) return;
+  if (Object.keys(S.channel.presenceState()).length >= 2) { S.roomReady = true; clearTimeout(S.joinTimer); beginMatch(); }
+}
+function beginMatch() {
+  S.phase = 'game';
+  if (S.leader) setTimeout(() => {
+    if (S.oppLeft || S.game) return;
+    const g = pick(GKEYS), seed = rnd(1, 1e9);
+    send('gs', { g, seed, ctx: 'match' }); launchGame(g, seed, true, 'match');
+  }, 1400);
+}
+$('btnBot').onclick = () => {
+  leaveLobby(); S.matched = true; S.bot = true; S.leader = true; S.roomReady = true;
+  S.opp = { name: pick(NAMES), device: 'bot', sid: 'bot' };
+  showMatched(); beginMatch();
+};
+$('sCancel').onclick = () => { leaveLobby(); resetSession(); S.phase = 'login'; show('scr-login'); };
+
+/* ================= OYUN YÖNETİCİSİ ================= */
+function launchGame(key, seed, leader, from) {
+  if (!GAMES[key]) return;
+  if (S.game) S.game.ctx.timers.forEach(clearTimeout);
+  $('invBanner').classList.add('hidden'); $('sheetGames').classList.add('hidden'); $('gResult').classList.add('hidden');
+  S.phase = 'game'; show('scr-game');
+  $('gTitle').textContent = GAMES[key].name; $('gIcon').textContent = GAMES[key].icon;
+  $('gMe').textContent = S.name; $('gOpp').textContent = S.opp.name;
+  const body = $('gameBody'); body.innerHTML = '';
+  const ctx = {
+    seed, rng: mulberry32(seed), leader, body, timers: [], q: s => body.querySelector(s),
+    send: d => send('gm', { g: key, d }),
+    finish: r => finishGame(key, r),
+    after(ms, f) { const t = setTimeout(f, ms); ctx.timers.push(t); return t; }
+  };
+  S.game = { key, ctx, from, done: false, inst: null };
+  S.game.inst = GCREATE[key](ctx);
+}
+function finishGame(key, res) {
+  const g = S.game; if (!g || g.key !== key || g.done) return;
+  g.done = true; g.ctx.timers.forEach(clearTimeout); Bot.token++;
+  const info = {
+    win:  ['🏆', 'Kazandın!', g.from === 'match' ? 'Sohbet sorusunu sen seçeceksin' : 'Harika oynadın'],
+    lose: ['😅', 'Kaybettin', g.from === 'match' ? 'Rakibin sohbet konusunu seçecek' : 'Bir dahaki sefere!'],
+    draw: ['🤝', 'Berabere', g.from === 'match' ? 'Yeni bir oyun başlıyor…' : 'Ne yakın mücadele!']
+  }[res];
+  $('grEmoji').textContent = info[0]; $('grTitle').textContent = info[1]; $('grSub').textContent = info[2];
+  $('gResult').classList.remove('hidden');
+  setTimeout(() => {
+    $('gResult').classList.add('hidden');
+    if (S.game === g) S.game = null;
+    afterGame(res, g.from, key);
+  }, 2300);
+}
+function afterGame(res, from, key) {
+  if (S.oppLeft || S.ending) return;
+  if (from === 'match') {
+    if (res === 'draw') {
+      if (S.leader) { const g = pick(GKEYS), seed = rnd(1, 1e9); send('gs', { g, seed, ctx:'match' }); launchGame(g, seed, true, 'match'); }
+      else { $('gameBody').innerHTML = '<div class="text-center text-mute"><div class="dots"><span></span><span></span><span></span></div><div class="mt-3">Yeni oyun hazırlanıyor…</div></div>'; }
+      return;
+    }
+    if (res === 'win') showTopicPick(); else showTopicWait();
+  } else {
+    show('scr-chat'); S.phase = 'chat';
+    addSys(res === 'win' ? '🏆 ' + GAMES[key].name + ': Kazandın!' : res === 'lose' ? '😅 ' + GAMES[key].name + ': Rakip kazandı' : '🤝 ' + GAMES[key].name + ': Berabere');
+  }
+}
+
+/* ================= SOHBET KONUSU ================= */
+function showTopicPick() {
+  S.phase = 'topic'; show('scr-topic');
+  $('tPick').classList.remove('hidden'); $('tWait').classList.add('hidden');
+  const qs = shuffle(TOPICS).slice(0, 3), cols = ['bg-pric text-onpric', 'bg-secc text-onsecc', 'bg-terc text-onterc'];
+  $('tCards').innerHTML = qs.map((q, i) => `<button data-q="${esc(q)}" class="${cols[i]} text-left rounded-3xl p-5 text-[17px] font-medium leading-snug shadow-e1 border-0 cursor-pointer active:scale-[.98] transition pop">${esc(q)}</button>`).join('');
+  $('tCards').querySelectorAll('button').forEach(b => b.onclick = () => { const q = b.dataset.q; send('tp', { q }); setTopic(q); });
+}
+function showTopicWait() {
+  S.phase = 'topic'; show('scr-topic');
+  $('tPick').classList.add('hidden'); $('tWait').classList.remove('hidden');
+  if (S.bot) setTimeout(() => { if (S.bot && !S.topic && S.phase === 'topic') onNet('tp', { q: pick(TOPICS) }); }, 2200 + Math.random() * 1500);
+}
+function setTopic(q) {
+  S.topic = q; $('pinTxt').textContent = q; $('pin').classList.remove('hidden');
+  enterChat();
+}
+function enterChat() {
+  S.phase = 'chat'; show('scr-chat');
+  $('chName').textContent = S.opp.name; $('chAvatar').textContent = S.opp.name.charAt(0).toUpperCase();
+  addSys('Sohbet başladı. Buzları kırma zamanı! 👋');
+  if (S.bot) setTimeout(() => { if (S.bot && !S.oppLeft) onNet('chat', { text: 'Bu soruyu hiç düşünmemiştim 😄 Önce sen cevapla bakalım!' }); }, 3000);
+  setTimeout(() => $('chatInput').focus(), 100);
+}
+
+/* ================= SOHBET ================= */
+function addMsg(mine, text) { S.msgs.push({ mine, text, ts: Date.now() }); renderMsgs(); }
+function addSys(text) { S.msgs.push({ sys: true, text, ts: Date.now() }); renderMsgs(); }
+function renderMsgs() {
+  const el = $('msgs');
+  el.innerHTML = S.msgs.map(m => {
+    if (m.sys) return `<div class="text-center"><span class="inline-block text-xs bg-surf3 text-mute rounded-full px-3 py-1">${esc(m.text)}</span></div>`;
+    return `<div class="flex ${m.mine ? 'justify-end' : 'justify-start'}"><div class="max-w-[80%] px-4 py-2.5 text-[15px] leading-snug break-words ${m.mine ? 'bg-pri text-white rounded-3xl rounded-br-lg' : 'bg-surf text-ink shadow-e1 rounded-3xl rounded-bl-lg'}">${esc(m.text)}</div></div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+$('chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('chatInput').value.trim(); if (!t || S.oppLeft) return;
+  $('chatInput').value = ''; addMsg(true, t); send('chat', { text: t });
+});
+function oppGone() {
+  if (S.oppLeft || S.ending) return;
+  S.oppLeft = true;
+  if (S.game) { S.game.ctx.timers.forEach(clearTimeout); S.game = null; }
+  Bot.token++;
+  $('gResult').classList.add('hidden'); $('invBanner').classList.add('hidden'); $('sheetGames').classList.add('hidden');
+  S.pendingInvite = null; S.sentInvite = null;
+  if (!$('chName').textContent || S.phase !== 'chat') { $('chName').textContent = S.opp ? S.opp.name : ''; $('chAvatar').textContent = S.opp ? S.opp.name.charAt(0).toUpperCase() : '?'; }
+  S.phase = 'chat'; show('scr-chat');
+  $('chatStatus').textContent = 'ayrıldı'; $('chatInput').disabled = true; $('chatInput').placeholder = 'Rakip sohbetten ayrıldı';
+  addSys('Rakip sohbetten ayrıldı. "Yeni Eşleşme" ile devam edebilirsin.');
+}
+$('btnNew').onclick = async () => {
+  const ok = await askConfirm('Yeni eşleşme', 'Bu sohbetten ayrılıp yeni bir rakip aranacak.', 'Ayrıl');
+  if (!ok) return;
+  S.ending = true; await leaveRoom(true); startSearch();
+};
+
+/* ================= OYUN DAVETİ ================= */
+$('btnGames').onclick = () => {
+  if (S.oppLeft) { toast('Rakip ayrıldı'); return; }
+  $('sheetList').innerHTML = GKEYS.map(k => `<button data-g="${k}" class="flex items-center gap-3 text-left bg-surf rounded-2xl p-3 shadow-e1 border-0 cursor-pointer active:scale-[.98] transition"><div class="w-12 h-12 rounded-2xl bg-pric text-2xl flex items-center justify-center shrink-0">${GAMES[k].icon}</div><div class="min-w-0"><div class="font-medium">${GAMES[k].name}</div><div class="text-xs text-mute">${GAMES[k].desc}</div></div></button>`).join('');
+  $('sheetList').querySelectorAll('button').forEach(b => b.onclick = () => { $('sheetGames').classList.add('hidden'); sendInvite(b.dataset.g); });
+  $('sheetGames').classList.remove('hidden');
+};
+$('sheetClose').onclick = () => $('sheetGames').classList.add('hidden');
+$('sheetGames').addEventListener('click', e => { if (e.target === $('sheetGames')) $('sheetGames').classList.add('hidden'); });
+function sendInvite(g) {
+  if (S.sentInvite) { toast('Zaten bir davet gönderdin'); return; }
+  S.sentInvite = { g }; send('inv', { g }); addSys('🎮 Davet gönderildi: ' + GAMES[g].name);
+  clearTimeout(S.sentTimer);
+  S.sentTimer = setTimeout(() => { if (S.sentInvite && S.sentInvite.g === g) { S.sentInvite = null; addSys('Davet yanıtsız kaldı'); } }, 16000);
+}
+function onInvite(g) {
+  if (!GAMES[g]) return;
+  if (S.game || S.pendingInvite || S.sentInvite || S.oppLeft || S.phase !== 'chat') { send('invr', { g, ok: false }); return; }
+  S.pendingInvite = { g };
+  $('invIcon').textContent = GAMES[g].icon;
+  $('invTxt').innerHTML = 'Rakibin seni <b>' + GAMES[g].name + '</b> oyununa davet ediyor';
+  $('invBanner').classList.remove('hidden');
+  clearTimeout(S.invTimer); S.invTimer = setTimeout(() => respondInvite(false), 15000);
+}
+function respondInvite(ok) {
+  const p = S.pendingInvite; if (!p) return;
+  clearTimeout(S.invTimer); $('invBanner').classList.add('hidden'); S.pendingInvite = null;
+  send('invr', { g: p.g, ok });
+  if (!ok) addSys('Oyun daveti reddedildi');
+}
+$('invYes').onclick = () => respondInvite(true);
+$('invNo').onclick = () => respondInvite(false);
+function onInviteReply(d) {
+  if (!S.sentInvite || S.sentInvite.g !== d.g) return;
+  clearTimeout(S.sentTimer); S.sentInvite = null;
+  if (d.ok) { const seed = rnd(1, 1e9); send('gs', { g: d.g, seed, ctx: 'chat' }); launchGame(d.g, seed, true, 'chat'); }
+  else addSys('Oyun daveti reddedildi');
+}
+
+/* ================= ŞİKAYET ================= */
+const REASONS = ['Küfür / Hakaret', 'Spam', 'Uygunsuz İçerik'];
+let repReason = null;
+$('btnReport').onclick = () => {
+  if (S.oppLeft && !S.opp) return;
+  repReason = null;
+  $('reasons').innerHTML = REASONS.map(r => `<button data-r="${r}" class="reason text-left rounded-2xl px-4 py-3 bg-surf2 font-medium border-2 border-transparent cursor-pointer">${r}</button>`).join('');
+  $('reasons').querySelectorAll('button').forEach(b => b.onclick = () => {
+    repReason = b.dataset.r;
+    $('reasons').querySelectorAll('button').forEach(x => { x.style.borderColor = 'transparent'; x.style.background = ''; });
+    b.style.borderColor = '#BA3B3B'; b.style.background = '#FFDAD6';
+  });
+  $('modalReport').classList.remove('hidden');
+};
+$('repNo').onclick = () => $('modalReport').classList.add('hidden');
+$('repYes').onclick = async () => {
+  if (!repReason) { toast('Lütfen bir sebep seç'); return; }
+  const messages = S.msgs.filter(m => !m.sys).slice(-30).map(m => ({ who: m.mine ? 'reporter' : 'reported', text: m.text, ts: m.ts }));
+  $('repYes').disabled = true;
+  try {
+    const { error } = await sb.from('reports').insert({ reported_device_id: S.opp.device, reported_name: S.opp.name, reporter_device_id: DEVICE_ID, reason: repReason, messages });
+    if (error) throw error;
+    $('modalReport').classList.add('hidden'); toast('Şikayetin iletildi, teşekkürler'); addSys('🚩 Şikayet gönderildi');
+  } catch (e) { toast('Gönderilemedi: ' + (e.message || 'bilinmeyen hata')); }
+  $('repYes').disabled = false;
+};
+
+/* ================= MİNİ OYUNLAR ================= */
+const GCREATE = {};
+
+/* --- Taş Kâğıt Makas --- */
+GCREATE.rps = ctx => {
+  const E = ['✊', '✋', '✌️'], N = ['Taş', 'Kâğıt', 'Makas'];
+  let r = 0, my = {}, op = {}, sm = 0, so = 0, done = false, resolving = false, timer = null;
+  ctx.body.innerHTML = `<div class="text-center w-full">
+    <div class="text-sm text-mute" data-k="round"></div>
+    <div class="text-4xl font-bold my-2"><span data-k="sm">0</span> <span class="text-mute">–</span> <span data-k="so">0</span></div>
+    <div class="flex items-center justify-center gap-6 my-6 h-28">
+      <div><div data-k="mine" class="text-6xl">❔</div><div class="text-xs text-mute mt-1">Sen</div></div>
+      <div class="text-mute">vs</div>
+      <div><div data-k="opp" class="text-6xl">❔</div><div class="text-xs text-mute mt-1">Rakip</div></div>
+    </div>
+    <div data-k="msg" class="h-6 text-sm font-medium text-pri"></div>
+    <div class="grid grid-cols-3 gap-3 mt-4">${E.map((e, i) => `<button data-c="${i}" class="gbtn py-5"><div class="text-4xl">${e}</div><div class="text-xs text-mute mt-1">${N[i]}</div></button>`).join('')}</div>
+    <div class="mt-5 h-1.5 rounded-full bg-surf3 overflow-hidden"><div data-k="bar" class="h-full bg-pri rounded-full" style="width:100%"></div></div>
+  </div>`;
+  const k = n => ctx.q('[data-k=' + n + ']'), btns = ctx.body.querySelectorAll('button[data-c]');
+  const setBtns = on => btns.forEach(b => b.disabled = !on);
+  function startRound() {
+    resolving = false; k('round').textContent = r >= 3 ? 'Uzatma turu' : 'Tur ' + (r + 1) + ' / 3';
+    k('mine').textContent = '❔'; k('opp').textContent = '❔'; k('msg').textContent = 'Seçimini yap!'; setBtns(true);
+    runBar(k('bar'), 8000); clearTimeout(timer);
+    timer = ctx.after(8000, () => { if (my[r] === undefined && !done) choose(rnd(0, 2)); });
+  }
+  function choose(c) {
+    if (my[r] !== undefined || done) return;
+    my[r] = c; ctx.send({ r, c }); setBtns(false); k('mine').textContent = '✅'; k('msg').textContent = 'Rakip bekleniyor…'; tryRes();
+  }
+  function tryRes() {
+    if (resolving || done || my[r] === undefined || op[r] === undefined) return;
+    resolving = true; clearTimeout(timer);
+    k('mine').textContent = E[my[r]]; k('opp').textContent = E[op[r]];
+    const d = (my[r] - op[r] + 3) % 3;
+    if (d === 1) { sm++; k('msg').textContent = 'Bu turu aldın!'; } else if (d === 2) { so++; k('msg').textContent = 'Bu turu rakip aldı'; } else k('msg').textContent = 'Berabere';
+    k('sm').textContent = sm; k('so').textContent = so;
+    ctx.after(1600, () => {
+      r++;
+      if (sm >= 2 || so >= 2 || (r >= 3 && sm !== so) || r >= 6) { done = true; ctx.finish(sm > so ? 'win' : so > sm ? 'lose' : 'draw'); }
+      else startRound();
+    });
+  }
+  btns.forEach(b => b.onclick = () => choose(+b.dataset.c));
+  startRound();
+  return { onMsg(d) { op[d.r] = d.c; tryRes(); } };
+};
+
+/* --- Refleks --- */
+GCREATE.reflex = ctx => {
+  const delay = 2000 + Math.floor(ctx.rng() * 3000);
+  let state = 'wait', goT = 0, my = null, op = null, done = false;
+  ctx.body.innerHTML = `<div class="w-full text-center">
+    <button data-k="pad" class="w-full h-72 rounded-[40px] shadow-e2 border-0 cursor-pointer text-2xl font-bold select-none" style="background:#FFDFD8;color:#4A140A;touch-action:manipulation">Bekle…<div class="text-sm font-normal mt-2 opacity-70">Yeşile dönünce hemen dokun</div></button>
+    <div data-k="info" class="mt-5 text-sm text-mute h-10"></div></div>`;
+  const pad = ctx.q('[data-k=pad]'), info = ctx.q('[data-k=info]');
+  function submit(v) {
+    my = v; ctx.send({ rt: v });
+    pad.style.background = '#EDE5D8'; pad.style.color = '#1F1B16';
+    pad.innerHTML = v === -1 ? 'Erken bastın! 🙈' : v === 9999 ? 'Basmadın' : v + ' ms';
+    info.textContent = 'Rakip bekleniyor…'; check();
+  }
+  function outcome(a, b) {
+    if (a < 0 && b < 0) return 'draw'; if (a < 0) return 'lose'; if (b < 0) return 'win'; if (a === b) return 'draw'; return a < b ? 'win' : 'lose';
+  }
+  function check() {
+    if (done || my === null || op === null) return; done = true;
+    const f = v => v === -1 ? 'erken bastı' : v === 9999 ? 'basmadı' : v + ' ms';
+    info.innerHTML = 'Sen: <b>' + f(my) + '</b> • Rakip: <b>' + f(op) + '</b>';
+    ctx.after(1500, () => ctx.finish(outcome(my, op)));
+  }
+  pad.onpointerdown = e => { e.preventDefault(); if (my !== null) return; submit(state === 'wait' ? -1 : Math.round(performance.now() - goT)); };
+  ctx.after(delay, () => {
+    if (my !== null) return;
+    state = 'go'; goT = performance.now(); pad.style.background = '#5E8467'; pad.style.color = '#fff'; pad.innerHTML = 'ŞİMDİ!';
+    ctx.after(2500, () => { if (my === null) submit(9999); });
+  });
+  return { onMsg(d) { op = d.rt; if (my === null && op === -1) submit(9999); check(); } };
+};
+
+/* --- Sayı Tahmini --- */
+GCREATE.guess = ctx => {
+  const secret = 1 + Math.floor(ctx.rng() * 50);
+  let my = null, op = null, done = false;
+  ctx.body.innerHTML = `<div class="w-full text-center">
+    <div class="text-5xl">🎯</div>
+    <p class="text-mute mt-2 text-sm">1 ile 50 arasında gizli bir sayı tuttum.<br>En yakın tahmini yapan kazanır.</p>
+    <div data-k="val" class="text-7xl font-bold text-pri my-5">25</div>
+    <input data-k="rng" type="range" min="1" max="50" value="25" class="w-full h-8">
+    <div class="flex items-center justify-center gap-3 mt-2">
+      <button data-d="-1" class="btn btn-soft btn-sm w-12">−</button><button data-d="1" class="btn btn-soft btn-sm w-12">+</button>
+    </div>
+    <button data-k="go" class="btn btn-fill w-full h-14 mt-5 text-base">Tahmin Et</button>
+    <div data-k="msg" class="mt-4 text-sm text-mute h-10"></div>
+    <div class="mt-2 h-1.5 rounded-full bg-surf3 overflow-hidden"><div data-k="bar" class="h-full bg-pri rounded-full" style="width:100%"></div></div></div>`;
+  const rng = ctx.q('[data-k=rng]'), val = ctx.q('[data-k=val]'), go = ctx.q('[data-k=go]'), msg = ctx.q('[data-k=msg]');
+  rng.oninput = () => val.textContent = rng.value;
+  ctx.body.querySelectorAll('button[data-d]').forEach(b => b.onclick = () => { rng.value = Math.min(50, Math.max(1, +rng.value + +b.dataset.d)); val.textContent = rng.value; });
+  function submit(n) {
+    if (my !== null) return; my = n; ctx.send({ n }); go.disabled = true; rng.disabled = true; msg.textContent = 'Rakip bekleniyor…'; check();
+  }
+  function check() {
+    if (done || my === null || op === null) return; done = true;
+    const dist = n => n ? Math.abs(n - secret) : 999, a = dist(my), b = dist(op);
+    msg.innerHTML = 'Gizli sayı: <b class="text-pri text-lg">' + secret + '</b><br>Sen: ' + (my || '—') + ' • Rakip: ' + (op || '—');
+    ctx.after(1800, () => ctx.finish(a === b ? 'draw' : a < b ? 'win' : 'lose'));
+  }
+  go.onclick = () => submit(+rng.value);
+  runBar(ctx.q('[data-k=bar]'), 15000);
+  ctx.after(15000, () => { if (my === null) submit(0); });
+  return { onMsg(d) { op = d.n; check(); } };
+};
+
+/* --- Hızlı Matematik --- */
+GCREATE.math = ctx => {
+  const r2 = (a, b) => a + Math.floor(ctx.rng() * (b - a + 1)), k = r2(0, 2);
+  let q, ans;
+  if (k === 0) { const a = r2(6, 15), b = r2(3, 9), c = r2(2, 30); q = a + ' × ' + b + ' + ' + c; ans = a * b + c; }
+  else if (k === 1) { const a = r2(40, 99), b = r2(11, 39), c = r2(5, 25); q = a + ' + ' + b + ' − ' + c; ans = a + b - c; }
+  else { const a = r2(3, 9), b = r2(3, 9), c = r2(2, 9), d = r2(1, 10); q = '(' + a + ' + ' + b + ') × ' + c + ' − ' + d; ans = (a + b) * c - d; }
+  let start = performance.now(), solvedT = null, oppT = null, done = false, lockUntil = 0;
+  ctx.body.innerHTML = `<div class="w-full text-center">
+    <div class="text-5xl">🧮</div>
+    <p class="text-mute text-sm mt-2">İlk doğru bilen kazanır!</p>
+    <div class="card py-8 my-5 text-4xl font-bold">${q} = ?</div>
+    <input data-k="in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Cevap" class="w-full h-16 rounded-3xl bg-surf shadow-e1 text-center text-3xl font-bold outline-none focus:ring-2 focus:ring-pri/50">
+    <button data-k="go" class="btn btn-fill w-full h-14 mt-4 text-base">Gönder</button>
+    <div data-k="msg" class="mt-4 text-sm text-mute h-6"></div>
+    <div class="mt-2 h-1.5 rounded-full bg-surf3 overflow-hidden"><div data-k="bar" class="h-full bg-pri rounded-full" style="width:100%"></div></div></div>`;
+  const inp = ctx.q('[data-k=in]'), go = ctx.q('[data-k=go]'), msg = ctx.q('[data-k=msg]');
+  function lock(v) { inp.disabled = v; go.disabled = v; }
+  function submit() {
+    if (done || solvedT !== null || Date.now() < lockUntil) return;
+    const v = inp.value.trim(); if (v === '') return;
+    if (parseInt(v, 10) === ans) {
+      solvedT = Math.round(performance.now() - start); ctx.send({ t: solvedT }); lock(true); msg.textContent = 'Doğru! Kontrol ediliyor…';
+      ctx.after(1500, () => { if (!done && oppT === null) { done = true; ctx.finish('win'); } });
+      check();
+    } else {
+      lockUntil = Date.now() + 1000; inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400);
+      inp.value = ''; msg.textContent = 'Yanlış! 1 saniye bekle…'; setTimeout(() => { if (!done && solvedT === null) msg.textContent = ''; }, 1000);
+    }
+  }
+  function check() {
+    if (done || solvedT === null || oppT === null) return; done = true;
+    ctx.finish(solvedT === oppT ? 'draw' : solvedT < oppT ? 'win' : 'lose');
+  }
+  go.onclick = submit; inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  runBar(ctx.q('[data-k=bar]'), 20000);
+  ctx.after(20000, () => { if (!done && oppT === null) { done = true; ctx.finish('draw'); } });
+  setTimeout(() => inp.focus(), 50);
+  return {
+    onMsg(d) {
+      if (done) return; oppT = d.t;
+      if (solvedT === null) { done = true; lock(true); msg.textContent = 'Rakip daha hızlıydı'; ctx.after(600, () => ctx.finish('lose')); }
+      else check();
+    }
+  };
+};
+
+/* --- XOX --- */
+GCREATE.xox = ctx => {
+  const me = ctx.leader ? 'X' : 'O', opp = me === 'X' ? 'O' : 'X';
+  let b = Array(9).fill(''), turn = 'X', done = false, timer = null;
+  ctx.body.innerHTML = `<div class="w-full text-center">
+    <div data-k="st" class="text-lg font-bold mb-1"></div>
+    <div class="text-sm text-mute mb-5">Sen: <b class="${me === 'X' ? 'text-pri' : 'text-ter'}">${me}</b> • Rakip: <b class="${opp === 'X' ? 'text-pri' : 'text-ter'}">${opp}</b></div>
+    <div class="grid grid-cols-3 gap-3 mx-auto" style="max-width:300px">${b.map((_, i) => `<button data-i="${i}" class="gbtn aspect-square text-5xl font-bold"></button>`).join('')}</div>
+    <div class="text-xs text-mute mt-5">Her hamle için 12 saniyen var</div></div>`;
+  const cells = [...ctx.body.querySelectorAll('button[data-i]')], st = ctx.q('[data-k=st]');
+  function render() {
+    cells.forEach((c, i) => { c.textContent = b[i]; c.style.color = b[i] === 'X' ? '#5560B0' : '#D9715E'; c.disabled = done || !!b[i] || turn !== me; c.style.opacity = '1'; });
+    st.textContent = done ? '' : turn === me ? 'Sıra sende' : 'Rakip düşünüyor…';
+  }
+  function arm() { clearTimeout(timer); if (!done && turn === me) timer = ctx.after(12000, () => { const free = b.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (free.length) click(pick(free)); }); }
+  function play(i, mark) {
+    b[i] = mark; turn = mark === 'X' ? 'O' : 'X'; clearTimeout(timer);
+    const w = winLine(b);
+    if (w) { done = true; render(); w.forEach(j => { cells[j].style.background = b[j] === me ? '#DCEBDD' : '#FFDAD6'; cells[j].style.opacity = '1'; }); ctx.after(1300, () => ctx.finish(b[w[0]] === me ? 'win' : 'lose')); }
+    else if (b.every(Boolean)) { done = true; render(); ctx.after(1000, () => ctx.finish('draw')); }
+    else { render(); arm(); }
+  }
+  function click(i) { if (done || turn !== me || b[i]) return; ctx.send({ c: i }); play(i, me); }
+  cells.forEach(c => c.onclick = () => click(+c.dataset.i));
+  render(); arm();
+  return { onMsg(d) { if (done || b[d.c] || turn !== opp) return; play(d.c, opp); } };
+};
+
+/* ================= ADMİN PANELİ ================= */
+function admView(auth) { $('admLogin').classList.toggle('hidden', auth); $('admPanel').classList.toggle('hidden', !auth); }
+function showAdmin() {
+  show('scr-admin');
+  let ok = false; try { ok = sessionStorage.getItem('adm') === '1'; } catch (e) {}
+  admView(ok); if (ok) loadAdmin();
+}
+function leaveAdmin() { if (/\/admin\/?$/i.test(location.pathname)) location.href = location.pathname.replace(/\/admin\/?$/i, '/') || '/'; else location.hash = ''; }
+$('admBack1').onclick = leaveAdmin;
+$('admEnter').onclick = () => {
+  if ($('admPass').value === ADMIN_PASSWORD) { try { sessionStorage.setItem('adm', '1'); } catch (e) {} $('admErr').classList.add('hidden'); $('admPass').value = ''; admView(true); loadAdmin(); }
+  else $('admErr').classList.remove('hidden');
+};
+$('admPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('admEnter').click(); });
+$('admLogout').onclick = () => { try { sessionStorage.removeItem('adm'); } catch (e) {} admView(false); leaveAdmin(); };
+$('admRefresh').onclick = () => loadAdmin();
+const fmtDate = s => { try { return new Date(s).toLocaleString('tr-TR'); } catch (e) { return s; } };
+async function loadAdmin() {
+  const box = $('admMsg'); box.classList.add('hidden');
+  $('admReports').innerHTML = '<div class="text-mute text-sm">Yükleniyor…</div>';
+  const [rep, ban] = await Promise.all([
+    sb.from('reports').select('*').order('created_at', { ascending: false }),
+    sb.from('banned_users').select('*').order('created_at', { ascending: false })
+  ]);
+  const err = rep.error || ban.error;
+  if (err) { box.textContent = 'Veri alınamadı: ' + err.message + ' (SQL tablolarını oluşturdun mu?)'; box.classList.remove('hidden'); }
+  const reports = rep.data || [], bans = ban.data || [], banned = new Set(bans.map(b => b.device_id));
+  $('admReports').innerHTML = reports.length ? reports.map(r => {
+    const msgs = Array.isArray(r.messages) ? r.messages : [];
+    return `<div class="card p-4">
+      <div class="flex items-start justify-between gap-2">
+        <span class="text-xs font-medium rounded-full px-3 py-1" style="background:#FFDAD6;color:#7A1D1D">${esc(r.reason)}</span>
+        <span class="text-xs text-mute text-right">${esc(fmtDate(r.created_at))}</span>
+      </div>
+      <div class="mt-3 text-sm">Şikayet edilen: <b>${esc(r.reported_name || '—')}</b></div>
+      <div class="text-[11px] text-mute break-all mt-1">device_id: ${esc(r.reported_device_id)}</div>
+      <div class="mt-3 max-h-48 overflow-y-auto rounded-2xl bg-surf2 p-3 flex flex-col gap-1.5">
+        ${msgs.length ? msgs.map(m => `<div class="text-sm ${m.who === 'reported' ? 'text-err font-medium' : 'text-ink'}"><span class="text-[11px] text-mute">${m.who === 'reported' ? 'Şikayet edilen' : 'Şikayetçi'}:</span> ${esc(m.text)}</div>`).join('') : '<div class="text-xs text-mute">Mesaj yok</div>'}
+      </div>
+      <div class="flex gap-2 mt-3">
+        ${banned.has(r.reported_device_id) ? '<button class="btn btn-soft btn-sm flex-1" disabled>Zaten banlı</button>' : `<button data-act="ban" data-dev="${esc(r.reported_device_id)}" data-reason="${esc(r.reason)}" class="btn btn-err btn-sm flex-1">Kullanıcıyı Banla</button>`}
+        <button data-act="del" data-id="${esc(r.id)}" class="btn btn-soft btn-sm flex-1">Şikayeti Sil</button>
+      </div></div>`;
+  }).join('') : '<div class="card p-5 text-center text-mute text-sm">Bekleyen şikayet yok 🎉</div>';
+  $('admBans').innerHTML = bans.length ? bans.map(b => `<div class="card p-3 flex items-center gap-3">
+      <div class="min-w-0 flex-1"><div class="text-[11px] text-mute break-all">${esc(b.device_id)}</div><div class="text-xs text-mute">${esc(b.reason || '')} ${b.created_at ? '• ' + esc(fmtDate(b.created_at)) : ''}</div></div>
+      <button data-act="unban" data-dev="${esc(b.device_id)}" class="btn btn-tonal btn-sm shrink-0">Banı Kaldır</button></div>`).join('')
+    : '<div class="card p-5 text-center text-mute text-sm">Banlı kullanıcı yok</div>';
+}
+$('admPanel').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const act = b.dataset.act; let res;
+  if (act === 'ban') {
+    if (!await askConfirm('Kullanıcıyı banla', 'Bu cihaz uygulamaya erişemeyecek.', 'Banla')) return;
+    res = await sb.from('banned_users').upsert({ device_id: b.dataset.dev, reason: b.dataset.reason }, { onConflict: 'device_id' });
+  } else if (act === 'del') {
+    if (!await askConfirm('Şikayeti sil', 'Bu işlem geri alınamaz.', 'Sil')) return;
+    res = await sb.from('reports').delete().eq('id', b.dataset.id);
+  } else if (act === 'unban') {
+    res = await sb.from('banned_users').delete().eq('device_id', b.dataset.dev);
+  }
+  if (res && res.error) toast('Hata: ' + res.error.message); else toast('Tamam');
+  loadAdmin();
+});
+
+/* ================= BAŞLAT ================= */
+boot();
+</script>
+</body>
+</html>
