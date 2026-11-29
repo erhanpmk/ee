@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBF7F1">
-<title>Kapış – Oyna & Sohbet Et</title>
+<meta name="theme-color" content="#F8F6F1">
+<title>İLKdate – Önce oyun, sonra sohbet</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
   theme: { extend: {
-    fontFamily: { sans: ['Roboto', 'system-ui', 'sans-serif'] },
+    fontFamily: { sans: ['DM Sans', 'system-ui', 'sans-serif'], display: ['Bricolage Grotesque', 'DM Sans', 'sans-serif'] },
     colors: {
-      bg:'#FBF7F1', surf:'#FFFCF8', surf2:'#F5EFE6', surf3:'#EDE5D8',
-      ink:'#1F1B16', mute:'#6F6A60',
-      pri:'#5560B0', pric:'#E1E3FF', onpric:'#12185E',
-      sec:'#5E8467', secc:'#DCEBDD', onsecc:'#112B18',
-      ter:'#D9715E', terc:'#FFDFD8', onterc:'#4A140A',
-      err:'#BA3B3B', errc:'#FFDAD6'
+      bg:'#F8F6F1', surf:'#FFFEFB', surf2:'#F0EDE4', surf3:'#E6E1D4',
+      ink:'#1E1D1A', mute:'#77736A',
+      pri:'#4A55A8', pric:'#E4E6F8', onpric:'#1A2060',
+      sec:'#5F8A70', secc:'#DCEBDD', onsecc:'#112B18',
+      ter:'#E07A5F', terc:'#FBE3DA', onterc:'#4A140A',
+      err:'#BA3B3B', errc:'#FFDAD6', sun:'#F3E3A6'
     },
     boxShadow: {
       e1:'0 1px 2px rgba(60,50,30,.10),0 1px 3px 1px rgba(60,50,30,.08)',
@@ -28,26 +28,35 @@ tailwind.config = {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;-webkit-tap-highlight-color:transparent}
+  #app{background-color:#F8F6F1;background-image:radial-gradient(#DDD7C7 1px,transparent 1px);background-size:22px 22px}
+  h1,h2,.font-display{font-family:'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.02em}
+  .tab{flex:1;height:2.5rem;border-radius:9999px;font-size:14px;font-weight:500;border:0;cursor:pointer;transition:all .15s}
+  .gchip{height:44px;border-radius:1rem;background:#F0EDE4;border:2px solid transparent;font-weight:500;font-size:14px;cursor:pointer;transition:all .15s;color:#1E1D1A}
+  .gchip.on[data-g=m]{background:#DCE6F7;border-color:#6B8FD4;color:#1E3A6E}
+  .gchip.on[data-g=f]{background:#FBE0E8;border-color:#D8708F;color:#6E1E3A}
+  .gchip.on[data-g=n]{background:#E6E1D4;border-color:#8A857A}
+  .btn-dark{background:#1E1D1A;color:#fff;box-shadow:0 2px 0 #000,0 6px 14px rgba(30,29,26,.18)}
+  .btn-dark:active{box-shadow:0 0 0 #000}
   body{overscroll-behavior:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:3rem;padding:0 1.25rem;border-radius:9999px;font-weight:500;font-size:15px;transition:transform .12s,box-shadow .2s,background .2s;user-select:none;cursor:pointer;border:0}
   .btn:active{transform:scale(.97)}
   .btn:disabled{opacity:.5;pointer-events:none}
-  .btn-fill{background:#5560B0;color:#fff;box-shadow:0 1px 3px rgba(60,50,30,.2)}
-  .btn-tonal{background:#E1E3FF;color:#12185E}
-  .btn-soft{background:#EDE5D8;color:#1F1B16}
+  .btn-fill{background:#4A55A8;color:#fff;box-shadow:0 1px 3px rgba(60,50,30,.2)}
+  .btn-tonal{background:#E4E6F8;color:#1A2060}
+  .btn-soft{background:#E6E1D4;color:#1E1D1A}
   .btn-err{background:#BA3B3B;color:#fff}
   .btn-sec{background:#DCEBDD;color:#112B18}
   .btn-sm{height:2.25rem;padding:0 .9rem;font-size:13px}
-  .card{background:#FFFCF8;border-radius:1.75rem;box-shadow:0 1px 2px rgba(60,50,30,.10),0 1px 3px 1px rgba(60,50,30,.08)}
-  .gbtn{background:#FFFCF8;border-radius:1.5rem;box-shadow:0 1px 2px rgba(60,50,30,.12),0 2px 6px 2px rgba(60,50,30,.08);transition:transform .12s,background .2s;cursor:pointer;border:0}
+  .card{background:#FFFEFB;border:1px solid rgba(60,50,30,.08);border-radius:1.75rem;box-shadow:0 1px 2px rgba(60,50,30,.10),0 1px 3px 1px rgba(60,50,30,.08)}
+  .gbtn{background:#FFFEFB;border-radius:1.5rem;box-shadow:0 1px 2px rgba(60,50,30,.12),0 2px 6px 2px rgba(60,50,30,.08);transition:transform .12s,background .2s;cursor:pointer;border:0}
   .gbtn:active{transform:scale(.95)}
   .gbtn:disabled{opacity:.45;pointer-events:none}
   .roll{animation:roll .5s ease}
   @keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
-  .ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #5560B0;opacity:0;animation:pulse 2.4s ease-out infinite}
+  .ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #4A55A8;opacity:0;animation:pulse 2.4s ease-out infinite}
   .ring:nth-child(2){animation-delay:.8s}.ring:nth-child(3){animation-delay:1.6s}
   @keyframes pulse{0%{transform:scale(.35);opacity:.5}100%{transform:scale(1.15);opacity:0}}
   .shake{animation:shake .35s}
@@ -58,13 +67,13 @@ tailwind.config = {
   @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
   .pop{animation:pop .3s ease-out}
   @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
-  .dots span{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:9999px;background:#5560B0;animation:dot 1.2s infinite}
+  .dots span{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:9999px;background:#4A55A8;animation:dot 1.2s infinite}
   .dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
   @keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
   .safe-b{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}
   input,button{font-family:inherit}
   ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#D9D0C2;border-radius:9px}
-  input[type=range]{accent-color:#5560B0}
+  input[type=range]{accent-color:#4A55A8}
 </style>
 </head>
 <body class="bg-surf3 font-sans text-ink">
@@ -81,23 +90,49 @@ tailwind.config = {
   </section>
 
   <!-- LOGIN -->
-  <section id="scr-login" class="screen hidden absolute inset-0 flex-col overflow-y-auto px-5 py-8">
+  <section id="scr-login" class="screen hidden absolute inset-0 flex-col overflow-y-auto px-5 py-7">
     <div class="m-auto w-full">
-      <div class="text-center mb-6">
-        <div class="w-20 h-20 mx-auto rounded-[28px] bg-pric flex items-center justify-center text-4xl shadow-e1">🎮</div>
-        <h1 class="mt-4 text-3xl font-bold">Kapış</h1>
-        <p class="text-mute mt-1">Biriyle mini oyunda kapış, sonra sohbet et.</p>
+      <div class="flex items-center justify-between">
+        <div class="font-display text-3xl font-extrabold">İLK<span class="text-ter">date</span></div>
+        <span class="text-[11px] font-medium bg-secc text-onsecc rounded-full px-3 py-1">● kayıt yok</span>
       </div>
-      <div class="card p-5">
-        <label class="text-sm font-medium text-mute">Takma adın</label>
-        <div class="mt-2 flex items-center gap-2">
-          <input id="nick" maxlength="16" autocomplete="off" placeholder="Bir isim yaz…" class="flex-1 min-w-0 h-14 rounded-2xl bg-surf2 px-4 text-lg outline-none focus:ring-2 focus:ring-pri/50">
-          <button id="dice" title="Rastgele isim" class="shrink-0 w-14 h-14 rounded-2xl bg-terc text-2xl shadow-e1 active:scale-95 transition border-0 cursor-pointer">🎲</button>
+      <div id="tabs" class="flex gap-1 bg-surf3 rounded-full p-1 mt-5">
+        <button data-tab="play" class="tab">🎮 Eşleş</button>
+        <button data-tab="friends" class="tab">👥 Arkadaşlar <span id="frCount"></span></button>
+      </div>
+
+      <div id="tabPlay" class="mt-6">
+        <h1 class="font-display text-[44px] leading-[1.02] font-extrabold">Önce oyun,<br>sonra <span style="background:linear-gradient(transparent 62%,#F3E3A6 62%)">sohbet.</span></h1>
+        <p class="text-mute mt-4 leading-relaxed">Rastgele biriyle kısa bir mini oyunda kapış. Kazanan, sohbetin konusunu seçer.</p>
+        <div class="card p-5 mt-6">
+          <label class="text-sm font-medium text-mute">Takma adın</label>
+          <div class="mt-2 flex items-center gap-2">
+            <input id="nick" maxlength="16" autocomplete="off" placeholder="Bir isim yaz…" class="flex-1 min-w-0 h-14 rounded-2xl bg-surf2 px-4 text-lg outline-none focus:ring-2 focus:ring-pri/50">
+            <button id="dice" title="Rastgele isim" class="shrink-0 w-14 h-14 rounded-2xl bg-terc text-2xl shadow-e1 active:scale-95 transition border-0 cursor-pointer">🎲</button>
+          </div>
+          <label class="text-sm font-medium text-mute block mt-4">Cinsiyet</label>
+          <div id="genders" class="grid grid-cols-3 gap-2 mt-2">
+            <button data-g="m" class="gchip">♂ Erkek</button>
+            <button data-g="f" class="gchip">♀ Kadın</button>
+            <button data-g="n" class="gchip">• Belirtme</button>
+          </div>
+          <button id="btnFind" class="btn btn-dark w-full mt-5 h-14 text-base">Eşleşme Bul →</button>
+          <p class="text-xs text-mute text-center mt-3">Hesap, e-posta, şifre yok. Sadece bir takma ad.</p>
         </div>
-        <button id="btnFind" class="btn btn-fill w-full mt-4 h-14 text-base">🔍 Eşleşme Bul</button>
-        <p class="text-xs text-mute text-center mt-3">Kayıt gerekmez. Sadece bir takma ad yeterli.</p>
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <div class="bg-surf2 rounded-2xl p-3"><div class="text-xl">🎮</div><div class="text-xs font-bold mt-1">1 · Oyna</div><div class="text-[11px] text-mute leading-tight mt-0.5">5 mini oyundan biri</div></div>
+          <div class="bg-surf2 rounded-2xl p-3"><div class="text-xl">🏆</div><div class="text-xs font-bold mt-1">2 · Kazan</div><div class="text-[11px] text-mute leading-tight mt-0.5">Soru kartını sen seç</div></div>
+          <div class="bg-surf2 rounded-2xl p-3"><div class="text-xl">💬</div><div class="text-xs font-bold mt-1">3 · Sohbet</div><div class="text-[11px] text-mute leading-tight mt-0.5">Konu hazır, buz kırıldı</div></div>
+        </div>
+        <div id="gameChips" class="flex flex-wrap justify-center gap-2 mt-5"></div>
       </div>
-      <div id="gameChips" class="flex flex-wrap justify-center gap-2 mt-5"></div>
+
+      <div id="tabFriends" class="hidden mt-6">
+        <h2 class="font-display text-3xl font-extrabold">Arkadaşların</h2>
+        <p class="text-mute mt-2 text-sm leading-relaxed">Sohbette <b>➕ Arkadaş Ekle</b> ile eklediklerin burada görünür. Çevrimiçi olanlar yeşil nokta ile işaretlenir.</p>
+        <div id="friendsList" class="flex flex-col gap-2 mt-4"></div>
+        <p class="text-[11px] text-mute text-center mt-4">Arkadaş listesi bu cihazda saklanır.</p>
+      </div>
     </div>
   </section>
 
@@ -107,7 +142,7 @@ tailwind.config = {
       <div class="ring"></div><div class="ring"></div><div class="ring"></div>
       <div id="sIcon" class="relative w-24 h-24 rounded-full bg-pric flex items-center justify-center text-4xl shadow-e2">🔍</div>
     </div>
-    <h2 id="sTitle" class="text-2xl font-bold mt-6">Rakip aranıyor…</h2>
+    <h2 id="sTitle" class="font-display text-3xl font-extrabold mt-6">Rakip aranıyor…</h2>
     <p id="sSub" class="text-mute mt-1">Birazdan biri katılabilir</p>
     <p id="sCount" class="text-xs text-mute mt-2"></p>
     <div id="sBotBox" class="hidden card p-4 mt-6 w-full pop">
@@ -141,7 +176,7 @@ tailwind.config = {
     <div id="tPick" class="hidden m-auto w-full">
       <div class="text-center mb-5">
         <div class="text-5xl">🏆</div>
-        <h2 class="text-2xl font-bold mt-3">Kazandın!</h2>
+        <h2 class="font-display text-3xl font-extrabold mt-3">Kazandın!</h2>
         <p class="text-mute mt-1">Sohbeti başlatacak bir soru kartı seç</p>
       </div>
       <div id="tCards" class="flex flex-col gap-3"></div>
@@ -162,6 +197,7 @@ tailwind.config = {
           <div id="chName" class="font-bold truncate"></div>
           <div id="chatStatus" class="text-xs text-sec">çevrimiçi</div>
         </div>
+        <button id="btnFriend" class="btn btn-sec btn-sm shrink-0">➕ Arkadaş Ekle</button>
       </div>
       <div class="flex gap-2 mt-3">
         <button id="btnGames" class="btn btn-tonal btn-sm flex-1 px-2">🎮 Oyunlar</button>
@@ -219,6 +255,17 @@ tailwind.config = {
     <div class="flex gap-2 mt-3">
       <button id="invNo" class="btn btn-soft btn-sm flex-1">Reddet</button>
       <button id="invYes" class="btn btn-fill btn-sm flex-1">Kabul Et</button>
+    </div>
+  </div>
+
+  <div id="frBanner" class="hidden absolute inset-x-3 top-36 z-40 card shadow-e3 p-4 slide-in">
+    <div class="flex gap-3 items-center">
+      <div class="w-12 h-12 rounded-2xl bg-pric text-2xl flex items-center justify-center shrink-0">🤝</div>
+      <div id="frTxt" class="flex-1 text-sm leading-snug"></div>
+    </div>
+    <div class="flex gap-2 mt-3">
+      <button id="frNo" class="btn btn-soft btn-sm flex-1">Reddet</button>
+      <button id="frYes" class="btn btn-fill btn-sm flex-1">Kabul Et</button>
     </div>
   </div>
 
@@ -301,14 +348,37 @@ const DEVICE_ID = getDeviceId();
 const SESSION_ID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 /* ================= VERİ ================= */
-const NAMES = ['Emre','Zeynep','Mert','Elif','Can','Selin','Kerem','İrem','Burak','Defne','Kaan','Yağmur','Deniz','Melis','Arda','Naz','Ece','Berk','Ayşe','Ahmet','Cem','Gizem','Onur','Buse','Efe','Ada','Eren','Ceren','Baran','Derya','Tolga','Sena','Yiğit','Pelin','Umut','Aslı','Batuhan','Merve','Ozan','Dilara','Barış','Hande','Serkan','Ebru'];
+const NAMES_M = ['Emre','Mert','Can','Kerem','Burak','Kaan','Arda','Berk','Ahmet','Cem','Onur','Efe','Eren','Baran','Tolga','Yiğit','Umut','Batuhan','Ozan','Barış','Serkan','Deniz'];
+const NAMES_F = ['Zeynep','Elif','Selin','İrem','Defne','Yağmur','Melis','Naz','Ece','Ayşe','Gizem','Buse','Ada','Ceren','Derya','Sena','Pelin','Aslı','Merve','Dilara','Hande','Ebru'];
+const NAMES = NAMES_M.concat(NAMES_F);
+const poolFor = g => g === 'm' ? NAMES_M : g === 'f' ? NAMES_F : NAMES;
+const GENDER = {
+  m: { sym: '♂', label: 'Erkek', color: '#4F7FC8', bg: '#DCE6F7' },
+  f: { sym: '♀', label: 'Kadın', color: '#D2557E', bg: '#FBE0E8' },
+  n: { sym: '•', label: '', color: '#8A857A', bg: '#E6E1D4' }
+};
+const gsym = g => { const G = GENDER[g] || GENDER.n; return '<span style="color:' + G.color + ';font-weight:700">' + G.sym + '</span>'; };
 const TOPICS = [
-  'Hayatında aldığın en riskli karar neydi?','Görünmez olsan ilk ne yapardın?','Şu an dünyanın herhangi bir yerinde olsan nereyi seçerdin?',
-  'Çocukken en büyük hayalin neydi?','Bir günlüğüne herhangi biriyle yer değiştirebilsen kim olurdu?','En son ne zaman kahkaha atarak güldün?',
-  'Unutamadığın bir yolculuk anın var mı?','Zaman makinen olsa geçmişe mi geleceğe mi giderdin?','Bir süper gücün olsa ne olmasını isterdin?',
-  'Ömür boyu tek bir yemek yiyebilsen hangisi olurdu?','Sana en çok ilham veren kişi kim?','Sabah insanı mısın, gece kuşu mu?',
-  'En sevdiğin dizi ya da film hangisi, neden?','Bir yıl her şey bedava olsa ilk neyi alırdın?','Aldığın en iyi tavsiye neydi?',
-  'Bir beceriyi anında öğrenebilsen hangisi olurdu?','Issız bir adaya sadece üç şey götürebilsen ne götürürdün?','Yaşadığın en garip tesadüf neydi?'
+  'Mükemmel bir ilk date senin için nasıl geçerdi?',
+  'Biri sana nasıl baktığında kalbin hızlanır?',
+  'İlk görüşte aşka inanır mısın, yoksa ikinci bakışta mı?',
+  'Karşındakinde ilk neyi fark edersin?',
+  'Seni en çok ne etkiler: espri, zekâ ya da özgüven?',
+  'Bir akşam yemeği daveti alsan nerede olmasını isterdin?',
+  'Sence flörtte en büyük hata ne?',
+  'Sürpriz buluşma mı, planlı buluşma mı?',
+  'Sesin mi, gülüşün mü, gözlerin mi: hangisi daha çekici?',
+  'Aşkta en büyük kırmızı bayrağın ne?',
+  'Hayalindeki hafta sonu kaçamağı nasıl olurdu?',
+  'Birine şarkı hediye etsen hangi şarkıyı seçerdin?',
+  'Gelen ilk mesajda ne görsen cevap vermeye değer bulursun?',
+  'Sinema mı, kahve mi, yürüyüş mü: ilk date için hangisi?',
+  'Göz teması, mesajlaşma ya da küçük bir hediye: flörtte hangisi etkiler?',
+  'Gece 3\'te aramak isteyeceğin kişi nasıl biri olurdu?',
+  'Biri seni kıskansa tatlı mı bulursun, rahatsız mı olursun?',
+  'En romantik anın neydi, biraz anlatır mısın?',
+  'Birini etkilemek için yaptığın en cesur şey neydi?',
+  'Seni en çok güldüren kişi nasıl biri olmalı?'
 ];
 const REPLIES = ['Haha evet, ben de öyle düşünüyordum 😄','Ooo ilginç, biraz daha anlatsana!','Valla bunu hiç düşünmemiştim','Aynen, çok doğru bir nokta','Peki sen ne yapardın?','😂😂 çok iyi','Bence de kesinlikle','Hmm, bunu biraz düşünmem lazım','Bir oyun oynayalım mı? Üstteki 🎮 butonuna bas ;)','Çok güzel, devam et dinliyorum'];
 const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -317,7 +387,74 @@ const GKEYS = ['rps', 'reflex', 'guess', 'math', 'xox'];
 
 /* ================= DURUM ================= */
 const S = { name:'', opp:null, bot:false, room:null, channel:null, lobby:null, leader:false, msgs:[], topic:null, phase:'login',
-  game:null, pendingInvite:null, sentInvite:null, oppLeft:false, matched:false, roomReady:false, botTimer:null, joinTimer:null, invTimer:null, sentTimer:null, ending:false };
+  game:null, pendingInvite:null, sentInvite:null, oppLeft:false, matched:false, roomReady:false, botTimer:null, joinTimer:null, invTimer:null, sentTimer:null, ending:false, gender:'', friendSent:false, pendingFriend:false, frTimer:null, cnt:0, lastSugg:null };
+
+/* ================= ARKADAŞLAR ================= */
+const FR_KEY = 'ilkdate_friends';
+let onlineSet = new Set();
+function getFriends() { try { return JSON.parse(localStorage.getItem(FR_KEY) || '[]'); } catch (e) { return []; } }
+function saveFriends(a) { try { localStorage.setItem(FR_KEY, JSON.stringify(a)); } catch (e) {} }
+function isFriend(dev) { return getFriends().some(f => f.device === dev); }
+function addFriend(o) {
+  const a = getFriends(); if (a.some(f => f.device === o.device)) return false;
+  a.push({ device: o.device, name: o.name, gender: o.gender || 'n', ts: Date.now() }); saveFriends(a); renderFriends(); return true;
+}
+function renderFriends() {
+  const a = getFriends(); $('frCount').textContent = a.length ? '(' + a.length + ')' : '';
+  $('friendsList').innerHTML = a.length ? a.map(f => {
+    const G = GENDER[f.gender] || GENDER.n, on = onlineSet.has(f.device);
+    return `<div class="card p-3 flex items-center gap-3"><div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg shrink-0" style="background:${G.bg};color:${G.color}">${esc(f.name.charAt(0).toUpperCase())}</div><div class="min-w-0 flex-1"><div class="font-bold truncate">${esc(f.name)} ${gsym(f.gender)}</div><div class="text-xs ${on ? 'text-sec' : 'text-mute'}">${on ? '● çevrimiçi' : 'çevrimdışı'}</div></div><button data-del="${esc(f.device)}" class="btn btn-soft btn-sm shrink-0">Sil</button></div>`;
+  }).join('') : '<div class="card p-6 text-center text-mute text-sm leading-relaxed">Henüz arkadaşın yok.<br>Sohbette ➕ Arkadaş Ekle ile ekleyebilirsin.</div>';
+}
+$('friendsList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-del]'); if (!b) return;
+  if (!await askConfirm('Arkadaşı sil', 'Arkadaş listenden çıkarılacak.', 'Sil')) return;
+  saveFriends(getFriends().filter(f => f.device !== b.dataset.del)); renderFriends();
+});
+function startPresence() {
+  const ch = sb.channel('ilkdate-online-v1', { config: { presence: { key: SESSION_ID } } });
+  ch.on('presence', { event: 'sync' }, () => {
+    const st = ch.presenceState(); onlineSet = new Set();
+    for (const k in st) st[k].forEach(m => { if (m.dev) onlineSet.add(m.dev); });
+    renderFriends();
+  }).subscribe(async s => { if (s === 'SUBSCRIBED') { try { await ch.track({ dev: DEVICE_ID }); } catch (e) {} } });
+}
+function setTab(t) {
+  $('tabPlay').classList.toggle('hidden', t !== 'play'); $('tabFriends').classList.toggle('hidden', t !== 'friends');
+  document.querySelectorAll('#tabs .tab').forEach(b => { const on = b.dataset.tab === t; b.className = 'tab ' + (on ? 'bg-surf shadow-e1 text-ink' : 'bg-transparent text-mute'); b.style.background = on ? '' : 'transparent'; });
+}
+document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+function setGender(g) {
+  S.gender = g; try { localStorage.setItem('gender', g); } catch (e) {}
+  document.querySelectorAll('#genders .gchip').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+}
+document.querySelectorAll('#genders .gchip').forEach(b => b.onclick = () => setGender(b.dataset.g));
+
+$('btnFriend').onclick = () => {
+  if (S.oppLeft) { toast('Rakip ayrıldı'); return; }
+  if (S.opp.device === DEVICE_ID) { toast('Kendi cihazını ekleyemezsin'); return; }
+  if (isFriend(S.opp.device)) { toast('Zaten arkadaşsınız'); return; }
+  if (S.friendSent) { toast('İstek zaten gönderildi'); return; }
+  S.friendSent = true; send('fr', {}); addSys('➕ Arkadaşlık isteği gönderildi');
+  clearTimeout(S.frTimer); S.frTimer = setTimeout(() => { if (S.friendSent) { S.friendSent = false; addSys('Arkadaşlık isteği yanıtsız kaldı'); } }, 20000);
+};
+function onFriendReq() {
+  if (S.pendingFriend || S.oppLeft || S.phase !== 'chat' || S.game || isFriend(S.opp.device)) { send('frr', { ok: false }); return; }
+  S.pendingFriend = true;
+  $('frTxt').innerHTML = gsym(S.opp.gender) + ' <b>' + esc(S.opp.name) + '</b> seni arkadaş olarak eklemek istiyor';
+  $('frBanner').classList.remove('hidden');
+}
+function respondFriend(ok) {
+  if (!S.pendingFriend) return; S.pendingFriend = false; $('frBanner').classList.add('hidden');
+  send('frr', { ok });
+  if (ok) { addFriend(S.opp); addSys('🤝 ' + S.opp.name + ' artık arkadaşın'); } else addSys('Arkadaşlık isteğini reddettin');
+}
+$('frYes').onclick = () => respondFriend(true);
+$('frNo').onclick = () => respondFriend(false);
+function onFriendReply(d) {
+  if (!S.friendSent) return; S.friendSent = false; clearTimeout(S.frTimer);
+  if (d.ok) { addFriend(S.opp); addSys('🤝 ' + S.opp.name + ' artık arkadaşın'); } else addSys('Arkadaşlık isteği reddedildi');
+}
 
 /* ================= AĞ KATMANI ================= */
 function send(t, d) {
@@ -329,11 +466,14 @@ function onNet(t, d) {
   d = d || {};
   switch (t) {
     case 'gs': launchGame(d.g, d.seed, false, d.ctx); break;
-    case 'gm': if (S.game && !S.game.done && S.game.key === d.g) S.game.inst.onMsg(d.d); break;
+    case 'gm': if (S.game && !S.game.done && S.game.key === d.g) { if (S.game.inst) S.game.inst.onMsg(d.d); else S.game.q.push(d.d); } break;
     case 'chat': addMsg(false, d.text); break;
     case 'inv': onInvite(d.g); break;
     case 'invr': onInviteReply(d); break;
     case 'tp': if (!S.topic) setTopic(d.q); break;
+    case 'fr': onFriendReq(); break;
+    case 'frr': onFriendReply(d); break;
+    case 'sg': addSugg(d.g); break;
     case 'bye': oppGone(); break;
   }
 }
@@ -344,6 +484,7 @@ const Bot = {
   recv(t, d) {
     if (t === 'chat') this.chat();
     else if (t === 'inv') setTimeout(() => { if (!S.bot) return; onNet('invr', { g: d.g, ok: Math.random() < 0.85 }); }, 1200 + Math.random() * 1200);
+    else if (t === 'fr') setTimeout(() => { if (S.bot) onNet('frr', { ok: Math.random() < 0.8 }); }, 1500);
     else if (t === 'gs') this.gameStart(d);
     else if (t === 'gm') this.gameMsg(d);
   },
@@ -355,9 +496,9 @@ const Bot = {
   gameStart(d) {
     this.token++; const tk = this.token, g = d.g, rng = mulberry32(d.seed);
     this.cur = { g, tk, sent: false };
-    if (g === 'reflex') { const delay = 2000 + Math.floor(rng() * 3000), rt = rnd(260, 620); setTimeout(() => { if (this.cur && !this.cur.sent) { this.cur.sent = true; this.emit(tk, 'reflex', { rt }); } }, delay + rt); }
-    if (g === 'guess') setTimeout(() => this.emit(tk, 'guess', { n: rnd(1, 50) }), rnd(2500, 5500));
-    if (g === 'math') { const t = rnd(3500, 8000); setTimeout(() => this.emit(tk, 'math', { t }), t); }
+    if (g === 'reflex') { const delay = 2000 + Math.floor(rng() * 3000), rt = rnd(260, 620); setTimeout(() => { if (this.cur && !this.cur.sent) { this.cur.sent = true; this.emit(tk, 'reflex', { rt }); } }, delay + rt + 2400); }
+    if (g === 'guess') setTimeout(() => this.emit(tk, 'guess', { n: rnd(1, 50) }), rnd(2500, 5500) + 2400);
+    if (g === 'math') { const t = rnd(3500, 8000); setTimeout(() => this.emit(tk, 'math', { t }), t + 2400); }
     if (g === 'xox') this.xb = Array(9).fill('');
   },
   gameMsg(m) {
@@ -397,7 +538,10 @@ async function boot() {
   const banned = await checkBan();
   if (banned) { $('banDev').textContent = DEVICE_ID; show('scr-ban'); return; }
   let saved = ''; try { saved = localStorage.getItem('nick') || ''; } catch (e) {}
-  $('nick').value = saved || pick(NAMES);
+  let sg = ''; try { sg = localStorage.getItem('gender') || ''; } catch (e) {}
+  if (sg) setGender(sg);
+  $('nick').value = saved || pick(poolFor(sg));
+  setTab('play'); renderFriends(); startPresence();
   show('scr-login');
 }
 window.addEventListener('hashchange', () => { if (isAdminRoute()) showAdmin(); else location.reload(); });
@@ -405,21 +549,22 @@ window.addEventListener('pagehide', () => { try { sb.removeAllChannels(); } catc
 
 /* ================= GİRİŞ ================= */
 const GAMES = {
-  rps:    { name:'Taş • Kâğıt • Makas', icon:'✂️', desc:'3 turluk hızlı kapışma' },
-  reflex: { name:'Hızlı Refleks',       icon:'⚡', desc:'Yeşile dönünce ilk basan kazanır' },
-  guess:  { name:'Sayı Tahmin Düellosu',icon:'🎯', desc:'1-50 arası gizli sayıya en yakın olan kazanır' },
-  math:   { name:'Hızlı Matematik',     icon:'🧮', desc:'İşlemi ilk doğru bilen kazanır' },
-  xox:    { name:'XOX',                 icon:'⭕', desc:'Klasik 3x3, hızlı tur' }
+  rps:    { name:'Taş • Kâğıt • Makas', icon:'✂️', rule:'En az 2 turu kazanan galip gelir. Her tur için 8 saniyen var.', desc:'3 turluk hızlı kapışma' },
+  reflex: { name:'Hızlı Refleks',       icon:'⚡', rule:'Ekran yeşile dönünce hemen dokun. Erken basarsan kaybedersin!', desc:'Yeşile dönünce ilk basan kazanır' },
+  guess:  { name:'Sayı Tahmin Düellosu',icon:'🎯', rule:'1-50 arası gizli sayıya en yakın tahmini yap. 15 saniyen var.', desc:'1-50 arası gizli sayıya en yakın olan kazanır' },
+  math:   { name:'Hızlı Matematik',     icon:'🧮', rule:'İşlemi ilk doğru çözen kazanır. Yanlış cevap seni 1 saniye bekletir.', desc:'İşlemi ilk doğru bilen kazanır' },
+  xox:    { name:'XOX',                 icon:'⭕', rule:'Üç taşını yan yana getir. Her hamle için 12 saniyen var.', desc:'Klasik 3x3, hızlı tur' }
 };
 $('gameChips').innerHTML = GKEYS.map(k => `<span class="text-xs bg-surf rounded-full px-3 py-1.5 shadow-e1">${GAMES[k].icon} ${GAMES[k].name}</span>`).join('');
 $('dice').onclick = () => {
   const d = $('dice'); d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
-  let n; do { n = pick(NAMES); } while (n === $('nick').value && NAMES.length > 1);
+  let n; do { n = pick(poolFor(S.gender)); } while (n === $('nick').value && NAMES.length > 1);
   $('nick').value = n;
 };
 $('btnFind').onclick = () => {
   const n = $('nick').value.trim();
   if (n.length < 2) { toast('Lütfen en az 2 harfli bir isim yaz ya da 🎲 e bas'); return; }
+  if (!S.gender) { toast('Lütfen cinsiyetini seç'); return; }
   S.name = n; try { localStorage.setItem('nick', n); } catch (e) {}
   startSearch();
 };
@@ -434,6 +579,7 @@ function resetSearchUi() {
 function resetSession() {
   S.opp = null; S.bot = false; S.room = null; S.msgs = []; S.topic = null; S.game = null; S.pendingInvite = null; S.sentInvite = null;
   S.oppLeft = false; S.matched = false; S.roomReady = false; S.ending = false; S.phase = 'search';
+  S.cnt = 0; S.friendSent = false; S.pendingFriend = false; S.lastSugg = null; clearTimeout(S.frTimer); $('frBanner').classList.add('hidden');
   Bot.token++; clearTimeout(S.joinTimer); clearTimeout(S.invTimer); clearTimeout(S.sentTimer);
   $('invBanner').classList.add('hidden'); $('sheetGames').classList.add('hidden'); $('gResult').classList.add('hidden');
   $('pin').classList.add('hidden'); $('msgs').innerHTML = ''; $('chatInput').disabled = false; $('chatInput').placeholder = 'Mesaj yaz…'; $('chatInput').value = '';
@@ -447,9 +593,9 @@ async function leaveRoom(notify) {
 function startSearch() {
   resetSession(); resetSearchUi(); show('scr-search');
   const ts = Date.now();
-  S.lobby = sb.channel('lobby-kapis-v1', { config: { presence: { key: SESSION_ID } } });
+  S.lobby = sb.channel('lobby-ilkdate-v1', { config: { presence: { key: SESSION_ID } } });
   S.lobby.on('presence', { event: 'sync' }, onLobbySync).subscribe(async st => {
-    if (st === 'SUBSCRIBED') { try { await S.lobby.track({ name: S.name, device: DEVICE_ID, ts, sid: SESSION_ID }); } catch (e) {} }
+    if (st === 'SUBSCRIBED') { try { await S.lobby.track({ name: S.name, device: DEVICE_ID, ts, sid: SESSION_ID, gender: S.gender }); } catch (e) {} }
     else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { $('sSub').textContent = 'Bağlantı kurulamadı. Botla devam edebilirsin.'; $('sBotBox').classList.remove('hidden'); }
   });
   S.botTimer = setTimeout(() => { if (S.phase === 'search' && !S.matched) $('sBotBox').classList.remove('hidden'); }, 5000);
@@ -466,12 +612,12 @@ function onLobbySync() {
   enterRoom(p, 'r-' + [SESSION_ID, p.sid].sort().join('-'));
 }
 function showMatched() {
-  $('sTitle').textContent = 'Rakip bulundu! 🎉'; $('sSub').textContent = S.opp.name + ' ile eşleştin'; $('sIcon').textContent = '🤝';
+  $('sTitle').textContent = 'Rakip bulundu! 🎉'; $('sSub').innerHTML = gsym(S.opp.gender) + ' <b>' + esc(S.opp.name) + '</b> ile eşleştin'; $('sIcon').textContent = '🤝';
   $('sBotBox').classList.add('hidden'); $('sCancel').classList.add('hidden'); $('sCount').textContent = '';
 }
 function enterRoom(p, roomId) {
   leaveLobby();
-  S.opp = { name: p.name, device: p.device, sid: p.sid }; S.room = roomId; S.leader = SESSION_ID < p.sid; S.roomReady = false;
+  S.opp = { name: p.name, device: p.device, sid: p.sid, gender: p.gender || 'n' }; S.room = roomId; S.leader = SESSION_ID < p.sid; S.roomReady = false;
   showMatched();
   const ch = sb.channel(roomId, { config: { broadcast: { self: false }, presence: { key: SESSION_ID } } });
   S.channel = ch;
@@ -495,7 +641,7 @@ function beginMatch() {
 }
 $('btnBot').onclick = () => {
   leaveLobby(); S.matched = true; S.bot = true; S.leader = true; S.roomReady = true;
-  S.opp = { name: pick(NAMES), device: 'bot', sid: 'bot' };
+  const bg = pick(['m', 'f']); S.opp = { name: pick(poolFor(bg)), device: 'bot-' + rnd(1000, 9999), sid: 'bot', gender: bg };
   showMatched(); beginMatch();
 };
 $('sCancel').onclick = () => { leaveLobby(); resetSession(); S.phase = 'login'; show('scr-login'); };
@@ -507,7 +653,7 @@ function launchGame(key, seed, leader, from) {
   $('invBanner').classList.add('hidden'); $('sheetGames').classList.add('hidden'); $('gResult').classList.add('hidden');
   S.phase = 'game'; show('scr-game');
   $('gTitle').textContent = GAMES[key].name; $('gIcon').textContent = GAMES[key].icon;
-  $('gMe').textContent = S.name; $('gOpp').textContent = S.opp.name;
+  $('gMe').innerHTML = gsym(S.gender) + ' ' + esc(S.name); $('gOpp').innerHTML = gsym(S.opp.gender) + ' ' + esc(S.opp.name);
   const body = $('gameBody'); body.innerHTML = '';
   const ctx = {
     seed, rng: mulberry32(seed), leader, body, timers: [], q: s => body.querySelector(s),
@@ -515,8 +661,10 @@ function launchGame(key, seed, leader, from) {
     finish: r => finishGame(key, r),
     after(ms, f) { const t = setTimeout(f, ms); ctx.timers.push(t); return t; }
   };
-  S.game = { key, ctx, from, done: false, inst: null };
-  S.game.inst = GCREATE[key](ctx);
+  const g = S.game = { key, ctx, from, done: false, inst: null, q: [] };
+  body.innerHTML = `<div class="text-center pop"><div class="text-6xl">${GAMES[key].icon}</div><div class="font-display text-2xl font-bold mt-3">${GAMES[key].name}</div><p class="text-mute text-sm mt-2 max-w-xs mx-auto leading-relaxed">${GAMES[key].rule}</p><div id="cd" class="font-display text-7xl font-extrabold text-pri mt-8">3</div></div>`;
+  let cdn = 3; const civ = setInterval(() => { cdn--; const c = $('cd'); if (cdn > 0 && c) c.textContent = cdn; }, 800);
+  ctx.after(2400, () => { clearInterval(civ); if (S.game !== g || g.done) return; body.innerHTML = ''; g.inst = GCREATE[key](ctx); g.q.forEach(m => g.inst.onMsg(m)); g.q = []; });
 }
 function finishGame(key, res) {
   const g = S.game; if (!g || g.key !== key || g.done) return;
@@ -566,20 +714,39 @@ function setTopic(q) {
   S.topic = q; $('pinTxt').textContent = q; $('pin').classList.remove('hidden');
   enterChat();
 }
+function setChatHeader() {
+  const G = GENDER[S.opp.gender] || GENDER.n;
+  $('chName').innerHTML = esc(S.opp.name) + ' ' + gsym(S.opp.gender);
+  const a = $('chAvatar'); a.textContent = S.opp.name.charAt(0).toUpperCase(); a.style.background = G.bg; a.style.color = G.color;
+}
 function enterChat() {
   S.phase = 'chat'; show('scr-chat');
-  $('chName').textContent = S.opp.name; $('chAvatar').textContent = S.opp.name.charAt(0).toUpperCase();
+  setChatHeader();
   addSys('Sohbet başladı. Buzları kırma zamanı! 👋');
   if (S.bot) setTimeout(() => { if (S.bot && !S.oppLeft) onNet('chat', { text: 'Bu soruyu hiç düşünmemiştim 😄 Önce sen cevapla bakalım!' }); }, 3000);
   setTimeout(() => $('chatInput').focus(), 100);
 }
 
 /* ================= SOHBET ================= */
-function addMsg(mine, text) { S.msgs.push({ mine, text, ts: Date.now() }); renderMsgs(); }
+function addMsg(mine, text) { S.msgs.push({ mine, text, ts: Date.now() }); renderMsgs(); S.cnt++; maybeSuggest(); }
+function maybeSuggest() {
+  if (!S.leader || S.cnt < 12) return;
+  if (S.phase !== 'chat' || S.game || S.sentInvite || S.pendingInvite || S.oppLeft) return;
+  S.cnt = 0; const g = pick(GKEYS.filter(k => k !== S.lastSugg)); S.lastSugg = g;
+  send('sg', { g }); addSugg(g);
+}
+function addSugg(g) { if (!GAMES[g]) return; S.msgs.push({ sugg: true, g, used: false }); renderMsgs(); }
+$('msgs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-sugg]'); if (!b) return;
+  const m = S.msgs[+b.dataset.sugg]; if (!m || m.used) return;
+  if (S.sentInvite || S.game || S.oppLeft) { toast('Şu an davet gönderilemez'); return; }
+  m.used = true; renderMsgs(); sendInvite(m.g);
+});
 function addSys(text) { S.msgs.push({ sys: true, text, ts: Date.now() }); renderMsgs(); }
 function renderMsgs() {
   const el = $('msgs');
-  el.innerHTML = S.msgs.map(m => {
+  el.innerHTML = S.msgs.map((m, i) => {
+    if (m.sugg) { const G = GAMES[m.g]; return `<div class="card p-3 mx-1 flex items-center gap-3 pop"><div class="w-11 h-11 rounded-2xl bg-sun text-xl flex items-center justify-center shrink-0">${G.icon}</div><div class="flex-1 text-sm leading-snug"><b>Sohbet uzadı 😄</b><br>Bir tur <b>${G.name}</b> oynayalım mı?</div><button data-sugg="${i}" class="btn btn-tonal btn-sm shrink-0" ${m.used ? 'disabled' : ''}>${m.used ? 'Gönderildi' : 'Davet Et'}</button></div>`; }
     if (m.sys) return `<div class="text-center"><span class="inline-block text-xs bg-surf3 text-mute rounded-full px-3 py-1">${esc(m.text)}</span></div>`;
     return `<div class="flex ${m.mine ? 'justify-end' : 'justify-start'}"><div class="max-w-[80%] px-4 py-2.5 text-[15px] leading-snug break-words ${m.mine ? 'bg-pri text-white rounded-3xl rounded-br-lg' : 'bg-surf text-ink shadow-e1 rounded-3xl rounded-bl-lg'}">${esc(m.text)}</div></div>`;
   }).join('');
@@ -596,8 +763,8 @@ function oppGone() {
   if (S.game) { S.game.ctx.timers.forEach(clearTimeout); S.game = null; }
   Bot.token++;
   $('gResult').classList.add('hidden'); $('invBanner').classList.add('hidden'); $('sheetGames').classList.add('hidden');
-  S.pendingInvite = null; S.sentInvite = null;
-  if (!$('chName').textContent || S.phase !== 'chat') { $('chName').textContent = S.opp ? S.opp.name : ''; $('chAvatar').textContent = S.opp ? S.opp.name.charAt(0).toUpperCase() : '?'; }
+  S.pendingInvite = null; S.sentInvite = null; S.pendingFriend = false; S.friendSent = false; $('frBanner').classList.add('hidden');
+  if (S.opp) setChatHeader();
   S.phase = 'chat'; show('scr-chat');
   $('chatStatus').textContent = 'ayrıldı'; $('chatInput').disabled = true; $('chatInput').placeholder = 'Rakip sohbetten ayrıldı';
   addSys('Rakip sohbetten ayrıldı. "Yeni Eşleşme" ile devam edebilirsin.');
@@ -664,7 +831,7 @@ $('btnReport').onclick = () => {
 $('repNo').onclick = () => $('modalReport').classList.add('hidden');
 $('repYes').onclick = async () => {
   if (!repReason) { toast('Lütfen bir sebep seç'); return; }
-  const messages = S.msgs.filter(m => !m.sys).slice(-30).map(m => ({ who: m.mine ? 'reporter' : 'reported', text: m.text, ts: m.ts }));
+  const messages = S.msgs.filter(m => !m.sys && !m.sugg).slice(-30).map(m => ({ who: m.mine ? 'reporter' : 'reported', text: m.text, ts: m.ts }));
   $('repYes').disabled = true;
   try {
     const { error } = await sb.from('reports').insert({ reported_device_id: S.opp.device, reported_name: S.opp.name, reporter_device_id: DEVICE_ID, reason: repReason, messages });
@@ -728,12 +895,12 @@ GCREATE.reflex = ctx => {
   const delay = 2000 + Math.floor(ctx.rng() * 3000);
   let state = 'wait', goT = 0, my = null, op = null, done = false;
   ctx.body.innerHTML = `<div class="w-full text-center">
-    <button data-k="pad" class="w-full h-72 rounded-[40px] shadow-e2 border-0 cursor-pointer text-2xl font-bold select-none" style="background:#FFDFD8;color:#4A140A;touch-action:manipulation">Bekle…<div class="text-sm font-normal mt-2 opacity-70">Yeşile dönünce hemen dokun</div></button>
+    <button data-k="pad" class="w-full h-72 rounded-[40px] shadow-e2 border-0 cursor-pointer text-2xl font-bold select-none" style="background:#FBE3DA;color:#4A140A;touch-action:manipulation">Bekle…<div class="text-sm font-normal mt-2 opacity-70">Yeşile dönünce hemen dokun</div></button>
     <div data-k="info" class="mt-5 text-sm text-mute h-10"></div></div>`;
   const pad = ctx.q('[data-k=pad]'), info = ctx.q('[data-k=info]');
   function submit(v) {
     my = v; ctx.send({ rt: v });
-    pad.style.background = '#EDE5D8'; pad.style.color = '#1F1B16';
+    pad.style.background = '#E6E1D4'; pad.style.color = '#1E1D1A';
     pad.innerHTML = v === -1 ? 'Erken bastın! 🙈' : v === 9999 ? 'Basmadın' : v + ' ms';
     info.textContent = 'Rakip bekleniyor…'; check();
   }
@@ -749,7 +916,7 @@ GCREATE.reflex = ctx => {
   pad.onpointerdown = e => { e.preventDefault(); if (my !== null) return; submit(state === 'wait' ? -1 : Math.round(performance.now() - goT)); };
   ctx.after(delay, () => {
     if (my !== null) return;
-    state = 'go'; goT = performance.now(); pad.style.background = '#5E8467'; pad.style.color = '#fff'; pad.innerHTML = 'ŞİMDİ!';
+    state = 'go'; goT = performance.now(); pad.style.background = '#5F8A70'; pad.style.color = '#fff'; pad.innerHTML = 'ŞİMDİ!';
     ctx.after(2500, () => { if (my === null) submit(9999); });
   });
   return { onMsg(d) { op = d.rt; if (my === null && op === -1) submit(9999); check(); } };
@@ -846,7 +1013,7 @@ GCREATE.xox = ctx => {
     <div class="text-xs text-mute mt-5">Her hamle için 12 saniyen var</div></div>`;
   const cells = [...ctx.body.querySelectorAll('button[data-i]')], st = ctx.q('[data-k=st]');
   function render() {
-    cells.forEach((c, i) => { c.textContent = b[i]; c.style.color = b[i] === 'X' ? '#5560B0' : '#D9715E'; c.disabled = done || !!b[i] || turn !== me; c.style.opacity = '1'; });
+    cells.forEach((c, i) => { c.textContent = b[i]; c.style.color = b[i] === 'X' ? '#4A55A8' : '#E07A5F'; c.disabled = done || !!b[i] || turn !== me; c.style.opacity = '1'; });
     st.textContent = done ? '' : turn === me ? 'Sıra sende' : 'Rakip düşünüyor…';
   }
   function arm() { clearTimeout(timer); if (!done && turn === me) timer = ctx.after(12000, () => { const free = b.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (free.length) click(pick(free)); }); }
