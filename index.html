@@ -1,0 +1,35 @@
+-- Banlı cihazlar
+create table if not exists public.banned_users (
+  id uuid primary key default gen_random_uuid(),
+  device_id text not null unique,
+  reason text,
+  created_at timestamptz not null default now()
+);
+
+-- Şikayetler
+create table if not exists public.reports (
+  id uuid primary key default gen_random_uuid(),
+  reported_device_id text not null,
+  reported_name text,
+  reporter_device_id text,
+  reason text not null,
+  messages jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists reports_created_idx on public.reports (created_at desc);
+
+-- Satır seviyesi güvenlik
+alter table public.banned_users enable row level security;
+alter table public.reports enable row level security;
+
+-- banned_users: ban kontrolü (select), admin işlemleri (insert/update/delete)
+create policy "banned_select" on public.banned_users for select to anon using (true);
+create policy "banned_insert" on public.banned_users for insert to anon with check (true);
+create policy "banned_update" on public.banned_users for update to anon using (true) with check (true);
+create policy "banned_delete" on public.banned_users for delete to anon using (true);
+
+-- reports: kullanıcı şikayet eder (insert), admin okur/siler
+create policy "reports_insert" on public.reports for insert to anon with check (true);
+create policy "reports_select" on public.reports for select to anon using (true);
+create policy "reports_delete" on public.reports for delete to anon using (true);
