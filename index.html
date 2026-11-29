@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0D080C">
-<meta name="description" content="İLKdate — Önce vibe, sonra sohbet. 5 hızlı soruda uyumunu gör, ortak çarkı çevir ve anonim ya da profilinle sohbet et.">
+<meta name="description" content="İLKdate — Önce vibe, sonra sohbet. 10 hızlı soruda uyumunu gör, ortak çarkı çevir ve anonim ya da profilinle sohbet et.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -38,14 +38,14 @@ tailwind.config = {
     --bg:#0D080C; --surf:#171016; --surf2:#221720; --surf3:#30202D;
     --ink:#FBF4F6; --mute:#A88D97; --bdr:rgba(255,255,255,.09);
     --pric:rgba(255,77,109,.18); --gold:#F4C977; --sec:#34D399; --secc:rgba(52,211,153,.16);
-    --glass:rgba(24,16,23,.86); --shadow:0 10px 28px rgba(0,0,0,.42);
+    --glass:rgba(24,16,23,.88); --shadow:0 10px 28px rgba(0,0,0,.42);
     --glow1:rgba(255,77,109,.22); --glow2:rgba(255,133,109,.15);
   }
   body.light{
     --bg:#FFF6F2; --surf:#FFFFFF; --surf2:#FDEEE8; --surf3:#F8DDD3;
     --ink:#2C141D; --mute:#7D5C67; --bdr:rgba(120,40,60,.11);
     --pric:rgba(255,77,109,.13); --gold:#B47B17; --sec:#109665; --secc:rgba(16,150,101,.13);
-    --glass:rgba(255,250,247,.88); --shadow:0 8px 24px rgba(120,40,60,.10);
+    --glass:rgba(255,250,247,.90); --shadow:0 8px 24px rgba(120,40,60,.10);
     --glow1:rgba(255,77,109,.16); --glow2:rgba(255,133,109,.14);
   }
   html,body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink)}
@@ -77,7 +77,7 @@ tailwind.config = {
   .chip.on[data-g=f]{background:rgba(236,72,153,.16);border-color:#EC4899;color:#EC4899}
   .tagpill{padding:.42rem .75rem;border-radius:9999px;font-size:12.5px;font-weight:500;background:var(--surf2);border:1px solid var(--bdr);color:var(--mute);cursor:pointer;transition:all .15s}
   .tagpill.on{background:rgba(244,201,119,.18);border-color:var(--gold);color:var(--ink)}
-  .qopt{min-height:106px;border-radius:1.4rem;background:var(--surf);border:1.5px solid var(--bdr);box-shadow:var(--shadow);font-weight:700;font-size:18px;line-height:1.25;padding:16px;cursor:pointer;transition:transform .12s,border-color .15s;color:var(--ink);font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+  .qopt{min-height:96px;border-radius:1.4rem;background:var(--surf);border:1.5px solid var(--bdr);box-shadow:var(--shadow);font-weight:700;font-size:17.5px;line-height:1.25;padding:14px;cursor:pointer;transition:transform .12s,border-color .15s;color:var(--ink);font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
   .qopt:active{transform:scale(.96);border-color:#FF4D6D}
 
   /* Avatar Animasyonları */
@@ -89,6 +89,12 @@ tailwind.config = {
   .av-tilt svg .av-head{animation:avTilt 3.4s ease-in-out infinite;transform-origin:50% 70%}
   .av-pulse svg .av-head{animation:avPulse 2.6s ease-in-out infinite;transform-origin:center}
   .av-eyes{animation:avBlink 4.2s infinite;transform-origin:50% 48%}
+
+  /* Çark & İşaretçi Animasyonları */
+  @keyframes ptrTick{0%,100%{transform:translateX(-50%) rotate(0deg)}50%{transform:translateX(-50%) rotate(-18deg)}}
+  .ptr-spin{animation:ptrTick .14s ease-in-out infinite;transform-origin:50% 15%}
+  @keyframes wheelGlow{0%,100%{box-shadow:0 0 22px rgba(255,77,109,.3)}50%{box-shadow:0 0 42px rgba(244,201,119,.55)}}
+  .wheel-glow{animation:wheelGlow 1.1s ease-in-out infinite}
 
   .ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #FF4D6D;opacity:0;animation:pulse 2.4s ease-out infinite}
   .ring:nth-child(2){animation-delay:.8s}.ring:nth-child(3){animation-delay:1.6s}
@@ -134,7 +140,6 @@ tailwind.config = {
       <div class="flex items-center justify-between gap-2">
         <div class="font-display text-2xl font-extrabold tracking-tight">İLK<span class="text-pri">date</span> <span class="text-pri">♥</span></div>
         <div class="flex items-center gap-1.5">
-          <!-- Ana ekrana ekle & Tema & Ses sadece ana ekranda -->
           <button id="btnPwaTop" title="Ana Ekrana Ekle" class="hidden w-9 h-9 rounded-full bg-pric text-pri border border-pri/30 items-center justify-center text-sm cursor-pointer">📲</button>
           <button id="btnTheme" title="Açık / Koyu Mod" class="w-9 h-9 rounded-full bg-surf2 border flex items-center justify-center text-base cursor-pointer" style="border-color:var(--bdr)">☀️</button>
           <button id="btnSound" title="Ses efektleri" class="w-9 h-9 rounded-full bg-surf2 border flex items-center justify-center text-sm cursor-pointer" style="border-color:var(--bdr)">🔊</button>
@@ -163,97 +168,103 @@ tailwind.config = {
       <div id="tabPlay" class="pb-6">
         <div class="px-1">
           <h1 class="font-display text-[32px] leading-[1.06] font-extrabold">Önce <span class="text-transparent bg-clip-text bg-gradient-to-r from-pri to-pri2">vibe,</span> sonra sohbet.</h1>
-          <p class="text-mute text-sm mt-1.5 leading-relaxed">5 soruda uyumunu gör, sohbete geç ve ortak çarkı çevir.</p>
+          <p class="text-mute text-sm mt-1.5 leading-relaxed">10 hızlı soruda uyumunu gör, karar ver ve konulu çarkı çevir.</p>
         </div>
 
-        <!-- Anonim Mod / Normal Mod Seçici -->
-        <div class="card p-3.5 mt-4 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-2xl shrink-0">🎭</span>
-            <div class="min-w-0">
-              <div class="text-sm font-bold">Anonim Gir</div>
-              <div class="text-[11px] text-mute leading-tight">Hiç bilgi girmeden direkt karışık eşleş</div>
+        <!-- KAYITLI PROFİLİ OLAN KULLANICI GÖRÜNÜMÜ (İsim/Form gizli, sadece Eşleşme Bul & Anonim Eşleş) -->
+        <div id="readyView" class="hidden mt-4 space-y-3 pop">
+          <div class="card p-4 flex items-center gap-3.5">
+            <div id="savedAvPreview" class="w-16 h-16 rounded-2xl overflow-hidden shrink-0"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span id="savedName" class="font-display font-bold text-lg truncate"></span>
+                <span id="savedGender"></span>
+              </div>
+              <div id="savedMeta" class="text-xs text-mute mt-0.5 truncate"></div>
+              <div id="savedWant" class="text-[11px] font-semibold text-pri mt-1"></div>
             </div>
+            <button id="btnEditProfile" class="btn btn-soft btn-sm shrink-0">✏️ Düzenle</button>
           </div>
-          <input id="anonToggle" type="checkbox" class="w-5 h-5 accent-[#FF4D6D] cursor-pointer shrink-0">
+
+          <button id="btnQuickFind" class="btn btn-fill w-full h-14 text-base">💘 Eşleşme Bul</button>
+          <button id="btnQuickAnon" class="btn btn-soft w-full h-13 text-[15px]">🎭 Anonim Eşleş <span class="text-xs text-mute font-normal">(Karışık)</span></button>
         </div>
 
-        <!-- Anonim Mod Kartı -->
-        <div id="anonBox" class="hidden card p-5 mt-3 text-center pop space-y-3">
-          <div id="anonAvPreview" class="w-20 h-20 mx-auto"></div>
-          <div>
-            <div class="font-display text-xl font-extrabold">Gizli Mod Aktif 🎭</div>
-            <p class="text-xs text-mute mt-1 leading-relaxed">İsim, cinsiyet veya yaş girmeden otomatik kod adıyla <b>karışık</b> olarak eşleşirsin.</p>
-          </div>
-          <button id="btnFindAnon" class="btn btn-fill w-full h-14 text-base">🎭 Hemen Anonim Eşleş</button>
-        </div>
-
-        <!-- Normal Profil Kartı -->
-        <div id="profileBox" class="card p-4 mt-3 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="relative shrink-0">
-              <div id="myAvPreview" class="w-16 h-16 rounded-2xl overflow-hidden bg-surf2 border flex items-center justify-center" style="border-color:var(--bdr)"></div>
-              <button id="btnAvDice" type="button" title="Avatarı değiştir" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-pri text-white text-[11px] flex items-center justify-center border-0 cursor-pointer shadow">🎲</button>
+        <!-- İLK GİRİŞ / PROFİL OLUŞTURMA FORMU -->
+        <div id="setupView" class="hidden mt-4 space-y-3 pop">
+          <div id="profileBox" class="card p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">✨ Kimliğini Oluştur (1 kez)</span>
+              <span class="text-[11px] text-mute">Sonra hep bu kimlikle girersin</span>
             </div>
-            <div class="flex-1 min-w-0">
-              <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Takma adın</label>
-              <div class="mt-1 flex items-center gap-1.5">
-                <input id="nick" maxlength="16" autocomplete="off" placeholder="Bir isim yaz…" class="flex-1 min-w-0 h-11 rounded-2xl bg-surf2 border px-3.5 text-sm text-ink outline-none focus:border-pri" style="border-color:var(--bdr)">
-                <button id="dice" title="Rastgele isim" class="shrink-0 w-11 h-11 rounded-2xl bg-surf2 border text-lg active:scale-95 transition cursor-pointer" style="border-color:var(--bdr)">🎲</button>
+
+            <div class="flex items-center gap-3">
+              <div class="relative shrink-0">
+                <div id="myAvPreview" class="w-16 h-16 rounded-2xl overflow-hidden bg-surf2 border flex items-center justify-center" style="border-color:var(--bdr)"></div>
+                <button id="btnAvDice" type="button" title="Avatarı değiştir" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-pri text-white text-[11px] flex items-center justify-center border-0 cursor-pointer shadow">🎲</button>
+              </div>
+              <div class="flex-1 min-w-0">
+                <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Takma adın</label>
+                <div class="mt-1 flex items-center gap-1.5">
+                  <input id="nick" maxlength="16" autocomplete="off" placeholder="Bir isim yaz…" class="flex-1 min-w-0 h-11 rounded-2xl bg-surf2 border px-3.5 text-sm text-ink outline-none focus:border-pri" style="border-color:var(--bdr)">
+                  <button id="dice" title="Rastgele isim" class="shrink-0 w-11 h-11 rounded-2xl bg-surf2 border text-lg active:scale-95 transition cursor-pointer" style="border-color:var(--bdr)">🎲</button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Yaşın</label>
+                <select id="age" class="mt-1 w-full h-11 rounded-2xl bg-surf2 border px-2.5 text-sm text-ink outline-none focus:border-pri" style="border-color:var(--bdr)"></select>
+              </div>
+              <div class="col-span-2">
+                <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Cinsiyetin (Avatar atar)</label>
+                <div id="genders" class="grid grid-cols-2 gap-2 mt-1">
+                  <button data-g="m" class="chip">♂ Erkek</button>
+                  <button data-g="f" class="chip">♀ Kadın</button>
+                </div>
+              </div>
+            </div>
+
             <div>
-              <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Yaşın</label>
-              <select id="age" class="mt-1 w-full h-11 rounded-2xl bg-surf2 border px-2.5 text-sm text-ink outline-none focus:border-pri" style="border-color:var(--bdr)"></select>
-            </div>
-            <div class="col-span-2">
-              <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Cinsiyetin (Avatar atar)</label>
-              <div id="genders" class="grid grid-cols-2 gap-2 mt-1">
-                <button data-g="m" class="chip">♂ Erkek</button>
-                <button data-g="f" class="chip">♀ Kadın</button>
+              <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Eşleşmek istediğim cinsiyet</label>
+              <div id="wants" class="grid grid-cols-3 gap-2 mt-1">
+                <button data-w="m" data-g="m" class="chip">♂ Erkek</button>
+                <button data-w="f" data-g="f" class="chip">♀ Kadın</button>
+                <button data-w="any" class="chip">💞 Karışık</button>
               </div>
             </div>
-          </div>
 
-          <div>
-            <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Eşleşmek istediğim cinsiyet</label>
-            <div id="wants" class="grid grid-cols-3 gap-2 mt-1">
-              <button data-w="m" data-g="m" class="chip">♂ Erkek</button>
-              <button data-w="f" data-g="f" class="chip">♀ Kadın</button>
-              <button data-w="any" class="chip">💞 Karışık</button>
+            <div>
+              <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Bugünkü modun</label>
+              <div id="vibes" class="flex flex-wrap gap-1.5 mt-1"></div>
             </div>
-          </div>
 
-          <div>
-            <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Bugünkü modun</label>
-            <div id="vibes" class="flex flex-wrap gap-1.5 mt-1"></div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between">
-              <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">İlgi alanların</label>
-              <span id="tagHint" class="text-[11px] text-gold font-semibold">0 / 3</span>
+            <div>
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">İlgi alanların</label>
+                <span id="tagHint" class="text-[11px] text-gold font-semibold">0 / 3</span>
+              </div>
+              <div id="tagsBox" class="flex flex-wrap gap-1.5 mt-1"></div>
             </div>
-            <div id="tagsBox" class="flex flex-wrap gap-1.5 mt-1"></div>
-          </div>
 
-          <div>
-            <div class="flex items-center justify-between">
-              <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Mini bio (isteğe bağlı)</label>
-              <button id="bioDice" type="button" class="text-[11px] text-pri font-semibold bg-transparent border-0 cursor-pointer">🎲 Öneri</button>
+            <div>
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-semibold text-mute uppercase tracking-wider">Mini bio (isteğe bağlı)</label>
+                <button id="bioDice" type="button" class="text-[11px] text-pri font-semibold bg-transparent border-0 cursor-pointer">🎲 Öneri</button>
+              </div>
+              <input id="bio" maxlength="90" autocomplete="off" placeholder="Örn: Kahve, gece yürüyüşü ve iyi müzik…" class="mt-1 w-full h-11 rounded-2xl bg-surf2 border px-3.5 text-sm text-ink outline-none focus:border-pri" style="border-color:var(--bdr)">
             </div>
-            <input id="bio" maxlength="90" autocomplete="off" placeholder="Örn: Kahve, gece yürüyüşü ve iyi müzik…" class="mt-1 w-full h-11 rounded-2xl bg-surf2 border px-3.5 text-sm text-ink outline-none focus:border-pri" style="border-color:var(--bdr)">
+
+            <button id="btnFind" class="btn btn-fill w-full h-14 text-base">💘 Kaydet & Eşleşme Bul</button>
           </div>
 
-          <button id="btnFind" class="btn btn-fill w-full h-14 text-base">💘 Eşleşme Bul</button>
+          <button id="btnFindAnon" class="btn btn-soft w-full h-13 text-[15px]">🎭 Hiç Bilgi Girmeden Anonim Eşleş</button>
         </div>
 
         <div class="grid grid-cols-3 gap-2 mt-4">
-          <div class="card p-3"><div class="text-lg">⚡</div><div class="text-xs font-bold mt-1">5 Hızlı Soru</div><div class="text-[11px] text-mute leading-tight mt-0.5">Tahmin yok, gerçek uyum</div></div>
-          <div class="card p-3"><div class="text-lg">🎡</div><div class="text-xs font-bold mt-1">Ortak Çark</div><div class="text-[11px] text-mute leading-tight mt-0.5">Onaylı 25 flört sorusu</div></div>
+          <div class="card p-3"><div class="text-lg">⚡</div><div class="text-xs font-bold mt-1">10 Hızlı Soru</div><div class="text-[11px] text-mute leading-tight mt-0.5">Uyumunu ölç & zıtlıkları gör</div></div>
+          <div class="card p-3"><div class="text-lg">🎡</div><div class="text-xs font-bold mt-1">8 Konulu Çark</div><div class="text-[11px] text-mute leading-tight mt-0.5">Şehvet, Flört, Cesaret & daha fazlası</div></div>
           <div class="card p-3"><div class="text-lg">💬</div><div class="text-xs font-bold mt-1">Kalıcı DM</div><div class="text-[11px] text-mute leading-tight mt-0.5">Arkadaş ekle, sohbet et</div></div>
         </div>
       </div>
@@ -286,7 +297,7 @@ tailwind.config = {
     <button id="sCancel" class="btn btn-soft mt-6">Vazgeç</button>
   </section>
 
-  <!-- 5 SORULUK VİBE CHECK -->
+  <!-- 10 SORULUK VİBE CHECK -->
   <section id="scr-quiz" class="screen hidden absolute inset-0 flex-col">
     <div class="px-5 safe-t pb-2 shrink-0">
       <div class="flex items-center gap-3">
@@ -295,14 +306,14 @@ tailwind.config = {
           <div class="font-display font-bold text-lg leading-tight truncate" id="qOpp"></div>
           <div class="text-xs text-mute" id="qOppMeta">Vibe Check</div>
         </div>
-        <span class="text-[11px] font-semibold bg-pric text-pri rounded-full px-2.5 py-1">5 Soru</span>
+        <span class="text-[11px] font-semibold bg-pric text-pri rounded-full px-2.5 py-1">10 Soru</span>
       </div>
-      <div id="qDots" class="flex gap-1.5 mt-4"></div>
+      <div id="qDots" class="flex gap-1 mt-4"></div>
     </div>
     <div id="quizBody" class="flex-1 overflow-y-auto px-5 pb-6 flex flex-col"></div>
   </section>
 
-  <!-- EŞLEŞME KARTI -->
+  <!-- EŞLEŞME KARTI (KABUL ET / REDDET) -->
   <section id="scr-match" class="screen hidden absolute inset-0 flex-col overflow-y-auto px-5 safe-t pb-6">
     <div id="matchBody" class="w-full my-auto pb-4"></div>
   </section>
@@ -320,11 +331,20 @@ tailwind.config = {
         <button id="btnFriend" class="btn btn-sec btn-sm shrink-0">➕ Ekle</button>
       </div>
       <div class="grid grid-cols-4 gap-1.5 mt-3">
-        <button id="btnWheelFlirt" class="btn btn-gold btn-sm px-1 text-[11.5px]">🔥 Flört Çarkı</button>
-        <button id="btnWheelFun" class="btn btn-tonal btn-sm px-1 text-[11.5px]">🎡 Soru Çarkı</button>
+        <button id="btnWheelSpin" class="btn btn-gold btn-sm px-1 text-[11.5px]">🎡 Çark Çevir</button>
+        <button id="btnOpposites" class="btn btn-tonal btn-sm px-1 text-[11.5px]">⚡ Zıtlıklar <span id="oppCntBadge"></span></button>
         <button id="btnReport" class="btn btn-sm px-1 text-[11.5px] bg-errc text-err">🚩 Şikayet</button>
         <button id="btnLeave" class="btn btn-soft btn-sm px-1 text-[11.5px]">🚪 Ayrıl</button>
       </div>
+    </div>
+
+    <!-- Zıtlıklar Sekmesi / Çekmecesi -->
+    <div id="oppositesPanel" class="hidden mx-3 mt-2.5 card p-3.5 shrink-0 max-h-60 overflow-y-auto pop border border-pri/30">
+      <div class="flex items-center justify-between mb-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-pri">⚡ Zıt Cevaplarınız (Konuşma Konusu Yap)</div>
+        <button id="closeOpposites" class="text-xs text-mute bg-transparent border-0 cursor-pointer">✕ Kapat</button>
+      </div>
+      <div id="oppositesList" class="flex flex-col gap-2"></div>
     </div>
 
     <div id="pin" class="hidden mx-3 mt-2.5 rounded-2xl bg-surf2 border px-3.5 py-2 shrink-0" style="border-color:var(--bdr)">
@@ -359,8 +379,7 @@ tailwind.config = {
           <div id="dmName" class="font-bold truncate text-[15px]"></div>
           <div id="dmStatus" class="text-xs text-mute truncate">çevrimdışı</div>
         </div>
-        <button id="dmWheelFlirt" class="btn btn-gold btn-sm shrink-0">🔥 Çark</button>
-        <button id="dmWheelFun" class="btn btn-tonal btn-sm shrink-0">🎡 Soru</button>
+        <button id="dmWheelSpin" class="btn btn-gold btn-sm shrink-0">🎡 Çark Çevir</button>
       </div>
     </div>
 
@@ -427,27 +446,32 @@ tailwind.config = {
     </div>
     <div class="flex gap-2 mt-3">
       <button id="wheelReqNo" class="btn btn-soft btn-sm flex-1">✕ Hayır</button>
-      <button id="wheelReqYes" class="btn btn-fill btn-sm flex-1">🎡 Çevir!</button>
+      <button id="wheelReqYes" class="btn btn-fill btn-sm flex-1">🎡 Çevrilsin!</button>
     </div>
   </div>
 
-  <!-- Çarkıfelek Modalı -->
-  <div id="modalWheel" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- 8 KONULU ÇARKIFELEK MODALI (EMOJİSİZ ÇARK) -->
+  <div id="modalWheel" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card p-5 w-full text-center pop">
-      <div id="wheelTitle" class="font-display text-xl font-extrabold">🔥 Flört Çarkı</div>
-      <div id="wheelSub" class="text-xs text-mute mt-0.5">Çark dönüyor, bakalım şansına ne gelecek!</div>
+      <div class="font-display text-xl font-extrabold">Konu Çarkı</div>
+      <div id="wheelSub" class="text-xs text-mute mt-0.5">Çark dönüyor, hangi konu gelecek?</div>
 
-      <div class="relative w-64 h-64 mx-auto my-5">
-        <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 text-2xl drop-shadow">🔻</div>
-        <div id="wheelRotor" class="w-full h-full rounded-full shadow-xl" style="transition:transform 3.3s cubic-bezier(.15,.85,.15,1)">
-          <svg id="wheelSvg" viewBox="0 0 200 200" class="w-full h-full"></svg>
+      <div class="relative w-72 h-72 mx-auto my-5">
+        <!-- Üst Ok -->
+        <div id="wheelPtr" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-lg">
+          <svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 26 L3 4 Q14 9 25 4 Z" fill="#F4C977" stroke="#0D080C" stroke-width="2"/></svg>
         </div>
-        <div class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-surf border-2 border-pri flex items-center justify-center text-xl shadow z-10">💘</div>
+        <div id="wheelWrap" class="w-full h-full rounded-full p-1 bg-surf3">
+          <div id="wheelRotor" class="w-full h-full rounded-full overflow-hidden" style="transition:transform 3.6s cubic-bezier(.12,.88,.18,1)">
+            <svg id="wheelSvg" viewBox="0 0 200 200" class="w-full h-full"></svg>
+          </div>
+        </div>
+        <div class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-surf border-2 border-gold flex items-center justify-center text-xs font-display font-extrabold text-gold shadow z-10">İLK</div>
       </div>
 
       <div id="wheelResultBox" class="hidden rounded-2xl bg-surf2 border p-4 pop text-center" style="border-color:var(--bdr)">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-gold">✨ Çarktan Çıkan Soru</div>
-        <div id="wheelResultTxt" class="font-display font-bold text-lg mt-1 leading-snug"></div>
+        <div id="wheelResultCat" class="inline-block text-[11px] font-bold uppercase tracking-wider bg-pric text-pri rounded-full px-3 py-0.5"></div>
+        <div id="wheelResultTxt" class="font-display font-bold text-lg mt-2 leading-snug"></div>
         <button id="wheelClose" class="btn btn-fill w-full mt-3 btn-sm">Sohbete Dön 💬</button>
       </div>
     </div>
@@ -572,20 +596,13 @@ function makePwaIcon(size) {
 
 function initPwa() {
   try {
-    const icon192 = makePwaIcon(192);
-    const icon512 = makePwaIcon(512);
+    const icon192 = makePwaIcon(192), icon512 = makePwaIcon(512);
     $('appleIcon').href = icon192;
     const manifest = {
-      name: 'İLKdate — Önce Vibe, Sonra Sohbet',
-      short_name: 'İLKdate',
-      description: '5 hızlı soruda uyumunu gör, ortak çarkı çevir ve anonim ya da profilinle sohbet et.',
-      start_url: location.href.split('#')[0],
-      scope: './',
-      display: 'standalone',
-      orientation: 'portrait',
-      theme_color: isLight ? '#FFF6F2' : '#0D080C',
-      background_color: isLight ? '#FFF6F2' : '#0D080C',
-      lang: 'tr',
+      name: 'İLKdate — Önce Vibe, Sonra Sohbet', short_name: 'İLKdate',
+      description: '10 hızlı soruda uyumunu gör, ortak çarkı çevir ve anonim ya da profilinle sohbet et.',
+      start_url: location.href.split('#')[0], scope: './', display: 'standalone', orientation: 'portrait',
+      theme_color: isLight ? '#FFF6F2' : '#0D080C', background_color: isLight ? '#FFF6F2' : '#0D080C', lang: 'tr',
       icons: [
         { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
         { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -598,67 +615,47 @@ function initPwa() {
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   if (isStandalone) return;
-
   if (isMobile) {
-    $('btnPwaTop').classList.remove('hidden');
-    $('btnPwaTop').classList.add('flex');
-    let hiddenBanner = false;
-    try { hiddenBanner = localStorage.getItem('ilkdate_a2hs_hide') === '1'; } catch (e) {}
+    $('btnPwaTop').classList.remove('hidden'); $('btnPwaTop').classList.add('flex');
+    let hiddenBanner = false; try { hiddenBanner = localStorage.getItem('ilkdate_a2hs_hide') === '1'; } catch (e) {}
     if (!hiddenBanner) $('a2hsBanner').classList.remove('hidden');
   }
 }
 
 window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  $('btnPwaTop').classList.remove('hidden');
-  $('btnPwaTop').classList.add('flex');
-  let hiddenBanner = false;
-  try { hiddenBanner = localStorage.getItem('ilkdate_a2hs_hide') === '1'; } catch (e) {}
+  e.preventDefault(); deferredInstallPrompt = e;
+  $('btnPwaTop').classList.remove('hidden'); $('btnPwaTop').classList.add('flex');
+  let hiddenBanner = false; try { hiddenBanner = localStorage.getItem('ilkdate_a2hs_hide') === '1'; } catch (e) {}
   if (!hiddenBanner) $('a2hsBanner').classList.remove('hidden');
 });
-
 window.addEventListener('appinstalled', () => {
-  deferredInstallPrompt = null;
-  $('a2hsBanner').classList.add('hidden');
-  $('btnPwaTop').classList.add('hidden');
+  deferredInstallPrompt = null; $('a2hsBanner').classList.add('hidden'); $('btnPwaTop').classList.add('hidden');
   toast('İLKdate ana ekrana eklendi! 🎉');
 });
-
 async function triggerInstall() {
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
-    const res = await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    if (res && res.outcome === 'accepted') {
-      $('a2hsBanner').classList.add('hidden');
-      return;
-    }
+    const res = await deferredInstallPrompt.userChoice; deferredInstallPrompt = null;
+    if (res && res.outcome === 'accepted') { $('a2hsBanner').classList.add('hidden'); return; }
   }
   const ua = navigator.userAgent || '';
   const isIos = /iPhone|iPad|iPod/i.test(ua);
   const isInApp = /Twitter|X\/|Instagram|FBAN|FBAV|Line|TikTok/i.test(ua);
   let html = '';
   if (isInApp) {
-    html = `<div><b>1.</b> Ekranın sağ üst veya sağ altındaki menüden (<b>⋯</b> / <b>⋮</b> / <b>⎋</b>) <b>"Tarayıcıda Aç"</b> (Safari veya Chrome) seçeneğine dokun.</div>
-            <div><b>2.</b> Tarayıcıda açıldıktan sonra menüden <b>"Ana Ekrana Ekle"</b> de.</div>`;
+    html = `<div><b>1.</b> Ekranın sağ üst veya sağ altındaki menüden (<b>⋯</b> / <b>⋮</b> / <b>⎋</b>) <b>"Tarayıcıda Aç"</b> seçeneğine dokun.</div>
+            <div><b>2.</b> Safari/Chrome açıldıktan sonra menüden <b>"Ana Ekrana Ekle"</b> de.</div>`;
   } else if (isIos) {
     html = `<div><b>1.</b> Safari alt veya üst çubuğundaki <b>Paylaş (⎋)</b> simgesine dokun.</div>
-            <div><b>2.</b> Açılan menüyü biraz yukarı kaydırıp <b>"Ana Ekrana Ekle ➕"</b> seçeneğine bas.</div>`;
+            <div><b>2.</b> Açılan menüyü yukarı kaydırıp <b>"Ana Ekrana Ekle ➕"</b> seçeneğine bas.</div>`;
   } else {
     html = `<div><b>1.</b> Tarayıcının sağ üst köşesindeki <b>⋮</b> menüsüne dokun.</div>
             <div><b>2.</b> <b>"Ana ekrana ekle"</b> veya <b>"Uygulamayı yükle"</b> seçeneğine dokun.</div>`;
   }
-  $('a2hsSteps').innerHTML = html;
-  $('modalA2hs').classList.remove('hidden');
+  $('a2hsSteps').innerHTML = html; $('modalA2hs').classList.remove('hidden');
 }
-
-$('a2hsInstall').onclick = triggerInstall;
-$('btnPwaTop').onclick = triggerInstall;
-$('a2hsDismiss').onclick = () => {
-  $('a2hsBanner').classList.add('hidden');
-  try { localStorage.setItem('ilkdate_a2hs_hide', '1'); } catch (e) {}
-};
+$('a2hsInstall').onclick = triggerInstall; $('btnPwaTop').onclick = triggerInstall;
+$('a2hsDismiss').onclick = () => { $('a2hsBanner').classList.add('hidden'); try { localStorage.setItem('ilkdate_a2hs_hide', '1'); } catch (e) {} };
 $('a2hsModalClose').onclick = () => $('modalA2hs').classList.add('hidden');
 
 /* ================= TEMA & SES ================= */
@@ -695,7 +692,7 @@ function playSfx(type) {
       o.start(now + start); o.stop(now + start + dur);
     };
     if (type === 'pop') tone(540, 0.08, 0, 0.045);
-    else if (type === 'tick') tone(920, 0.03, 0, 0.025, 'triangle');
+    else if (type === 'tick') tone(860, 0.028, 0, 0.025, 'triangle');
     else if (type === 'msg') tone(680, 0.1, 0, 0.04);
     else if (type === 'heart') { tone(587, 0.12, 0, 0.045); tone(880, 0.16, 0.08, 0.045); }
     else if (type === 'spark') { tone(523, 0.12, 0, 0.05); tone(659, 0.12, 0.09, 0.05); tone(784, 0.2, 0.18, 0.05); }
@@ -709,8 +706,7 @@ function launchConfetti(n = 28) {
   const cols = ['#FF4D6D','#FF856D','#F4C977','#34D399','#60A5FA','#F472B6'];
   for (let i = 0; i < n; i++) setTimeout(() => {
     const c = document.createElement('div'); c.className = 'conf';
-    c.style.left = rnd(5, 95) + '%';
-    c.style.background = pick(cols);
+    c.style.left = rnd(5, 95) + '%'; c.style.background = pick(cols);
     c.style.animationDuration = (1.6 + Math.random() * 1) + 's';
     $('app').appendChild(c); setTimeout(() => c.remove(), 2700);
   }, i * 28);
@@ -812,9 +808,9 @@ const NAMES_M = ['Emre','Mert','Can','Kerem','Burak','Kaan','Arda','Berk','Cem',
 const NAMES_F = ['Zeynep','Elif','Selin','İrem','Defne','Yağmur','Melis','Naz','Ece','Gizem','Buse','Ada','Ceren','Derya','Sena','Pelin','Aslı','Dilara','Hande','Ebru','Mira','Lara'];
 const poolFor = g => g === 'm' ? NAMES_M : g === 'f' ? NAMES_F : NAMES_M.concat(NAMES_F);
 const GENDER = {
-  m: { sym: '♂', color: '#3B82F6' },
-  f: { sym: '♀', color: '#EC4899' },
-  anon: { sym: '🎭', color: '#A855F7' }
+  m: { sym: '♂', color: '#3B82F6', label: 'Erkek' },
+  f: { sym: '♀', color: '#EC4899', label: 'Kadın' },
+  anon: { sym: '🎭', color: '#A855F7', label: 'Anonim' }
 };
 const gsym = g => { const G = GENDER[g] || GENDER.anon; return `<span style="color:${G.color};font-weight:700">${G.sym}</span>`; };
 
@@ -834,6 +830,7 @@ const COMPLIMENTS = [
   '☕ Keşke şu an karşılıklı kahve içiyor olsaydık!'
 ];
 
+/* 10 Hızlı Vibe Sorusu Havuzu */
 const QS_RAW = `İlk buluşmada tercihin|Kahve & uzun sohbet|Akşam yemeği
 Mesajlaşırken|Uzun & detaylı|Kısa & net
 Flörtte ilk adımı|Ben atarım|Karşı taraf atsın
@@ -868,89 +865,145 @@ Buz kırmak için|Espri yaparım|Samimi bir soru sorarım
 Hesap|Ben öderim|Yarı yarıya
 İlgi duyunca|Belli ederim|Gizlerim
 Önce|İç dünya & enerji|Dış görünüş
-İlk öpücük|Planlı an|Doğal gelsin`;
+İlk öpücük|Planlı an|Doğal gelsin
+Sesli mesaj|Severim|Yazışmak daha iyi
+Sosyal medyada|Paylaşırım|Gizli tutarım
+Kamp mı otel mi|Çadır & doğa|Konforlu otel
+Randevuya|Erken gelirim|Biraz bekletirim
+Sürpriz çiçek|Çok severim|Gerek yok
+Küsünce|Hemen barışırım|Naz yaparım
+Konserde|En ön sıra|Biraz geride
+Kahvaltı|Evde hazırlamak|Dışarıda serpme
+Hafta sonu|Macera & gezi|Evde dinlenme
+Güvenmek|Çabuk güvenirim|Zamanla güvenirim`;
 const QS = QS_RAW.trim().split('\n').map(l => { const p = l.split('|'); return { q: p[0], o: [p[1], p[2]] }; });
 
-const WHEEL_FLIRT = [
-  'Beni ilk gördüğün anda hakkında aklından geçen ilk cümle ne olurdu? 👀',
-  'Flörtte seni 10 saniyede tavlayan o gizli hareket nedir?',
-  'Şu an aynı masada kahve içiyor olsaydık gözlerime bakıp ilk ne söylerdin?',
-  'Aşkta en büyük kırmızı bayrağın ve yeşil bayrağın neler?',
-  'İlk buluşmada el ele tutuşmaya ne kadar yakınsın? 😏',
-  'Bana şu an samimi bir iltifat etmen gerekse ne derdin?',
-  'Mesajlaşırken karşı taraftan duyduğunda kalbini hızlandıran kelime ne?',
-  'İkimiz plansız bir hafta sonu kaçamağı yapsak nereye giderdik?',
-  'Buluşmada sence en çekici detay nedir: ses tonu, bakışlar ya da koku?',
-  'Birinden hoşlandığını nasıl belli edersin, yoksa gizler misin?',
-  'Şimdiye kadar aldığın en güzel ya da en cesur flört mesajı neydi?',
-  'Sevgilinin telefonunda görmek isteyeceğin tatlı şey ne olurdu?',
-  'Romantik bir akşam yemeği mi, sahilde sabaha kadar yürümek mi?',
-  'Bana 10 üzerinden ilk izlenim puanı versen kaç verirsin ve neden?',
-  'İlk öpücük sence planlı bir anda mı gelmeli yoksa tamamen spontane mi?',
-  'Sevgiline taktığın ya da takacağın en tatlı lakap ne olurdu?',
-  'Flört ettiğin biri geç cevap verince ne hissedersin?',
-  'Seni kıskanmayan biri mi, tatlı tatlı kıskanan biri mi?',
-  'Bir ilişkiyi ayakta tutan en önemli şey sence tutku mu, güven mi?',
-  'Beni tek bir emojiyle tanımlaman gerekse hangisini seçerdin?',
-  'Gece 02:00’de "uyumadıysan çıkalım" mesajına cevabın ne olur?',
-  'Sence iyi bir öpücükten önce hangi atmosfer şart?',
-  'Karşındakinin sesini ilk kez duyduğunda en çok neye dikkat edersin?',
-  'Aşk için şehir veya düzen değiştirir miydin?',
-  'Şu an sohbetimizden nasıl bir enerji alıyorsun, dürüstçe söyle 🔥'
-];
-
-const WHEEL_FUN = [
-  'Hayatının geri kalanında tek bir yemek yiyecek olsan hangisi olurdu?',
-  'Yarın sabah 1 milyon dolarla uyansan ilk yapacağın çılgınlık ne?',
-  'Çocukken inandığın en komik şey neydi?',
-  'Bir günlüğüne görünmez olsan ilk nereye giderdin?',
-  'En son ne zaman karnın ağrıyana kadar güldün?',
-  'Telefonunda en çok kullandığın son 3 emoji hangileri? 📱',
-  'Sence seni en iyi anlatan film veya dizi karakteri kim?',
-  'Bir süper gücün olsa uçmak mı, zihin okumak mı seçerdin?',
-  'Hayatında aldığın en riskli ama "iyi ki yaptım" dediğin karar neydi?',
-  'Gece 3’te canın sıkılınca ne yaparsın?',
-  'Dünyanın herhangi bir şehrinde 1 yıl yaşama hakkın olsa nereyi seçersin?',
-  'En sevdiğin ama kimseye pek itiraf etmediğin şarkı hangisi?',
-  'Issız bir adaya düşsen yanına alacağın 3 şey ne olurdu?',
-  'Kendinde en çok sevdiğin huyun ve değiştirmek istediğin huyun ne?',
-  'Sabah alarmını kaç kere ertelersin?',
-  'Bir zaman makinen olsa geçmişe mi geleceğe mi giderdin?',
-  'Arkadaş grubunda senin rolün ne: organizatör, espri makinesi, dinleyici?',
-  'Şu an hiç düşünmeden bavulu toplayıp nereye gitmek isterdin?',
-  'Hayatının filmi çekilse adı ne olurdu?',
-  'İlk buluşmada başından geçen en garip ya da komik olay ne?',
-  'Kahve mi çay mı, yoksa gece atıştırmalığı mı?',
-  'Birine hediye edeceğin en yaratıcı şey ne olurdu?',
-  'İnsanlarda ilk 5 saniyede neyi fark edersin?',
-  'En büyük hayalin gerçekleşse ertesi gün ne yapardın?',
-  'Bugün modunu en çok yükseltecek şey ne olurdu?'
+/* 8 KONULU ÇARK KATEGORİLERİ (Emojisiz çark dilimleri) */
+const WHEEL_CATS = [
+  {
+    key: 'Şehvet', color: '#E11D48',
+    qs: [
+      'Karşındakinde seni en çok tahrik eden fiziksel veya davranışsal detay nedir?',
+      'Loş ışık, yakın mesafe ve yavaş bir müzik... Devamında aklından ne geçer?',
+      'Bir öpücükte senin için en önemli olan şey nedir: tempo, bakışlar ya da dokunuş?',
+      'En çekici bulduğun iltifat ya da kulakta fısıldanacak cümle hangisi?',
+      'Şu an aynı odada baş başa olsaydık aramızdaki mesafeyi ne kadar azaltırdın?',
+      'Ten teması senin için ilişkide yüzde kaç önemlidir?',
+      'Tutkulu bir gecenin olmazsa olmazı senin için nedir?'
+    ]
+  },
+  {
+    key: 'Flört', color: '#FF4D6D',
+    qs: [
+      'Beni ilk gördüğün anda hakkında aklından geçen ilk cümle ne olurdu?',
+      'Flörtte seni 10 saniyede tavlayan o gizli hareket nedir?',
+      'Bana 10 üzerinden ilk izlenim puanı versen kaç verirsin ve neden?',
+      'İlk buluşmada el ele tutuşmaya ne kadar yakınsın?',
+      'Mesajlaşırken karşı taraftan duyduğunda kalbini hızlandıran kelime ne?',
+      'Birinden hoşlandığını nasıl belli edersin, yoksa gizler misin?',
+      'Şu an sohbetimizden nasıl bir enerji alıyorsun, dürüstçe söyle.'
+    ]
+  },
+  {
+    key: 'Cesaret', color: '#F97316',
+    qs: [
+      'Şu an bana karşı içinde tuttuğun en cesur düşünceyi tek cümlede yaz.',
+      'Hayatında yaptığın en çılgın veya "bunu nasıl yaptım" dediğin an neydi?',
+      'Buluşsak ilk 5 dakikada bana meydan okuyacağın şey ne olurdu?',
+      'Telefonunda son arattığın ama kimsenin bilmesini istemediğin şey ne?',
+      'Bir ilişki içinde yaptığın en büyük cesaret gösterisi neydi?',
+      'Şu an sana "hadi buluşuyoruz" desem 1 saat içinde çıkar mıydın?',
+      'Kendi kırmızı bayrağını dürüstçe itiraf et!'
+    ]
+  },
+  {
+    key: 'Romantik', color: '#EC4899',
+    qs: [
+      'Seni en çok etkileyen ve unutamadığın romantik jest neydi?',
+      'Sevdiğin biriyle yağmur altında mı yürümek istersin, yıldızları mı izlemek?',
+      'Aşk senin için tek cümlede ne ifade ediyor?',
+      'Sevgiline taktığın ya da takacağın en tatlı lakap ne olurdu?',
+      'Birinin sana "seni özledim" demesi mi daha güzel, habersiz kapına gelmesi mi?',
+      'Uzun bir günün ardından sevdiğin kişinin omzunda olmak nasıl hissettirir?',
+      'Sence gerçek aşk zamanla mı oluşur, ilk bakışta mı?'
+    ]
+  },
+  {
+    key: 'İtiraf', color: '#8B5CF6',
+    qs: [
+      'Eski ilişkilerinden çıkardığın en büyük ders neydi?',
+      'Flört ettiğin biri geç cevap verince içten içe ne düşünürsün?',
+      'Kimseye pek itiraf etmediğin ama çok sevdiğin gizli bir zevkin var mı?',
+      'Birini kıskandığında bunu belli etmemek için ne yaparsın?',
+      'İlk buluşmada karşı tarafta seni anında soğutan şey nedir?',
+      'Hiç birine aşık olup söyleyemediğin oldu mu?',
+      'Bugüne kadar söylediğin en masum ama komik yalan neydi?'
+    ]
+  },
+  {
+    key: 'Gece', color: '#4F46E5',
+    qs: [
+      'Gece 02:00’de "uyumadıysan çıkalım" mesajına cevabın ne olur?',
+      'Gece yarısı arabada müzik açıp nereye sürmek isterdin?',
+      'Uykun kaçtığında aklına en çok neler gelir?',
+      'Gece sohbetlerini gündüz sohbetlerinden daha samimi yapan şey ne sence?',
+      'Bir geceyi sabaha kadar sadece konuşarak geçireceğin kişide ne ararsın?',
+      'Gece atıştırmalığı olarak vazgeçemediğin şey ne?',
+      'Yatağa girmeden önce mutlaka yaptığın bir alışkanlığın var mı?'
+    ]
+  },
+  {
+    key: 'Mizah', color: '#10B981',
+    qs: [
+      'İlk buluşmada başına gelen en garip veya en komik olay neydi?',
+      'Beni tek bir film karakterine benzetecek olsan kim olurdum?',
+      'En son ne zaman karnın ağrıyana kadar güldün ve sebebi neydi?',
+      'Dünyadaki en saçma ama gizlice hak verdiğin kural hangisi?',
+      'Zombi kıyameti çıksa hayatta kalmak için ilk ne yapardın?',
+      'Kendinle ilgili en komik huyun nedir?',
+      'Sence bu sohbet bir dizi bölümü olsa adı ne olurdu?'
+    ]
+  },
+  {
+    key: 'Hayal', color: '#0EA5E9',
+    qs: [
+      'İkimiz plansız bir hafta sonu kaçamağı yapsak nereye giderdik?',
+      'Yarın sabah 1 milyon dolarla uyansan ilk yapacağın şey ne olurdu?',
+      'Dünyanın herhangi bir yerinde 1 yıl yaşayacak olsan neresi olurdu?',
+      'Bir süper gücün olsa zihin okumak mı, görünmez olmak mı seçerdin?',
+      'Hayalindeki mükemmel ilk date nasıl başlar, nasıl biter?',
+      '10 yıl sonraki kendine tek bir cümle bırakacak olsan ne yazardın?',
+      'Bir günlüğüne başka birinin hayatını yaşayacak olsan kimi seçerdin?'
+    ]
+  }
 ];
 
 const BOT_REPLIES = [
   'Haha bu iyiydi 😄', 'Valla bunu hiç düşünmemiştim, mantıklı!', 'Ooo iddialı cevap 👀',
   'Peki sen olsan ne yapardın?', 'Kesinlikle aynı kafadayız bu arada', '😂😂 çok iyi',
   'Hmm biraz daha anlatsana kendini', 'Seninle konuşmak bayağı keyifliymiş 😊',
-  'Çark fikri efsane olmuş bu arada', 'Detay ver bakalım, merak ettim!'
+  'Çarktan tam da yerinde soru geldi ha 🔥', 'Detay ver bakalım, merak ettim!'
 ];
 const REACTS = ['❤️','🔥','😂','😍','🥹'];
 
 /* ================= DURUM ================= */
 const S = {
-  anon:false, name:'', age:22, gender:'', want:'', avatarId:0, vibe:VIBES[0], tags:[], bio:'',
+  setupDone:false, editMode:false, anon:false,
+  name:'', age:22, gender:'', want:'', avatarId:0, vibe:VIBES[0], tags:[], bio:'',
   opp:null, bot:false, room:null, channel:null, lobby:null, leader:false,
-  msgs:[], phase:'login', oppLeft:false, matched:false, roomReady:false, searching:false, ending:false,
+  msgs:[], opposites:[], phase:'login', oppLeft:false, matched:false, roomReady:false, searching:false, ending:false,
   trackedOnce:false, lobbyTs:0, pendPair:null, myGo:false, oppGo:false, quizSeed:0,
   qsRetry:null, botTimer:null, joinTimer:null, syncIv:null, pairTimer:null, frTimer:null, typT:null,
   lastTyp:0, lastHeart:0, friendSent:false, pendingFriend:false, compat:0, chatTok:0,
-  usedWheel:{ flirt:new Set(), fun:new Set() }, wheelBusy:false, pendingWheel:null, wheelRot:0,
+  usedWheel:{}, wheelBusy:false, pendingWheel:null, wheelRot:0,
   dmFriend:null, dmCh:null, dmTypT:null, dmLastTyp:0
 };
 const Q = { qs:[], i:0, own:[], oppAns:null, started:false, submitted:false, done:false, timers:[], stepT:null, cdIv:null, lock:0 };
 function qTimers() { Q.timers.forEach(clearTimeout); Q.timers = []; clearTimeout(Q.stepT); clearInterval(Q.cdIv); }
 function qAfter(ms, f) { const t = setTimeout(f, ms); Q.timers.push(t); return t; }
 
-/* ================= PROFİL & AVATAR ================= */
+/* ================= PROFİL & KİMLİK YÖNETİMİ ================= */
+const PROF_KEY = 'ilkdate_profile_v4';
 function initProfileInputs() {
   const ageEl = $('age');
   for (let a = 18; a <= 45; a++) {
@@ -960,8 +1013,8 @@ function initProfileInputs() {
   $('tagsBox').innerHTML = TAGS.map(t => `<button type="button" data-t="${esc(t)}" class="tagpill">${esc(t)}</button>`).join('');
 
   try {
-    const p = JSON.parse(localStorage.getItem('ilkdate_profile_v3') || '{}');
-    if (typeof p.anon === 'boolean') S.anon = p.anon;
+    const p = JSON.parse(localStorage.getItem(PROF_KEY) || '{}');
+    if (p.setupDone && p.name && (p.gender === 'm' || p.gender === 'f') && p.want) S.setupDone = true;
     if (p.gender === 'm' || p.gender === 'f') S.gender = p.gender;
     if (p.want === 'm' || p.want === 'f' || p.want === 'any') S.want = p.want;
     if (p.age) S.age = +p.age;
@@ -974,9 +1027,22 @@ function initProfileInputs() {
   } catch (e) { $('nick').value = pick(poolFor('')); S.avatarId = rnd(0, 24); }
 
   S.name = $('nick').value.trim();
-  ageEl.value = S.age; $('bio').value = S.bio; $('anonToggle').checked = S.anon;
-  $('anonAvPreview').innerHTML = avatarHtml('anon', 0);
-  syncAnonUi(); syncProfileChips(); renderMyAvatar();
+  ageEl.value = S.age; $('bio').value = S.bio;
+  syncProfileChips(); renderMyAvatar(); renderHomeIdentityMode();
+}
+
+function renderHomeIdentityMode() {
+  const showReady = S.setupDone && !S.editMode;
+  $('readyView').classList.toggle('hidden', !showReady);
+  $('setupView').classList.toggle('hidden', showReady);
+  if (showReady) {
+    $('savedAvPreview').innerHTML = avatarHtml(S.gender, S.avatarId);
+    $('savedName').textContent = S.name;
+    $('savedGender').innerHTML = gsym(S.gender);
+    $('savedMeta').textContent = `${S.age} yaş · ${S.vibe}`;
+    const wantLabel = S.want === 'm' ? '♂ Erkek arıyor' : S.want === 'f' ? '♀ Kadın arıyor' : '💞 Karışık arıyor';
+    $('savedWant').textContent = wantLabel;
+  }
 }
 
 function renderMyAvatar() {
@@ -984,19 +1050,14 @@ function renderMyAvatar() {
   else $('myAvPreview').innerHTML = avatarHtml(S.gender, S.avatarId);
 }
 
-function syncAnonUi() {
-  $('anonBox').classList.toggle('hidden', !S.anon);
-  $('profileBox').classList.toggle('hidden', S.anon);
-}
-
-function saveProfile() {
-  S.anon = $('anonToggle').checked;
+function saveProfile(markDone = false) {
   S.name = $('nick').value.trim().replace(/\s+/g, ' ');
   S.age = +$('age').value || 22;
   S.bio = $('bio').value.trim().slice(0, 90);
+  if (markDone) S.setupDone = true;
   try {
-    localStorage.setItem('ilkdate_profile_v3', JSON.stringify({
-      anon: S.anon, name: S.name, age: S.age, gender: S.gender, want: S.want,
+    localStorage.setItem(PROF_KEY, JSON.stringify({
+      setupDone: S.setupDone, name: S.name, age: S.age, gender: S.gender, want: S.want,
       avatarId: S.avatarId, vibe: S.vibe, tags: S.tags, bio: S.bio
     }));
   } catch (e) {}
@@ -1010,34 +1071,34 @@ function syncProfileChips() {
   $('tagHint').textContent = S.tags.length + ' / 3';
 }
 
-$('anonToggle').onchange = () => { S.anon = $('anonToggle').checked; syncAnonUi(); saveProfile(); playSfx('pop'); };
 document.querySelectorAll('#genders .chip').forEach(b => b.onclick = () => {
   const g = b.dataset.g;
   if (S.gender !== g) S.avatarId = rnd(0, 24);
-  S.gender = g;
-  syncProfileChips(); renderMyAvatar(); saveProfile(); playSfx('pop');
+  S.gender = g; syncProfileChips(); renderMyAvatar(); saveProfile(false); playSfx('pop');
 });
-document.querySelectorAll('#wants .chip').forEach(b => b.onclick = () => { S.want = b.dataset.w; syncProfileChips(); saveProfile(); playSfx('pop'); });
+document.querySelectorAll('#wants .chip').forEach(b => b.onclick = () => { S.want = b.dataset.w; syncProfileChips(); saveProfile(false); playSfx('pop'); });
 $('btnAvDice').onclick = () => {
   if (!S.gender) { toast('Önce cinsiyetini seç 😊'); return; }
   S.avatarId = (S.avatarId + rnd(1, 24)) % 25;
-  renderMyAvatar(); saveProfile(); playSfx('pop');
+  renderMyAvatar(); saveProfile(false); playSfx('pop');
 };
-$('vibes').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.vibe = b.dataset.v; syncProfileChips(); saveProfile(); playSfx('pop'); });
+$('vibes').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.vibe = b.dataset.v; syncProfileChips(); saveProfile(false); playSfx('pop'); });
 $('tagsBox').addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
   const t = b.dataset.t;
   if (S.tags.includes(t)) S.tags = S.tags.filter(x => x !== t);
   else { if (S.tags.length >= 3) { toast('En fazla 3 ilgi alanı seçebilirsin'); return; } S.tags.push(t); }
-  syncProfileChips(); saveProfile(); playSfx('pop');
+  syncProfileChips(); saveProfile(false); playSfx('pop');
 });
-['nick','age','bio'].forEach(id => $(id).addEventListener('change', saveProfile));
+['nick','age','bio'].forEach(id => $(id).addEventListener('change', () => saveProfile(false)));
 $('dice').onclick = () => {
   const d = $('dice'); d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
   const pool = poolFor(S.gender); let n, k = 0; do { n = pick(pool); k++; } while (n === $('nick').value && k < 10);
-  $('nick').value = n; saveProfile(); playSfx('pop');
+  $('nick').value = n; saveProfile(false); playSfx('pop');
 };
-$('bioDice').onclick = () => { $('bio').value = pick(BIO_SAMPLES); saveProfile(); playSfx('pop'); };
+$('bioDice').onclick = () => { $('bio').value = pick(BIO_SAMPLES); saveProfile(false); playSfx('pop'); };
+
+$('btnEditProfile').onclick = () => { S.editMode = true; renderHomeIdentityMode(); playSfx('pop'); };
 
 function getActiveProfile() {
   if (S.anon) {
@@ -1054,17 +1115,24 @@ function getActiveProfile() {
   };
 }
 
-$('btnFind').onclick = () => {
-  saveProfile();
+function startNormalSearch() {
+  saveProfile(false);
   if (S.name.length < 2) { toast('Lütfen en az 2 harfli bir isim yaz'); return; }
   if (!S.gender) { toast('Lütfen cinsiyetini seç'); return; }
   if (!S.want) { toast('Eşleşmek istediğin cinsiyeti seç'); return; }
+  saveProfile(true);
+  S.editMode = false; S.anon = false;
+  renderHomeIdentityMode();
   playSfx('pop'); startSearch();
-};
-$('btnFindAnon').onclick = () => {
-  S.anon = true; saveProfile(); playSfx('pop'); startSearch();
-};
-$('nick').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnFind').click(); });
+}
+function startAnonSearch() {
+  S.anon = true; playSfx('pop'); startSearch();
+}
+$('btnFind').onclick = startNormalSearch;
+$('btnQuickFind').onclick = startNormalSearch;
+$('btnFindAnon').onclick = startAnonSearch;
+$('btnQuickAnon').onclick = startAnonSearch;
+$('nick').addEventListener('keydown', e => { if (e.key === 'Enter') startNormalSearch(); });
 
 /* ================= ÇEVRİMİÇİ & ARKADAŞ DM ================= */
 const FR_KEY = 'ilkdate_friends_v3';
@@ -1114,7 +1182,7 @@ function addFriend(o) {
 }
 
 const dmKey = dev => 'ilkdate_dm_v3_' + dev;
-const dmWheelKey = dev => 'ilkdate_dmwheel_v3_' + dev;
+const dmWheelKey = dev => 'ilkdate_dmwheel_v4_' + dev;
 function getDmMsgs(dev) { try { return JSON.parse(localStorage.getItem(dmKey(dev)) || '[]'); } catch (e) { return []; } }
 function saveDmMsg(dev, msg) {
   const list = getDmMsgs(dev);
@@ -1126,11 +1194,17 @@ function saveDmMsg(dev, msg) {
 function getDmUsedWheel(dev) {
   try {
     const o = JSON.parse(localStorage.getItem(dmWheelKey(dev)) || '{}');
-    return { flirt: new Set(o.flirt || []), fun: new Set(o.fun || []) };
-  } catch (e) { return { flirt: new Set(), fun: new Set() }; }
+    const out = {};
+    for (const k in o) out[k] = new Set(o[k]);
+    return out;
+  } catch (e) { return {}; }
 }
 function saveDmUsedWheel(dev, w) {
-  try { localStorage.setItem(dmWheelKey(dev), JSON.stringify({ flirt: [...w.flirt], fun: [...w.fun] })); } catch (e) {}
+  try {
+    const out = {};
+    for (const k in w) out[k] = [...w[k]];
+    localStorage.setItem(dmWheelKey(dev), JSON.stringify(out));
+  } catch (e) {}
 }
 function getUnread() { try { return JSON.parse(localStorage.getItem(UNREAD_KEY) || '{}'); } catch (e) { return {}; } }
 function addUnread(dev, delta) {
@@ -1181,7 +1255,7 @@ $('friendsList').addEventListener('click', async e => {
 
 function openDm(friend) {
   if (S.dmCh) { try { sb.removeChannel(S.dmCh); } catch (e) {} S.dmCh = null; }
-  S.dmFriend = friend; S.phase = 'dm'; S.wheelBusy = false; S.pendingWheel = null;
+  S.dmFriend = friend; S.phase = 'dm'; S.wheelBusy = false; S.pendingWheel = false;
   S.usedWheel = getDmUsedWheel(friend.device);
   addUnread(friend.device, 0); renderFriends();
   $('dmBanner').classList.add('hidden'); $('wheelReqBanner').classList.add('hidden');
@@ -1207,7 +1281,7 @@ function updateDmOnlineStatus() {
 
 $('dmBack').onclick = () => {
   if (S.dmCh) { try { sb.removeChannel(S.dmCh); } catch (e) {} S.dmCh = null; }
-  S.dmFriend = null; S.phase = 'login'; S.wheelBusy = false; S.pendingWheel = null;
+  S.dmFriend = null; S.phase = 'login'; S.wheelBusy = false; S.pendingWheel = false;
   $('wheelReqBanner').classList.add('hidden'); $('modalWheel').classList.add('hidden');
   show('scr-login'); setTab('friends'); renderFriends();
 };
@@ -1229,7 +1303,7 @@ function onDmNet(t, d) {
   } else if (t === 'react') {
     applyDmReaction(d.id, d.emoji);
   } else if (t === 'wreq') {
-    onWheelRequest(d);
+    onWheelRequest();
   } else if (t === 'wres') {
     onWheelResponse(d);
   }
@@ -1279,8 +1353,7 @@ $('dmHeart').onclick = () => {
   if (Date.now() - S.lastHeart < 600) return; S.lastHeart = Date.now();
   sendDmNet('heart', {}); spawnHearts(6); playSfx('heart');
 };
-$('dmWheelFlirt').onclick = () => requestWheel('flirt');
-$('dmWheelFun').onclick = () => requestWheel('fun');
+$('dmWheelSpin').onclick = () => requestWheel();
 
 function applyDmReaction(id, emoji) {
   if (!S.dmFriend || !REACTS.includes(emoji)) return;
@@ -1294,7 +1367,7 @@ function renderDmMsgs() {
   if (!S.dmFriend) return;
   const list = getDmMsgs(S.dmFriend.device);
   const el = $('dmMsgs');
-  el.innerHTML = list.length ? list.map(m => renderBubbleHtml(m, 'dm')).join('') : `<div class="m-auto text-center text-mute text-sm px-6">Sohbete başlamak için yaz ya da yukarıdan <b>🔥 Çark</b> çevir!</div>`;
+  el.innerHTML = list.length ? list.map(m => renderBubbleHtml(m, 'dm')).join('') : `<div class="m-auto text-center text-mute text-sm px-6">Sohbete başlamak için yaz ya da yukarıdan <b>🎡 Çark Çevir</b>!</div>`;
   el.scrollTop = el.scrollHeight;
 }
 $('dmMsgs').addEventListener('click', e => {
@@ -1304,22 +1377,22 @@ $('dmMsgs').addEventListener('click', e => {
   if (msgEl) toggleReactBar(msgEl.dataset.msgId);
 });
 
-/* ================= ORTAK ONAYLI ÇARKIFELEK ================= */
-function buildWheelSvg(cat) {
-  const cols = cat === 'flirt'
-    ? ['#FF4D6D','#F43F5E','#FB7185','#E11D48','#FF856D','#F59E0B']
-    : ['#6366F1','#8B5CF6','#EC4899','#10B981','#3B82F6','#F59E0B'];
-  const slices = 12, step = 360 / slices;
+/* ================= 8 KONULU ORTAK ÇARKIFELEK (EMOJİSİZ) ================= */
+function buildWheelSvg() {
+  const slices = WHEEL_CATS.length, step = 360 / slices;
   let paths = '';
   for (let i = 0; i < slices; i++) {
-    const a1 = (i * step - 90) * Math.PI / 180, a2 = ((i + 1) * step - 90) * Math.PI / 180;
+    const cat = WHEEL_CATS[i];
+    const a1Deg = i * step - 90, a2Deg = (i + 1) * step - 90;
+    const midDeg = i * step - 90 + step / 2;
+    const a1 = a1Deg * Math.PI / 180, a2 = a2Deg * Math.PI / 180, mid = midDeg * Math.PI / 180;
     const x1 = 100 + 96 * Math.cos(a1), y1 = 100 + 96 * Math.sin(a1);
     const x2 = 100 + 96 * Math.cos(a2), y2 = 100 + 96 * Math.sin(a2);
-    const tx = 100 + 64 * Math.cos((a1 + a2) / 2), ty = 100 + 64 * Math.sin((a1 + a2) / 2);
-    paths += `<path d="M100,100 L${x1},${y1} A96,96 0 0,1 ${x2},${y2} Z" fill="${cols[i % cols.length]}" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>`;
-    paths += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff">${cat === 'flirt' ? (i % 2 ? '🔥' : '💋') : (i % 2 ? '✨' : '🎲')}</text>`;
+    const tx = 100 + 62 * Math.cos(mid), ty = 100 + 62 * Math.sin(mid);
+    paths += `<path d="M100,100 L${x1},${y1} A96,96 0 0,1 ${x2},${y2} Z" fill="${cat.color}" stroke="rgba(255,255,255,.32)" stroke-width="1.5"/>`;
+    paths += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#fff" transform="rotate(${midDeg},${tx},${ty})">${esc(cat.key)}</text>`;
   }
-  $('wheelSvg').innerHTML = paths + `<circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3"/>`;
+  $('wheelSvg').innerHTML = paths + `<circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`;
 }
 
 function sendWheelNet(t, d) {
@@ -1327,50 +1400,62 @@ function sendWheelNet(t, d) {
   else send(t, d);
 }
 
-function requestWheel(cat) {
+function requestWheel() {
   if (S.phase === 'chat' && S.oppLeft) { toast('Rakip ayrıldı'); return; }
   if (S.phase === 'dm' && S.dmFriend && !onlineSet.has(S.dmFriend.device)) {
     toast('Ortak çark için arkadaşının çevrimiçi olması gerekir 😊'); return;
   }
   if (S.wheelBusy) { toast('Çark onayı zaten bekleniyor…'); return; }
   S.wheelBusy = true; playSfx('pop');
-  const label = cat === 'flirt' ? '🔥 Flört Çarkı' : '🎡 Muhabbet Çarkı';
-  if (S.phase === 'chat') addSys(`⏳ ${label} için karşı tarafın onayı bekleniyor…`);
+  if (S.phase === 'chat') addSys('⏳ Çark çevirme için karşı tarafın onayı bekleniyor…');
   else toast('Arkadaşının çark onayı bekleniyor…');
 
-  sendWheelNet('wreq', { cat });
+  sendWheelNet('wreq', {});
   clearTimeout(S.wheelWaitT);
   S.wheelWaitT = setTimeout(() => { if (S.wheelBusy) { S.wheelBusy = false; toast('Çark isteği yanıtsız kaldı'); } }, 20000);
 }
 
-function onWheelRequest(d) {
-  if (!d || (d.cat !== 'flirt' && d.cat !== 'fun')) return;
+function onWheelRequest() {
   if (S.pendingWheel || S.wheelBusy) { sendWheelNet('wres', { ok: false }); return; }
-  S.pendingWheel = d.cat; playSfx('spark');
+  S.pendingWheel = true; playSfx('spark');
   const oppName = S.phase === 'dm' ? S.dmFriend.name : S.opp.name;
-  const label = d.cat === 'flirt' ? '🔥 Flört Çarkı' : '🎡 Soru Çarkı';
-  $('wheelReqTxt').innerHTML = `<b>${esc(oppName)}</b> ${label}'nı çevirmek istiyor! Ortak çevrilsin mi?`;
+  $('wheelReqTxt').innerHTML = `<b>${esc(oppName)}</b> konu çarkını çevirmek istiyor! Çevrilsin mi?`;
   $('wheelReqBanner').classList.remove('hidden');
+}
+
+function pickUnusedWheelPick() {
+  const availCats = [];
+  for (let c = 0; c < WHEEL_CATS.length; c++) {
+    const key = WHEEL_CATS[c].key;
+    const used = S.usedWheel[key] || new Set();
+    if (used.size < WHEEL_CATS[c].qs.length) availCats.push(c);
+  }
+  if (!availCats.length) {
+    S.usedWheel = {};
+    toast('Tüm konular ve sorular tamamlandı, çark sıfırlandı!');
+    for (let c = 0; c < WHEEL_CATS.length; c++) availCats.push(c);
+  }
+  const catIdx = pick(availCats);
+  const cat = WHEEL_CATS[catIdx];
+  const used = S.usedWheel[cat.key] || new Set();
+  const availQs = [];
+  for (let i = 0; i < cat.qs.length; i++) if (!used.has(i)) availQs.push(i);
+  const qIdx = pick(availQs);
+  return { catIdx, qIdx, jitter: rnd(-12, 12), turns: rnd(5, 7) };
 }
 
 function respondWheel(ok) {
   if (!S.pendingWheel) return;
-  const cat = S.pendingWheel; S.pendingWheel = null;
+  S.pendingWheel = false;
   $('wheelReqBanner').classList.add('hidden');
   if (!ok) {
     sendWheelNet('wres', { ok: false });
     if (S.phase === 'chat') addSys('Çark çevirmeyi reddettin');
     return;
   }
-  const pool = cat === 'flirt' ? WHEEL_FLIRT : WHEEL_FUN;
-  let used = S.usedWheel[cat];
-  if (used.size >= pool.length) { used.clear(); toast('Tüm sorular bitti, çark yenilendi!'); }
-  const avail = [];
-  for (let i = 0; i < pool.length; i++) if (!used.has(i)) avail.push(i);
-  const idx = pick(avail);
-  const extraSpins = rnd(4, 6) * 360 + rnd(10, 340);
-  sendWheelNet('wres', { ok: true, cat, idx, extraSpins });
-  spinWheelTogether(cat, idx, extraSpins);
+  const p = pickUnusedWheelPick();
+  sendWheelNet('wres', { ok: true, ...p });
+  spinWheelTogether(p.catIdx, p.qIdx, p.jitter, p.turns);
 }
 $('wheelReqYes').onclick = () => respondWheel(true);
 $('wheelReqNo').onclick = () => respondWheel(false);
@@ -1382,47 +1467,60 @@ function onWheelResponse(d) {
     else toast('Çark isteği reddedildi');
     return;
   }
-  spinWheelTogether(d.cat, d.idx, d.extraSpins);
+  spinWheelTogether(d.catIdx, d.qIdx, d.jitter || 0, d.turns || 5);
 }
 
-function spinWheelTogether(cat, idx, extraSpins) {
+function spinWheelTogether(catIdx, qIdx, jitter, turns) {
   clearTimeout(S.wheelWaitT); S.wheelBusy = false;
-  const pool = cat === 'flirt' ? WHEEL_FLIRT : WHEEL_FUN;
-  const qText = pool[idx] || pool[0];
-  S.usedWheel[cat].add(idx);
+  const cat = WHEEL_CATS[catIdx] || WHEEL_CATS[0];
+  const qText = cat.qs[qIdx] || cat.qs[0];
+  if (!S.usedWheel[cat.key]) S.usedWheel[cat.key] = new Set();
+  S.usedWheel[cat.key].add(qIdx);
   if (S.phase === 'dm' && S.dmFriend) saveDmUsedWheel(S.dmFriend.device, S.usedWheel);
 
-  buildWheelSvg(cat);
-  $('wheelTitle').textContent = cat === 'flirt' ? '🔥 Flört Çarkı' : '🎡 Muhabbet Çarkı';
-  $('wheelSub').textContent = `Çark dönüyor… (${S.usedWheel[cat].size}/${pool.length})`;
+  buildWheelSvg();
+  $('wheelSub').textContent = 'Çark dönüyor, bakalım şansına hangi konu gelecek…';
   $('wheelResultBox').classList.add('hidden');
+
+  const step = 360 / WHEEL_CATS.length; // 45 deg
+  const desiredMod = (360 - (catIdx * step + step / 2) + jitter + 360) % 360;
+  const curMod = ((S.wheelRot % 360) + 360) % 360;
+  const delta = (desiredMod - curMod + 360) % 360;
+
   const rotor = $('wheelRotor');
   rotor.style.transition = 'none';
-  rotor.style.transform = `rotate(${S.wheelRot % 360}deg)`;
-  void rotor.offsetWidth;
-  S.wheelRot = (S.wheelRot % 360) + (extraSpins || 1800);
-  rotor.style.transition = 'transform 3.2s cubic-bezier(.15,.85,.15,1)';
   rotor.style.transform = `rotate(${S.wheelRot}deg)`;
+  void rotor.offsetWidth;
+
+  S.wheelRot = S.wheelRot + turns * 360 + delta;
+  rotor.style.transition = 'transform 3.6s cubic-bezier(.12,.88,.18,1)';
+  rotor.style.transform = `rotate(${S.wheelRot}deg)`;
+
+  $('wheelPtr').classList.add('ptr-spin');
+  $('wheelWrap').classList.add('wheel-glow');
   $('modalWheel').classList.remove('hidden');
 
   let ticks = 0;
-  const tickIv = setInterval(() => { ticks++; playSfx('tick'); if (ticks >= 14) clearInterval(tickIv); }, 200);
+  const tickIv = setInterval(() => { ticks++; playSfx('tick'); if (ticks >= 18) clearInterval(tickIv); }, 170);
 
   setTimeout(() => {
     clearInterval(tickIv);
-    playSfx('match'); launchConfetti(26);
+    $('wheelPtr').classList.remove('ptr-spin');
+    $('wheelWrap').classList.remove('wheel-glow');
+    playSfx('match'); launchConfetti(28);
+    $('wheelResultCat').textContent = 'Konu: ' + cat.key;
     $('wheelResultTxt').textContent = qText;
     $('wheelResultBox').classList.remove('hidden');
-    $('wheelSub').textContent = 'Sıra sizde, bakalım kim daha dürüst? 👀';
+    $('wheelSub').textContent = `Çark "${cat.key}" üzerinde durdu!`;
 
     if (S.phase === 'chat') {
-      addIce(qText, cat);
+      addIce(qText, cat.key);
       if (S.bot) Bot.chat({ text: qText });
     } else if (S.phase === 'dm' && S.dmFriend) {
-      const msg = { id: 'w-' + Date.now() + '-' + idx, mine: false, ice: true, cat, text: qText, ts: Date.now() };
+      const msg = { id: 'w-' + Date.now() + '-' + qIdx, mine: false, ice: true, cat: cat.key, text: qText, ts: Date.now() };
       saveDmMsg(S.dmFriend.device, msg); renderDmMsgs();
     }
-  }, 3300);
+  }, 3700);
 }
 $('wheelClose').onclick = () => $('modalWheel').classList.add('hidden');
 
@@ -1493,11 +1591,12 @@ function onNet(t, d) {
       break;
     case 'qa': onQa(d); break;
     case 'go': onOppGo(); break;
+    case 'reject': onOppReject(); break;
     case 'chat': addMsg(false, String(d.text || '').slice(0, 300), d.id); break;
     case 'react': applyMatchReaction(d.id, d.emoji); break;
     case 'typ': onTyping(); break;
     case 'heart': if (S.phase === 'chat') { spawnHearts(6); playSfx('heart'); } break;
-    case 'wreq': onWheelRequest(d); break;
+    case 'wreq': onWheelRequest(); break;
     case 'wres': onWheelResponse(d); break;
     case 'fr': onFriendReq(); break;
     case 'frr': onFriendReply(d); break;
@@ -1515,23 +1614,20 @@ const Bot = {
     else if (t === 'wreq') {
       setTimeout(() => {
         if (!S.bot || this.token !== tk || S.phase !== 'chat') return;
-        const cat = d.cat === 'flirt' ? 'flirt' : 'fun';
-        const pool = cat === 'flirt' ? WHEEL_FLIRT : WHEEL_FUN;
-        const used = S.usedWheel[cat];
-        if (used.size >= pool.length) used.clear();
-        const avail = []; for (let i = 0; i < pool.length; i++) if (!used.has(i)) avail.push(i);
-        onNet('wres', { ok: true, cat, idx: pick(avail), extraSpins: rnd(4, 6) * 360 + rnd(10, 340) });
+        const p = pickUnusedWheelPick();
+        onNet('wres', { ok: true, ...p });
       }, 1000);
     } else if (t === 'qa') {
       const mine = (d.answers || []).map(v => v === 1 ? 1 : 0);
       setTimeout(() => {
         if (!S.bot || this.token !== tk) return;
-        onNet('qa', { answers: mine.map(v => Math.random() < 0.68 ? v : 1 - v) });
+        onNet('qa', { answers: mine.map(v => Math.random() < 0.65 ? v : 1 - v) });
       }, 900 + Math.random() * 1100);
       setTimeout(() => {
-        if (!S.bot || this.token !== tk) return;
-        onNet('go', {});
-      }, 2800);
+        if (!S.bot || this.token !== tk || S.phase !== 'match') return;
+        if (S.compat < 20 && Math.random() < 0.25) onNet('reject', {});
+        else onNet('go', {});
+      }, 2400);
     }
   },
   chat(d) {
@@ -1585,13 +1681,13 @@ function resetSession() {
   clearInterval(S.qsRetry); clearTimeout(S.wheelWaitT); S.qsRetry = null;
   qTimers();
   Object.assign(S, {
-    opp:null, bot:false, room:null, msgs:[], phase:'search', oppLeft:false, matched:false, roomReady:false,
+    opp:null, bot:false, room:null, msgs:[], opposites:[], phase:'search', oppLeft:false, matched:false, roomReady:false,
     ending:false, myGo:false, oppGo:false, quizSeed:0, friendSent:false, pendingFriend:false, compat:0, pendPair:null,
-    chatTok:S.chatTok + 1, usedWheel:{ flirt:new Set(), fun:new Set() }, wheelBusy:false, pendingWheel:null
+    chatTok:S.chatTok + 1, usedWheel:{}, wheelBusy:false, pendingWheel:false
   });
   Object.assign(Q, { qs:[], i:0, own:[], oppAns:null, started:false, submitted:false, done:false });
   $('frBanner').classList.add('hidden'); $('wheelReqBanner').classList.add('hidden'); $('modalWheel').classList.add('hidden');
-  $('pin').classList.add('hidden'); $('msgs').innerHTML = '';
+  $('oppositesPanel').classList.add('hidden'); $('pin').classList.add('hidden'); $('msgs').innerHTML = '';
   $('chatInput').disabled = false; $('chatInput').placeholder = 'Mesaj yaz…'; $('chatInput').value = '';
   $('chatStatus').textContent = 'çevrimiçi';
   syncFriendBtn();
@@ -1618,7 +1714,7 @@ function startSearch() {
   S.searching = true; S.trackedOnce = false; S.lobbyTs = Date.now();
   if (S.lobby && !lobbyOk) { try { sb.removeChannel(S.lobby); } catch (e) {} S.lobby = null; }
   if (!S.lobby) {
-    S.lobby = sb.channel('lobby-ilkdate-v4', { config: { presence: { key: SESSION_ID } } });
+    S.lobby = sb.channel('lobby-ilkdate-v5', { config: { presence: { key: SESSION_ID } } });
     S.lobby.on('presence', { event: 'sync' }, onLobbySync).subscribe(st => {
       if (st === 'SUBSCRIBED') { lobbyOk = true; trackLobby(); }
       else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') {
@@ -1734,11 +1830,11 @@ $('btnBot').onclick = () => {
   showMatched(); beginMatch();
 };
 $('sCancel').onclick = () => { leaveLobby(); resetSession(); S.phase = 'login'; show('scr-login'); };
-async function leaveToHome() { S.ending = true; await leaveRoom(true); resetSession(); S.phase = 'login'; show('scr-login'); }
+async function leaveToHome() { S.ending = true; await leaveRoom(true); resetSession(); S.phase = 'login'; show('scr-login'); renderHomeIdentityMode(); }
 async function newMatch() { S.ending = true; await leaveRoom(true); startSearch(); }
 
-/* ================= 5 SORULUK VİBE CHECK ================= */
-const QUIZ_N = 5, STEP_MS = 10000;
+/* ================= 10 SORULUK HIZLI VİBE CHECK ================= */
+const QUIZ_N = 10, STEP_MS = 7500;
 function setQuizHead() {
   $('qAvatar').innerHTML = avatarHtml(S.opp.gender, S.opp.avatarId);
   $('qOpp').innerHTML = `${esc(S.opp.name)} ${gsym(S.opp.gender)}`;
@@ -1755,28 +1851,28 @@ function beginQuiz(seed) {
   show('scr-quiz'); setQuizHead(); renderDots();
   $('quizBody').innerHTML = `<div class="m-auto text-center pop">
     <div class="text-6xl beat inline-block">⚡</div>
-    <div class="font-display text-3xl font-extrabold mt-4">5 Soruluk Vibe Check</div>
-    <p class="text-mute text-sm mt-2.5 leading-relaxed max-w-xs mx-auto">Tahmin yok! Sadece kendi tercihini seç,<br>bakalım enerjiniz ne kadar uyuşuyor?</p>
-    <div id="cd" class="font-display text-6xl font-extrabold text-pri mt-6">3</div>
+    <div class="font-display text-3xl font-extrabold mt-4">10 Hızlı Vibe Sorusu</div>
+    <p class="text-mute text-sm mt-2.5 leading-relaxed max-w-xs mx-auto">Hızlıca seç, uyumu gör!<br>Zıt çıktığınız cevaplar sohbette konuşma konusu olacak.</p>
+    <div id="cd" class="font-display text-6xl font-extrabold text-pri mt-5">3</div>
   </div>`;
   let n = 3;
-  Q.cdIv = setInterval(() => { n--; const c = $('cd'); if (n > 0 && c) c.textContent = n; }, 650);
-  qAfter(1950, () => { clearInterval(Q.cdIv); renderQ(); });
+  Q.cdIv = setInterval(() => { n--; const c = $('cd'); if (n > 0 && c) c.textContent = n; }, 550);
+  qAfter(1650, () => { clearInterval(Q.cdIv); renderQ(); });
 }
 function renderQ() {
   if (Q.done || Q.submitted) return;
   const q = Q.qs[Q.i]; renderDots();
   $('quizBody').innerHTML = `<div class="my-auto w-full pop pt-2">
     <div class="text-xs font-semibold uppercase tracking-wider text-gold">Soru ${Q.i + 1} / ${QUIZ_N}</div>
-    <div class="font-display text-[28px] leading-tight font-extrabold mt-1.5">${esc(q.q)}…</div>
-    <div class="grid grid-cols-1 gap-3 mt-6">
+    <div class="font-display text-[26px] leading-tight font-extrabold mt-1.5">${esc(q.q)}…</div>
+    <div class="grid grid-cols-1 gap-3 mt-5">
       <button data-v="0" class="qopt">${esc(q.o[0])}</button>
       <button data-v="1" class="qopt">${esc(q.o[1])}</button>
     </div>
-    <div class="mt-6 h-1.5 rounded-full bg-surf3 overflow-hidden"><div id="stepBar" class="h-full bg-gradient-to-r from-pri to-pri2 rounded-full" style="width:100%"></div></div>
+    <div class="mt-5 h-1.5 rounded-full bg-surf3 overflow-hidden"><div id="stepBar" class="h-full bg-gradient-to-r from-pri to-pri2 rounded-full" style="width:100%"></div></div>
   </div>`;
   $('quizBody').querySelectorAll('.qopt').forEach(b => b.onclick = () => {
-    if (Date.now() < Q.lock) return; Q.lock = Date.now() + 260;
+    if (Date.now() < Q.lock) return; Q.lock = Date.now() + 220;
     playSfx('pop'); pickAns(+b.dataset.v);
   });
   runBar($('stepBar'), STEP_MS);
@@ -1790,7 +1886,7 @@ function pickAns(v) {
 function submitQuiz() {
   Q.submitted = true; renderDots(true);
   send('qa', { answers: Q.own });
-  $('quizBody').innerHTML = `<div class="m-auto text-center pop"><div class="text-5xl">✨</div><h2 class="font-display text-2xl font-extrabold mt-4">Vibe hesaplanıyor…</h2><p class="text-mute text-sm mt-2">${esc(S.opp.name)} seçimlerini tamamlıyor</p><div class="dots mt-4"><span></span><span></span><span></span></div></div>`;
+  $('quizBody').innerHTML = `<div class="m-auto text-center pop"><div class="text-5xl">✨</div><h2 class="font-display text-2xl font-extrabold mt-4">Uyum hesaplanıyor…</h2><p class="text-mute text-sm mt-2">${esc(S.opp.name)} kalan soruları işaretliyor</p><div class="dots mt-4"><span></span><span></span><span></span></div></div>`;
   qAfter(65000, () => { if (!Q.done) { Q.done = true; showEnd('⌛', 'Rakip yanıt vermedi', 'Ana ekrana dönüp tekrar deneyebilirsin.'); } });
   resolveQuiz();
 }
@@ -1805,16 +1901,20 @@ function resolveQuiz() {
   Q.done = true; qTimers(); S.phase = 'match'; playSfx('match'); launchConfetti(22);
 
   let same = 0;
-  for (let i = 0; i < QUIZ_N; i++) if (Q.own[i] === Q.oppAns[i]) same++;
+  S.opposites = [];
+  for (let i = 0; i < QUIZ_N; i++) {
+    if (Q.own[i] === Q.oppAns[i]) same++;
+    else S.opposites.push({ q: Q.qs[i].q, mine: Q.qs[i].o[Q.own[i]], opp: Q.qs[i].o[Q.oppAns[i]] });
+  }
   const myTags = S.anon ? [] : S.tags;
   const sharedTags = (S.opp.tags || []).filter(t => myTags.includes(t));
   const basePct = Math.round((same / QUIZ_N) * 100);
   S.compat = Math.min(100, basePct + (sharedTags.length ? Math.min(15, sharedTags.length * 5) : 0));
 
-  const badge = S.compat >= 90 ? '🔥 Ruh İkizi Alarmı'
-    : S.compat >= 70 ? '💘 Çok Güçlü Çekim'
-    : S.compat >= 50 ? '✨ Tatlı Uyum'
-    : S.compat >= 30 ? '⚡ Zıt Kutuplar Çeker'
+  const badge = S.compat >= 85 ? '🔥 Ruh İkizi Alarmı'
+    : S.compat >= 65 ? '💘 Çok Güçlü Çekim'
+    : S.compat >= 45 ? '✨ Tatlı Uyum'
+    : S.compat >= 25 ? '⚡ Zıt Kutuplar Çeker'
     : '🎲 Tam Bir Sürpriz';
 
   const circ = 2 * Math.PI * 44;
@@ -1826,7 +1926,7 @@ function resolveQuiz() {
       <div class="text-mute truncate flex-1">${esc(q.q)}</div>
       ${match
         ? `<span class="shrink-0 rounded-full bg-secc text-sec px-2.5 py-0.5 font-semibold">✓ ${esc(q.o[Q.own[i]])}</span>`
-        : `<span class="shrink-0 rounded-full bg-surf2 text-ink/80 px-2.5 py-0.5">${esc(q.o[Q.own[i]])} / ${esc(q.o[Q.oppAns[i]])}</span>`}
+        : `<span class="shrink-0 rounded-full bg-pric text-pri px-2.5 py-0.5">⚡ ${esc(q.o[Q.own[i]])} / ${esc(q.o[Q.oppAns[i]])}</span>`}
     </div>`;
   }).join('');
 
@@ -1859,29 +1959,56 @@ function resolveQuiz() {
     </div>
 
     <div class="card p-4">
-      <div class="text-xs font-semibold uppercase tracking-wider text-mute mb-1">5 Soruda Karşılaştırma (${same}/${QUIZ_N} ortak)</div>
-      ${compRows}
+      <div class="text-xs font-semibold uppercase tracking-wider text-mute mb-1">10 Soruda Sonuç (${same} ortak · ${S.opposites.length} zıt)</div>
+      <div class="max-h-48 overflow-y-auto pr-1">${compRows}</div>
     </div>
 
-    <div class="flex gap-2">
-      <button id="btnMatchLeave" class="btn btn-soft flex-1">🚪 Ayrıl</button>
-      <button id="btnMatchGo" class="btn btn-fill flex-[2]">💬 Sohbete Geç</button>
+    <div id="matchDecisionNote" class="hidden text-center text-xs font-semibold text-sec bg-secc rounded-full py-2 px-4 pop">✅ Kabul ettin! Karşı tarafın kararı bekleniyor…</div>
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <button id="btnMatchReject" class="btn btn-err h-13">✕ Reddet</button>
+      <button id="btnMatchAccept" class="btn btn-fill h-13">💘 Kabul Et</button>
     </div>
     <button id="btnShareX" class="btn btn-tonal btn-sm w-full">𝕏 Bu Uyumu Paylaş</button>
   </div>`;
 
-  $('btnMatchGo').onclick = () => {
+  $('btnMatchAccept').onclick = () => {
     if (S.myGo) return;
     S.myGo = true; playSfx('pop');
-    $('btnMatchGo').disabled = true; $('btnMatchGo').textContent = 'Rakip bekleniyor… ⏳';
+    $('btnMatchAccept').disabled = true; $('btnMatchAccept').textContent = '✓ Kabul Edildi';
+    $('matchDecisionNote').classList.remove('hidden');
     send('go', {});
     tryOpenMatchChat();
   };
-  $('btnMatchLeave').onclick = leaveToHome;
+  $('btnMatchReject').onclick = () => {
+    send('reject', {});
+    showMatchRejected('Eşleşmeyi reddettin', 'Bu eşleşme sonlandırıldı. İstersen yeni bir eşleşme arayabilirsin.');
+  };
   $('btnShareX').onclick = () => {
     const txt = `İLKdate'te biriyle %${S.compat} vibe uyumu yakaladık (${badge}) 👀💘\n\nSen de dene:`;
     window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(location.href.split('#')[0]), '_blank');
   };
+}
+
+function onOppReject() {
+  if (S.phase !== 'match') return;
+  showMatchRejected('Eşleşemediniz', `${S.opp.name} uyum sonrası eşleşmeyi reddetti.`);
+}
+async function showMatchRejected(title, sub) {
+  S.ending = true; S.oppLeft = true;
+  await leaveRoom(false);
+  show('scr-match');
+  $('matchBody').innerHTML = `<div class="card p-7 text-center pop">
+    <div class="text-6xl">💔</div>
+    <h2 class="font-display text-3xl font-extrabold mt-4">${esc(title)}</h2>
+    <p class="text-mute text-sm mt-2 leading-relaxed">${esc(sub)}</p>
+    <div class="flex gap-2.5 mt-6">
+      <button id="rejHome" class="btn btn-soft flex-1">🚪 Ana Ekran</button>
+      <button id="rejAgain" class="btn btn-fill flex-1">💘 Tekrar Ara</button>
+    </div>
+  </div>`;
+  $('rejHome').onclick = () => { resetSession(); S.phase = 'login'; show('scr-login'); renderHomeIdentityMode(); };
+  $('rejAgain').onclick = () => startSearch();
 }
 
 function onOppGo() { S.oppGo = true; tryOpenMatchChat(); }
@@ -1894,13 +2021,41 @@ function showEnd(emoji, title, sub) {
   $('endNew').onclick = newMatch;
 }
 
-/* ================= EŞLEŞME SOHBETİ ================= */
+/* ================= EŞLEŞME SOHBETİ & ZITLIKLAR SEKMESİ ================= */
 function setChatHeader() {
   $('chName').innerHTML = `${esc(S.opp.name)} ${gsym(S.opp.gender)} ${S.opp.age ? `<span class="text-xs font-normal text-mute">· ${esc(S.opp.age)}</span>` : ''}`;
   $('chAvatar').innerHTML = avatarHtml(S.opp.gender, S.opp.avatarId);
   $('chCompat').textContent = `💞 %${S.compat}`;
+  $('oppCntBadge').textContent = S.opposites.length ? `(${S.opposites.length})` : '';
   syncFriendBtn();
 }
+function renderOppositesPanel() {
+  const list = S.opposites;
+  $('oppositesList').innerHTML = list.length ? list.map((it, idx) => `
+    <div class="rounded-2xl bg-surf2 border p-2.5 flex items-center justify-between gap-2" style="border-color:var(--bdr)">
+      <div class="min-w-0 flex-1">
+        <div class="text-[11px] text-mute truncate">${esc(it.q)}</div>
+        <div class="text-xs font-semibold mt-0.5"><span class="text-pri">Sen: ${esc(it.mine)}</span> <span class="text-mute">vs</span> <span class="text-gold">${esc(S.opp.name)}: ${esc(it.opp)}</span></div>
+      </div>
+      <button data-opp-topic="${idx}" class="btn btn-tonal btn-sm shrink-0">💬 Konuyu Aç</button>
+    </div>`).join('')
+    : `<div class="text-xs text-mute text-center py-2">🔥 İnanılmaz! 10 soruda da birebir aynı cevapları verdiniz, hiç zıtlığınız yok!</div>`;
+}
+$('btnOpposites').onclick = () => {
+  const p = $('oppositesPanel');
+  if (p.classList.contains('hidden')) { renderOppositesPanel(); p.classList.remove('hidden'); }
+  else p.classList.add('hidden');
+  playSfx('pop');
+};
+$('closeOpposites').onclick = () => $('oppositesPanel').classList.add('hidden');
+$('oppositesList').addEventListener('click', e => {
+  const b = e.target.closest('[data-opp-topic]'); if (!b || S.oppLeft) return;
+  const it = S.opposites[+b.dataset.oppTopic]; if (!it) return;
+  $('oppositesPanel').classList.add('hidden');
+  const txt = `⚡ Zıtlık Konusu — "${it.q}": Ben "${it.mine}" seçtim, sen "${it.opp}"! Neden böyle seçtin? 👀`;
+  const id = addMsg(true, txt); send('chat', { id, text: txt }); playSfx('pop');
+});
+
 function openChat() {
   S.phase = 'chat'; show('scr-chat'); setChatHeader(); playSfx('match'); spawnHearts(5);
   const infoParts = [S.opp.vibe, S.opp.bio].filter(Boolean);
@@ -1910,9 +2065,9 @@ function openChat() {
     $('pin').classList.remove('hidden');
   }
   S.msgs = [];
-  addSys(`Sohbet açıldı 💞 Vibe uyumunuz %${S.compat}. Yukarıdan ortak Flört/Soru Çarkı çevirebilirsiniz!`);
+  addSys(`Sohbet açıldı 💞 Vibe uyumunuz %${S.compat}. "⚡ Zıtlıklar" ile farklı cevaplarınızı konuşabilir veya "🎡 Çark Çevir" diyebilirsiniz!`);
   const tok = S.chatTok;
-  if (S.bot) setTimeout(() => { if (S.bot && S.chatTok === tok && !S.oppLeft) onNet('chat', { id: 'bot-hi', text: `Selam! %${S.compat} uyum yakalamışız, flört çarkını çevirelim mi? 😄` }); }, 1500);
+  if (S.bot) setTimeout(() => { if (S.bot && S.chatTok === tok && !S.oppLeft) onNet('chat', { id: 'bot-hi', text: `Selam! %${S.compat} uyum yakalamışız, çarkı çevirelim mi? 😄` }); }, 1500);
   setTimeout(() => $('chatInput').focus(), 100);
 }
 $('pinToggle').onclick = () => {
@@ -1928,9 +2083,8 @@ $('btnCompliment').onclick = () => {
 
 function renderBubbleHtml(m, mode) {
   if (m.ice) {
-    const isFlirt = m.cat === 'flirt';
-    return `<div class="mx-1 rounded-2xl px-4 py-3 text-sm text-center pop border ${isFlirt ? 'bg-gold/10 border-gold/30 text-gold' : 'bg-pric border-pri/30 text-ink'}">
-      <div class="text-[10px] font-bold uppercase tracking-wider opacity-85">${isFlirt ? '🔥 Flört Çarkı' : '🎡 Muhabbet Çarkı'}</div>
+    return `<div class="mx-1 rounded-2xl px-4 py-3 text-sm text-center pop border bg-pric border-pri/30 text-ink">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-gold">🎡 Konu Çarkı · ${esc(m.cat || 'Soru')}</div>
       <div class="font-medium mt-1 leading-snug text-ink">${esc(m.text)}</div>
     </div>`;
   }
@@ -1993,16 +2147,17 @@ function spawnHearts(n) {
   }, i * 110);
 }
 $('btnHeart').onclick = () => { if (S.oppLeft) return; if (Date.now() - S.lastHeart < 600) return; S.lastHeart = Date.now(); send('heart', {}); spawnHearts(6); playSfx('heart'); };
-$('btnWheelFlirt').onclick = () => requestWheel('flirt');
-$('btnWheelFun').onclick = () => requestWheel('fun');
+$('btnWheelSpin').onclick = () => requestWheel();
 
 function oppGone() {
   if (S.oppLeft || S.ending) return;
-  S.oppLeft = true; Bot.token++; qTimers(); Q.done = true; S.wheelBusy = false; S.pendingWheel = null;
+  S.oppLeft = true; Bot.token++; qTimers(); Q.done = true; S.wheelBusy = false; S.pendingWheel = false;
   $('frBanner').classList.add('hidden'); $('wheelReqBanner').classList.add('hidden'); S.pendingFriend = false; S.friendSent = false;
   if (S.phase === 'chat') {
     $('chatStatus').textContent = 'ayrıldı'; $('chatInput').disabled = true; $('chatInput').placeholder = 'Rakip sohbetten ayrıldı';
     addSys('Rakip sohbetten ayrıldı. "🚪 Ayrıl" butonuna basarak ana ekrana dönebilirsin.');
+  } else if (S.phase === 'match') {
+    showMatchRejected('Rakip ayrıldı', 'Karşı taraf eşleşme ekranından ayrıldı.');
   } else showEnd('😕', 'Rakip ayrıldı', 'Ana ekrana dönüp yeni biriyle eşleşebilirsin.');
 }
 $('btnLeave').onclick = async () => {
