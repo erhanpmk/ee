@@ -585,38 +585,55 @@ function resetSession() {
   $('pin').classList.add('hidden'); $('msgs').innerHTML = ''; $('chatInput').disabled = false; $('chatInput').placeholder = 'Mesaj yaz…'; $('chatInput').value = '';
   $('chatStatus').textContent = 'çevrimiçi';
 }
-function leaveLobby() { if (S.lobby) { try { sb.removeChannel(S.lobby); } catch (e) {} S.lobby = null; } clearTimeout(S.botTimer); }
+let lobbyOk = false;
+/* Lobi kanalı sayfa boyunca açık kalır; aramaya girince track, çıkınca untrack edilir. */
+function leaveLobby() {
+  S.searching = false; clearTimeout(S.botTimer); clearInterval(S.syncIv);
+  if (S.lobby && lobbyOk) { try { S.lobby.untrack(); } catch (e) {} }
+}
+async function trackLobby() {
+  if (!S.searching || !lobbyOk || !S.lobby) return;
+  try { await S.lobby.track({ name: S.name, device: DEVICE_ID, ts: S.lobbyTs, sid: SESSION_ID, gender: S.gender }); } catch (e) {}
+}
 async function leaveRoom(notify) {
   const ch = S.channel; S.channel = null;
   if (ch) { try { if (notify && !S.bot) await ch.send({ type:'broadcast', event:'m', payload:{ t:'bye', d:{} } }); } catch (e) {} try { sb.removeChannel(ch); } catch (e) {} }
 }
 function startSearch() {
-  resetSession(); resetSearchUi(); show('scr-search');
-  const ts = Date.now();
-  S.lobby = sb.channel('lobby-ilkdate-v1', { config: { presence: { key: SESSION_ID } } });
-  S.lobby.on('presence', { event: 'sync' }, onLobbySync).subscribe(async st => {
-    if (st === 'SUBSCRIBED') { try { await S.lobby.track({ name: S.name, device: DEVICE_ID, ts, sid: SESSION_ID, gender: S.gender }); } catch (e) {} }
-    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { $('sSub').textContent = 'Bağlantı kurulamadı. Botla devam edebilirsin.'; $('sBotBox').classList.remove('hidden'); }
-  });
+  leaveLobby(); resetSession(); resetSearchUi(); show('scr-search');
+  S.searching = true; S.trackedOnce = false; S.lobbyTs = Date.now();
+  if (!S.lobby) {
+    S.lobby = sb.channel('lobby-ilkdate-v1', { config: { presence: { key: SESSION_ID } } });
+    S.lobby.on('presence', { event: 'sync' }, onLobbySync).subscribe(st => {
+      if (st === 'SUBSCRIBED') { lobbyOk = true; trackLobby(); }
+      else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') {
+        lobbyOk = false;
+        if (S.searching && st !== 'CLOSED') { $('sSub').textContent = 'Bağlantı kurulamadı. Botla devam edebilirsin.'; $('sBotBox').classList.remove('hidden'); }
+      }
+    });
+  } else if (lobbyOk) trackLobby();
+  S.syncIv = setInterval(onLobbySync, 2000);
   S.botTimer = setTimeout(() => { if (S.phase === 'search' && !S.matched) $('sBotBox').classList.remove('hidden'); }, 5000);
 }
 function onLobbySync() {
-  if (S.matched || !S.lobby) return;
+  if (S.matched || !S.searching || !S.lobby) return;
   const st = S.lobby.presenceState(), list = [];
-  for (const k in st) { const m = st[k][0]; if (m && m.sid) list.push(m); }
+  for (const k in st) { const m = st[k][0]; if (m && m.sid && m.ts) list.push(m); }
   $('sCount').textContent = list.length > 1 ? (list.length + ' kişi aranıyor') : '';
   list.sort((a, b) => (a.ts - b.ts) || (a.sid < b.sid ? -1 : 1));
-  const i = list.findIndex(m => m.sid === SESSION_ID); if (i < 0) return;
+  const i = list.findIndex(m => m.sid === SESSION_ID);
+  if (i < 0) { if (lobbyOk && !S.trackedOnce) { S.trackedOnce = true; trackLobby(); } return; }
   const p = list[i % 2 === 0 ? i + 1 : i - 1]; if (!p) return;
   S.matched = true;
-  enterRoom(p, 'r-' + [SESSION_ID, p.sid].sort().join('-'));
+  enterRoom(p, 'r-' + [SESSION_ID + '.' + S.lobbyTs, p.sid + '.' + p.ts].sort().join('-'));
 }
 function showMatched() {
   $('sTitle').textContent = 'Rakip bulundu! 🎉'; $('sSub').innerHTML = gsym(S.opp.gender) + ' <b>' + esc(S.opp.name) + '</b> ile eşleştin'; $('sIcon').textContent = '🤝';
   $('sBotBox').classList.add('hidden'); $('sCancel').classList.add('hidden'); $('sCount').textContent = '';
 }
 function enterRoom(p, roomId) {
-  leaveLobby();
+  /* Lobiden hemen çıkma: rakip bizi hâlâ görebilsin. Oda hazır olunca çıkılır. */
+  clearTimeout(S.botTimer); clearInterval(S.syncIv);
   S.opp = { name: p.name, device: p.device, sid: p.sid, gender: p.gender || 'n' }; S.room = roomId; S.leader = SESSION_ID < p.sid; S.roomReady = false;
   showMatched();
   const ch = sb.channel(roomId, { config: { broadcast: { self: false }, presence: { key: SESSION_ID } } });
@@ -629,7 +646,7 @@ function enterRoom(p, roomId) {
 }
 function onRoomSync() {
   if (S.roomReady || !S.channel) return;
-  if (Object.keys(S.channel.presenceState()).length >= 2) { S.roomReady = true; clearTimeout(S.joinTimer); beginMatch(); }
+  if (Object.keys(S.channel.presenceState()).length >= 2) { S.roomReady = true; clearTimeout(S.joinTimer); leaveLobby(); beginMatch(); }
 }
 function beginMatch() {
   S.phase = 'game';
