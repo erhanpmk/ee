@@ -90,10 +90,9 @@ tailwind.config = {
   .av-pulse svg .av-head{animation:avPulse 2.6s ease-in-out infinite;transform-origin:center}
   .av-eyes{animation:avBlink 4.2s infinite;transform-origin:50% 48%}
 
-  /* Çark & İşaretçi Animasyonları */
-  @keyframes ptrTick{0%,100%{transform:translateX(-50%) rotate(0deg)}50%{transform:translateX(-50%) rotate(-18deg)}}
-  .ptr-spin{animation:ptrTick .14s ease-in-out infinite;transform-origin:50% 15%}
-  @keyframes wheelGlow{0%,100%{box-shadow:0 0 22px rgba(255,77,109,.3)}50%{box-shadow:0 0 42px rgba(244,201,119,.55)}}
+  /* Çark */
+  #wheelPtr{transition:transform 65ms ease-out;transform-origin:50% 15%}
+  @keyframes wheelGlow{0%,100%{box-shadow:0 0 22px rgba(255,77,109,.35)}50%{box-shadow:0 0 42px rgba(244,201,119,.6)}}
   .wheel-glow{animation:wheelGlow 1.1s ease-in-out infinite}
 
   .ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #FF4D6D;opacity:0;animation:pulse 2.4s ease-out infinite}
@@ -171,7 +170,7 @@ tailwind.config = {
           <p class="text-mute text-sm mt-1.5 leading-relaxed">10 hızlı soruda uyumunu gör, karar ver ve konulu çarkı çevir.</p>
         </div>
 
-        <!-- KAYITLI PROFİLİ OLAN KULLANICI GÖRÜNÜMÜ (İsim/Form gizli, sadece Eşleşme Bul & Anonim Eşleş) -->
+        <!-- KAYITLI PROFİLİ OLAN KULLANICI GÖRÜNÜMÜ -->
         <div id="readyView" class="hidden mt-4 space-y-3 pop">
           <div class="card p-4 flex items-center gap-3.5">
             <div id="savedAvPreview" class="w-16 h-16 rounded-2xl overflow-hidden shrink-0"></div>
@@ -350,10 +349,7 @@ tailwind.config = {
     <div id="pin" class="hidden mx-3 mt-2.5 rounded-2xl bg-surf2 border px-3.5 py-2 shrink-0" style="border-color:var(--bdr)">
       <div class="flex items-center justify-between gap-2">
         <div class="text-[11px] font-semibold text-gold uppercase tracking-wide">✨ <span id="pinWho"></span></div>
-        <div class="flex items-center gap-2">
-          <button id="btnCompliment" class="text-[11px] text-pri font-semibold bg-transparent border-0 cursor-pointer">✨ İltifat At</button>
-          <button id="pinToggle" class="text-[11px] text-mute bg-transparent border-0 cursor-pointer">Gizle</button>
-        </div>
+        <button id="pinToggle" class="text-[11px] text-mute bg-transparent border-0 cursor-pointer">Gizle</button>
       </div>
       <div id="pinTxt" class="text-xs text-ink/90 mt-1 leading-snug"></div>
     </div>
@@ -446,27 +442,26 @@ tailwind.config = {
     </div>
     <div class="flex gap-2 mt-3">
       <button id="wheelReqNo" class="btn btn-soft btn-sm flex-1">✕ Hayır</button>
-      <button id="wheelReqYes" class="btn btn-fill btn-sm flex-1">🎡 Çevrilsin!</button>
+      <button id="wheelReqYes" class="btn btn-fill btn-sm flex-1">Çevrilsin!</button>
     </div>
   </div>
 
-  <!-- 8 KONULU ÇARKIFELEK MODALI (EMOJİSİZ ÇARK) -->
+  <!-- 8 KONULU GERÇEKÇİ ÇARKIFELEK MODALI (EMOJİSİZ) -->
   <div id="modalWheel" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card p-5 w-full text-center pop">
       <div class="font-display text-xl font-extrabold">Konu Çarkı</div>
       <div id="wheelSub" class="text-xs text-mute mt-0.5">Çark dönüyor, hangi konu gelecek?</div>
 
       <div class="relative w-72 h-72 mx-auto my-5">
-        <!-- Üst Ok -->
-        <div id="wheelPtr" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-lg">
-          <svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 26 L3 4 Q14 9 25 4 Z" fill="#F4C977" stroke="#0D080C" stroke-width="2"/></svg>
+        <div id="wheelPtr" class="absolute -top-3.5 left-1/2 z-20 drop-shadow-lg" style="transform:translateX(-50%) rotate(0deg)">
+          <svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 28 L4 4 Q15 10 26 4 Z" fill="#F4C977" stroke="#0D080C" stroke-width="2.2"/></svg>
         </div>
-        <div id="wheelWrap" class="w-full h-full rounded-full p-1 bg-surf3">
-          <div id="wheelRotor" class="w-full h-full rounded-full overflow-hidden" style="transition:transform 3.6s cubic-bezier(.12,.88,.18,1)">
+        <div id="wheelWrap" class="w-full h-full rounded-full p-1.5 bg-surf3 border border-white/15">
+          <div id="wheelRotor" class="w-full h-full rounded-full overflow-hidden">
             <svg id="wheelSvg" viewBox="0 0 200 200" class="w-full h-full"></svg>
           </div>
         </div>
-        <div class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-surf border-2 border-gold flex items-center justify-center text-xs font-display font-extrabold text-gold shadow z-10">İLK</div>
+        <div class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-surf border-2 border-gold flex items-center justify-center text-[11px] font-display font-extrabold text-gold shadow-lg z-10">İLK</div>
       </div>
 
       <div id="wheelResultBox" class="hidden rounded-2xl bg-surf2 border p-4 pop text-center" style="border-color:var(--bdr)">
@@ -546,7 +541,7 @@ function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; le
 function runBar(el, ms) { if (!el) return; el.style.transition = 'none'; el.style.width = '100%'; void el.offsetWidth; el.style.transition = 'width ' + ms + 'ms linear'; el.style.width = '0%'; }
 
 let toastT;
-function toast(m) { $('toastTxt').textContent = m; $('toast').classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.add('hidden'), 2600); }
+function toast(m) { $('toastTxt').textContent = m; $('toast').classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.add('hidden'), 2800); }
 function askConfirm(title, text, ok) {
   return new Promise(res => {
     $('cfTitle').textContent = title; $('cfText').textContent = text; $('cfOk').textContent = ok || 'Evet';
@@ -692,7 +687,7 @@ function playSfx(type) {
       o.start(now + start); o.stop(now + start + dur);
     };
     if (type === 'pop') tone(540, 0.08, 0, 0.045);
-    else if (type === 'tick') tone(860, 0.028, 0, 0.025, 'triangle');
+    else if (type === 'tick') tone(880, 0.028, 0, 0.03, 'triangle');
     else if (type === 'msg') tone(680, 0.1, 0, 0.04);
     else if (type === 'heart') { tone(587, 0.12, 0, 0.045); tone(880, 0.16, 0.08, 0.045); }
     else if (type === 'spark') { tone(523, 0.12, 0, 0.05); tone(659, 0.12, 0.09, 0.05); tone(784, 0.2, 0.18, 0.05); }
@@ -823,14 +818,7 @@ const BIO_SAMPLES = [
   'Sadece samimi enerji, kasmadan tatlı bir muhabbet.',
   'Kedileri, sahili ve spontane buluşmaları severim.'
 ];
-const COMPLIMENTS = [
-  '✨ Enerjin şimdiden çok hoşuma gitti!',
-  '👀 Bu arada seçtiğin avatar tam senin tarzın gibi duruyor.',
-  '💘 Seninle konuşmak günün en iyi kararı olabilir.',
-  '☕ Keşke şu an karşılıklı kahve içiyor olsaydık!'
-];
 
-/* 10 Hızlı Vibe Sorusu Havuzu */
 const QS_RAW = `İlk buluşmada tercihin|Kahve & uzun sohbet|Akşam yemeği
 Mesajlaşırken|Uzun & detaylı|Kısa & net
 Flörtte ilk adımı|Ben atarım|Karşı taraf atsın
@@ -878,7 +866,7 @@ Hafta sonu|Macera & gezi|Evde dinlenme
 Güvenmek|Çabuk güvenirim|Zamanla güvenirim`;
 const QS = QS_RAW.trim().split('\n').map(l => { const p = l.split('|'); return { q: p[0], o: [p[1], p[2]] }; });
 
-/* 8 KONULU ÇARK KATEGORİLERİ (Emojisiz çark dilimleri) */
+/* 8 KONULU ÇARK KATEGORİLERİ (EMOJİSİZ ÇARK) */
 const WHEEL_CATS = [
   {
     key: 'Şehvet', color: '#E11D48',
@@ -995,7 +983,7 @@ const S = {
   trackedOnce:false, lobbyTs:0, pendPair:null, myGo:false, oppGo:false, quizSeed:0,
   qsRetry:null, botTimer:null, joinTimer:null, syncIv:null, pairTimer:null, frTimer:null, typT:null,
   lastTyp:0, lastHeart:0, friendSent:false, pendingFriend:false, compat:0, chatTok:0,
-  usedWheel:{}, wheelBusy:false, pendingWheel:null, wheelRot:0,
+  usedWheel:{}, wheelBusy:false, pendingWheel:false, wheelRot:0, wheelRaf:0,
   dmFriend:null, dmCh:null, dmTypT:null, dmLastTyp:0
 };
 const Q = { qs:[], i:0, own:[], oppAns:null, started:false, submitted:false, done:false, timers:[], stepT:null, cdIv:null, lock:0 };
@@ -1280,6 +1268,7 @@ function updateDmOnlineStatus() {
 }
 
 $('dmBack').onclick = () => {
+  cancelAnimationFrame(S.wheelRaf);
   if (S.dmCh) { try { sb.removeChannel(S.dmCh); } catch (e) {} S.dmCh = null; }
   S.dmFriend = null; S.phase = 'login'; S.wheelBusy = false; S.pendingWheel = false;
   $('wheelReqBanner').classList.add('hidden'); $('modalWheel').classList.add('hidden');
@@ -1377,10 +1366,10 @@ $('dmMsgs').addEventListener('click', e => {
   if (msgEl) toggleReactBar(msgEl.dataset.msgId);
 });
 
-/* ================= 8 KONULU ORTAK ÇARKIFELEK (EMOJİSİZ) ================= */
+/* ================= 8 KONULU GERÇEKÇİ FİZİK ÇARKI (EMOJİSİZ) ================= */
 function buildWheelSvg() {
   const slices = WHEEL_CATS.length, step = 360 / slices;
-  let paths = '';
+  let paths = '', pegs = '';
   for (let i = 0; i < slices; i++) {
     const cat = WHEEL_CATS[i];
     const a1Deg = i * step - 90, a2Deg = (i + 1) * step - 90;
@@ -1389,10 +1378,12 @@ function buildWheelSvg() {
     const x1 = 100 + 96 * Math.cos(a1), y1 = 100 + 96 * Math.sin(a1);
     const x2 = 100 + 96 * Math.cos(a2), y2 = 100 + 96 * Math.sin(a2);
     const tx = 100 + 62 * Math.cos(mid), ty = 100 + 62 * Math.sin(mid);
-    paths += `<path d="M100,100 L${x1},${y1} A96,96 0 0,1 ${x2},${y2} Z" fill="${cat.color}" stroke="rgba(255,255,255,.32)" stroke-width="1.5"/>`;
-    paths += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#fff" transform="rotate(${midDeg},${tx},${ty})">${esc(cat.key)}</text>`;
+    const px = 100 + 93 * Math.cos(a1), py = 100 + 93 * Math.sin(a1);
+    paths += `<path d="M100,100 L${x1},${y1} A96,96 0 0,1 ${x2},${y2} Z" fill="${cat.color}" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>`;
+    paths += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="800" fill="#fff" transform="rotate(${midDeg},${tx},${ty})">${esc(cat.key)}</text>`;
+    pegs += `<circle cx="${px}" cy="${py}" r="2.8" fill="#FDE68A" stroke="#1F1A1C" stroke-width="1"/>`;
   }
-  $('wheelSvg').innerHTML = paths + `<circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`;
+  $('wheelSvg').innerHTML = paths + `<circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3"/>` + pegs;
 }
 
 function sendWheelNet(t, d) {
@@ -1441,7 +1432,7 @@ function pickUnusedWheelPick() {
   const availQs = [];
   for (let i = 0; i < cat.qs.length; i++) if (!used.has(i)) availQs.push(i);
   const qIdx = pick(availQs);
-  return { catIdx, qIdx, jitter: rnd(-12, 12), turns: rnd(5, 7) };
+  return { catIdx, qIdx, jitter: rnd(-12, 12), turns: rnd(6, 8) };
 }
 
 function respondWheel(ok) {
@@ -1467,11 +1458,13 @@ function onWheelResponse(d) {
     else toast('Çark isteği reddedildi');
     return;
   }
-  spinWheelTogether(d.catIdx, d.qIdx, d.jitter || 0, d.turns || 5);
+  spinWheelTogether(d.catIdx, d.qIdx, d.jitter || 0, d.turns || 6);
 }
 
 function spinWheelTogether(catIdx, qIdx, jitter, turns) {
   clearTimeout(S.wheelWaitT); S.wheelBusy = false;
+  cancelAnimationFrame(S.wheelRaf);
+
   const cat = WHEEL_CATS[catIdx] || WHEEL_CATS[0];
   const qText = cat.qs[qIdx] || cat.qs[0];
   if (!S.usedWheel[cat.key]) S.usedWheel[cat.key] = new Set();
@@ -1479,48 +1472,62 @@ function spinWheelTogether(catIdx, qIdx, jitter, turns) {
   if (S.phase === 'dm' && S.dmFriend) saveDmUsedWheel(S.dmFriend.device, S.usedWheel);
 
   buildWheelSvg();
-  $('wheelSub').textContent = 'Çark dönüyor, bakalım şansına hangi konu gelecek…';
+  $('wheelSub').textContent = 'Çark dönüyor, bakalım hangi konu gelecek…';
   $('wheelResultBox').classList.add('hidden');
-
-  const step = 360 / WHEEL_CATS.length; // 45 deg
-  const desiredMod = (360 - (catIdx * step + step / 2) + jitter + 360) % 360;
-  const curMod = ((S.wheelRot % 360) + 360) % 360;
-  const delta = (desiredMod - curMod + 360) % 360;
-
-  const rotor = $('wheelRotor');
-  rotor.style.transition = 'none';
-  rotor.style.transform = `rotate(${S.wheelRot}deg)`;
-  void rotor.offsetWidth;
-
-  S.wheelRot = S.wheelRot + turns * 360 + delta;
-  rotor.style.transition = 'transform 3.6s cubic-bezier(.12,.88,.18,1)';
-  rotor.style.transform = `rotate(${S.wheelRot}deg)`;
-
-  $('wheelPtr').classList.add('ptr-spin');
   $('wheelWrap').classList.add('wheel-glow');
   $('modalWheel').classList.remove('hidden');
 
-  let ticks = 0;
-  const tickIv = setInterval(() => { ticks++; playSfx('tick'); if (ticks >= 18) clearInterval(tickIv); }, 170);
+  const step = 360 / WHEEL_CATS.length; // 45 deg
+  const desiredMod = (360 - (catIdx * step + step / 2) + jitter + 360) % 360;
+  const startRot = S.wheelRot;
+  const curMod = ((startRot % 360) + 360) % 360;
+  const delta = (desiredMod - curMod + 360) % 360;
+  const targetRot = startRot + turns * 360 + delta;
 
-  setTimeout(() => {
-    clearInterval(tickIv);
-    $('wheelPtr').classList.remove('ptr-spin');
-    $('wheelWrap').classList.remove('wheel-glow');
-    playSfx('match'); launchConfetti(28);
-    $('wheelResultCat').textContent = 'Konu: ' + cat.key;
-    $('wheelResultTxt').textContent = qText;
-    $('wheelResultBox').classList.remove('hidden');
-    $('wheelSub').textContent = `Çark "${cat.key}" üzerinde durdu!`;
+  const rotor = $('wheelRotor');
+  const ptr = $('wheelPtr');
+  const duration = 3900;
+  const startTime = performance.now();
+  let lastPeg = Math.floor(startRot / step);
+  let ptrTimeout = null;
 
-    if (S.phase === 'chat') {
-      addIce(qText, cat.key);
-      if (S.bot) Bot.chat({ text: qText });
-    } else if (S.phase === 'dm' && S.dmFriend) {
-      const msg = { id: 'w-' + Date.now() + '-' + qIdx, mine: false, ice: true, cat: cat.key, text: qText, ts: Date.now() };
-      saveDmMsg(S.dmFriend.device, msg); renderDmMsgs();
+  function stepAnim(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    const ease = 1 - Math.pow(1 - t, 4);
+    const curRot = startRot + (targetRot - startRot) * ease;
+    rotor.style.transform = `rotate(${curRot.toFixed(2)}deg)`;
+
+    const peg = Math.floor(curRot / step);
+    if (peg !== lastPeg) {
+      lastPeg = peg;
+      playSfx('tick');
+      ptr.style.transform = 'translateX(-50%) rotate(-24deg)';
+      clearTimeout(ptrTimeout);
+      ptrTimeout = setTimeout(() => { ptr.style.transform = 'translateX(-50%) rotate(0deg)'; }, 65);
     }
-  }, 3700);
+
+    if (t < 1) {
+      S.wheelRaf = requestAnimationFrame(stepAnim);
+    } else {
+      S.wheelRot = targetRot;
+      ptr.style.transform = 'translateX(-50%) rotate(0deg)';
+      $('wheelWrap').classList.remove('wheel-glow');
+      playSfx('match'); launchConfetti(28);
+      $('wheelResultCat').textContent = 'Konu: ' + cat.key;
+      $('wheelResultTxt').textContent = qText;
+      $('wheelResultBox').classList.remove('hidden');
+      $('wheelSub').textContent = `Çark "${cat.key}" üzerinde durdu!`;
+
+      if (S.phase === 'chat') {
+        addIce(qText, cat.key);
+        if (S.bot) Bot.chat({ text: qText });
+      } else if (S.phase === 'dm' && S.dmFriend) {
+        const msg = { id: 'w-' + Date.now() + '-' + qIdx, mine: false, ice: true, cat: cat.key, text: qText, ts: Date.now() };
+        saveDmMsg(S.dmFriend.device, msg); renderDmMsgs();
+      }
+    }
+  }
+  S.wheelRaf = requestAnimationFrame(stepAnim);
 }
 $('wheelClose').onclick = () => $('modalWheel').classList.add('hidden');
 
@@ -1677,6 +1684,7 @@ function resetSearchUi() {
   $('sIcon').textContent = S.anon ? '🎭' : '💘'; $('sBotBox').classList.add('hidden'); $('sCancel').classList.remove('hidden'); $('sCount').textContent = '';
 }
 function resetSession() {
+  cancelAnimationFrame(S.wheelRaf);
   Bot.token++; clearTimeout(S.joinTimer); clearTimeout(S.frTimer); clearTimeout(S.pairTimer); clearTimeout(S.typT);
   clearInterval(S.qsRetry); clearTimeout(S.wheelWaitT); S.qsRetry = null;
   qTimers();
@@ -1774,7 +1782,7 @@ function showMatched() {
 function enterRoom(p, roomId) {
   S.searching = false; clearTimeout(S.botTimer); clearInterval(S.syncIv);
   S.opp = {
-    name: p.name, device: p.device || p.dev, sid: p.sid, gender: p.gender, avatarId: p.avatarId || 0,
+    name: p.name, device: String(p.device || p.dev || p.sid || 'unknown'), sid: p.sid, gender: p.gender, avatarId: p.avatarId || 0,
     age: p.age || '', vibe: p.vibe || VIBES[0], tags: p.tags || [], bio: p.bio || '', anon: !!p.anon
   };
   S.room = roomId; S.leader = SESSION_ID < p.sid; S.roomReady = false;
@@ -2074,12 +2082,6 @@ $('pinToggle').onclick = () => {
   const txt = $('pinTxt'), btn = $('pinToggle');
   btn.textContent = txt.classList.toggle('hidden') ? 'Göster' : 'Gizle';
 };
-$('btnCompliment').onclick = () => {
-  if (S.oppLeft) return;
-  const t = pick(COMPLIMENTS);
-  playSfx('heart');
-  const id = addMsg(true, t); send('chat', { id, text: t });
-};
 
 function renderBubbleHtml(m, mode) {
   if (m.ice) {
@@ -2152,6 +2154,7 @@ $('btnWheelSpin').onclick = () => requestWheel();
 function oppGone() {
   if (S.oppLeft || S.ending) return;
   S.oppLeft = true; Bot.token++; qTimers(); Q.done = true; S.wheelBusy = false; S.pendingWheel = false;
+  cancelAnimationFrame(S.wheelRaf);
   $('frBanner').classList.add('hidden'); $('wheelReqBanner').classList.add('hidden'); S.pendingFriend = false; S.friendSent = false;
   if (S.phase === 'chat') {
     $('chatStatus').textContent = 'ayrıldı'; $('chatInput').disabled = true; $('chatInput').placeholder = 'Rakip sohbetten ayrıldı';
@@ -2183,14 +2186,37 @@ $('btnReport').onclick = () => {
 $('repNo').onclick = () => $('modalReport').classList.add('hidden');
 $('repYes').onclick = async () => {
   if (!repReason) { toast('Lütfen bir sebep seç'); return; }
+  const reportedDev = String(S.opp.device || S.opp.sid || 'unknown');
   const messages = S.msgs.filter(m => !m.sys && !m.ice).slice(-30).map(m => ({ who: m.mine ? 'reporter' : 'reported', text: m.text, ts: m.ts }));
   if (S.opp.bio) messages.unshift({ who: 'reported', text: '[Bio] ' + S.opp.bio, ts: 0 });
   $('repYes').disabled = true;
   try {
-    const { error } = await sb.from('reports').insert({ reported_device_id: S.opp.device, reported_name: S.opp.name, reporter_device_id: DEVICE_ID, reason: repReason, messages });
+    let { error } = await sb.from('reports').insert({
+      reported_device_id: reportedDev,
+      reported_name: S.opp.name || 'Anonim',
+      reporter_device_id: DEVICE_ID,
+      reason: repReason,
+      messages
+    });
+    if (error && /column/i.test(error.message || '')) {
+      const r2 = await sb.from('reports').insert({
+        reported_device_id: reportedDev,
+        reported_name: S.opp.name || 'Anonim',
+        reason: repReason,
+        messages
+      });
+      error = r2.error;
+    }
     if (error) throw error;
     $('modalReport').classList.add('hidden'); toast('Şikayetin iletildi, teşekkürler'); addSys('🚩 Şikayet gönderildi');
-  } catch (e) { toast('Gönderilemedi: ' + (e.message || 'bilinmeyen hata')); }
+  } catch (e) {
+    const msg = String(e.message || '');
+    if (msg.includes('public.reports') || msg.includes('schema cache') || msg.includes('row-level security')) {
+      toast('Supabase "reports" tablosu veya RLS izni eksik!');
+    } else {
+      toast('Gönderilemedi: ' + (msg || 'bilinmeyen hata'));
+    }
+  }
   $('repYes').disabled = false;
 };
 
@@ -2219,7 +2245,7 @@ async function loadAdmin() {
     sb.from('banned_users').select('*').order('created_at', { ascending: false })
   ]);
   const err = rep.error || ban.error;
-  if (err) { box.textContent = 'Veri alınamadı: ' + err.message; box.classList.remove('hidden'); }
+  if (err) { box.textContent = 'Veri alınamadı: ' + err.message + ' — Supabase SQL Editor\'da reports ve banned_users tablolarını/RLS izinlerini oluşturduğundan emin ol.'; box.classList.remove('hidden'); }
   const reports = rep.data || [], bans = ban.data || [], banned = new Set(bans.map(b => b.device_id));
   $('admReports').innerHTML = reports.length ? reports.map(r => {
     const msgs = Array.isArray(r.messages) ? r.messages : [];
@@ -2264,3 +2290,35 @@ boot();
 </script>
 </body>
 </html>
+
+Şikayet (public.reports) Hatası İçin Supabase SQL Kurulumu:
+Eğer Supabase tarafında reports ve banned_users tabloları henüz oluşturulmadıysa
+(veya RLS izni yoksa) Supabase → SQL Editor kısmında şu kodu bir kez çalıştır:
+
+create table if not exists public.reports (
+  id bigint generated always as identity primary key,
+  reported_device_id text not null,
+  reported_name text,
+  reporter_device_id text,
+  reason text not null,
+  messages jsonb default '[]'::jsonb,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.banned_users (
+  device_id text primary key,
+  reason text,
+  created_at timestamptz default now()
+);
+
+alter table public.reports enable row level security;
+alter table public.banned_users enable row level security;
+
+create policy "Allow public insert reports" on public.reports for insert to anon with check (true);
+create policy "Allow public select reports" on public.reports for select to anon using (true);
+create policy "Allow public delete reports" on public.reports for delete to anon using (true);
+
+create policy "Allow public select bans" on public.banned_users for select to anon using (true);
+create policy "Allow public insert bans" on public.banned_users for insert to anon with check (true);
+create policy "Allow public update bans" on public.banned_users for update to anon using (true);
+create policy "Allow public delete bans" on public.banned_users for delete to anon using (true);
