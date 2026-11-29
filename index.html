@@ -2290,35 +2290,3 @@ boot();
 </script>
 </body>
 </html>
-
-Şikayet (public.reports) Hatası İçin Supabase SQL Kurulumu:
-Eğer Supabase tarafında reports ve banned_users tabloları henüz oluşturulmadıysa
-(veya RLS izni yoksa) Supabase → SQL Editor kısmında şu kodu bir kez çalıştır:
-
-create table if not exists public.reports (
-  id bigint generated always as identity primary key,
-  reported_device_id text not null,
-  reported_name text,
-  reporter_device_id text,
-  reason text not null,
-  messages jsonb default '[]'::jsonb,
-  created_at timestamptz default now()
-);
-
-create table if not exists public.banned_users (
-  device_id text primary key,
-  reason text,
-  created_at timestamptz default now()
-);
-
-alter table public.reports enable row level security;
-alter table public.banned_users enable row level security;
-
-create policy "Allow public insert reports" on public.reports for insert to anon with check (true);
-create policy "Allow public select reports" on public.reports for select to anon using (true);
-create policy "Allow public delete reports" on public.reports for delete to anon using (true);
-
-create policy "Allow public select bans" on public.banned_users for select to anon using (true);
-create policy "Allow public insert bans" on public.banned_users for insert to anon with check (true);
-create policy "Allow public update bans" on public.banned_users for update to anon using (true);
-create policy "Allow public delete bans" on public.banned_users for delete to anon using (true);
