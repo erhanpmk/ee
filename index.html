@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08070D">
-<title>kulis. — Anonim Dating & Tek Gösterimlik Sohbet</title>
+<title>kulis. — 18+ Anonim Dating & Tek Gösterimlik Sohbet</title>
 <link rel="preconnect" href="https://fdxsoihfrigedunqdjbz.supabase.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,13 +16,13 @@ tailwind.config = {
     colors: {
       bg:'#08070D', surf:'#12101B', surf2:'#1B1827', surf3:'#262136',
       ink:'#FAF8FC', mute:'#988FAD',
-      pri:'#FF3864', pri2:'#FF7A59', pric:'rgba(255,56,100,.15)',
+      pri:'#FF2E63', pri2:'#FF6B4A', pric:'rgba(255,46,99,.16)',
       vio:'#8B5CF6', vioc:'rgba(139,92,246,.16)',
       gold:'#F4C36A', sec:'#2DD4BF', secc:'rgba(45,212,191,.14)',
       err:'#FB7185', errc:'rgba(251,113,133,.16)'
     },
     boxShadow: {
-      glow:'0 10px 30px rgba(255,56,100,.34)',
+      glow:'0 10px 30px rgba(255,46,99,.36)',
       card:'0 14px 36px rgba(0,0,0,.52)'
     }
   } }
@@ -34,32 +34,32 @@ tailwind.config = {
   body{overscroll-behavior:none}
   #app{
     background:
-      radial-gradient(500px 340px at 105% -5%, rgba(255,56,100,.2), transparent 60%),
+      radial-gradient(500px 340px at 105% -5%, rgba(255,46,99,.22), transparent 60%),
       radial-gradient(420px 320px at -10% 100%, rgba(139,92,246,.16), transparent 60%),
       #08070D;
   }
   h1,h2,.font-display{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
-  .glass{background:rgba(18,16,27,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08)}
+  .glass{background:rgba(18,16,27,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08)}
   .dcard{background:linear-gradient(180deg,rgba(27,24,39,.96),rgba(16,14,24,.98));border:1px solid rgba(255,255,255,.09);border-radius:1.75rem;box-shadow:0 16px 40px rgba(0,0,0,.45)}
   .card{background:linear-gradient(180deg,rgba(25,22,36,.95),rgba(16,14,23,.98));border:1px solid rgba(255,255,255,.08);border-radius:1.35rem;box-shadow:0 8px 24px rgba(0,0,0,.38)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:2.95rem;padding:0 1.15rem;border-radius:9999px;font-weight:600;font-size:14px;transition:transform .12s,box-shadow .2s,opacity .2s,background .2s;user-select:none;cursor:pointer;border:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;height:2.95rem;padding:0 1.15rem;border-radius:9999px;font-weight:600;font-size:14px;transition:transform .12s,box-shadow .2s,opacity .2s,background .2s;user-select:none;cursor:pointer;border:0}
   .btn:active{transform:scale(.96)}
   .btn:disabled{opacity:.42;pointer-events:none}
-  .btn-fill{background:linear-gradient(135deg,#FF3864,#FF7A59);color:#fff;box-shadow:0 10px 26px rgba(255,56,100,.38)}
-  .btn-tonal{background:rgba(255,56,100,.15);color:#FF9AB5;border:1px solid rgba(255,56,100,.28)}
+  .btn-fill{background:linear-gradient(135deg,#FF2E63,#FF6B4A);color:#fff;box-shadow:0 10px 26px rgba(255,46,99,.38)}
+  .btn-tonal{background:rgba(255,46,99,.16);color:#FF9AB5;border:1px solid rgba(255,46,99,.28)}
   .btn-vio{background:rgba(139,92,246,.16);color:#C4B5FD;border:1px solid rgba(139,92,246,.32)}
   .btn-soft{background:#221E30;color:#FAF8FC;border:1px solid rgba(255,255,255,.08)}
   .btn-sec{background:rgba(45,212,191,.14);color:#5EEAD4;border:1px solid rgba(45,212,191,.28)}
   .btn-gold{background:rgba(244,195,106,.14);color:#F4C36A;border:1px solid rgba(244,195,106,.3)}
   .btn-err{background:#E11D48;color:#fff}
-  .btn-sm{height:2.1rem;padding:0 .78rem;font-size:12px}
+  .btn-sm{height:2.1rem;padding:0 .72rem;font-size:11.5px}
   .pillseg{height:38px;border-radius:9999px;background:#181524;border:1px solid rgba(255,255,255,.08);font-weight:600;font-size:12.5px;cursor:pointer;transition:all .15s;color:#A69EC0;padding:0 .5rem}
-  .pillseg.on{background:rgba(255,56,100,.2);border-color:#FF3864;color:#fff;box-shadow:0 0 14px rgba(255,56,100,.18)}
-  .vibebox{border-radius:1.1rem;background:#171422;border:1.5px solid rgba(255,255,255,.07);padding:.7rem .75rem;text-align:left;cursor:pointer;transition:all .16s}
-  .vibebox.on{background:linear-gradient(135deg,rgba(255,56,100,.2),rgba(255,122,89,.12));border-color:#FF3864;box-shadow:0 6px 20px rgba(255,56,100,.16)}
+  .pillseg.on{background:rgba(255,46,99,.2);border-color:#FF2E63;color:#fff;box-shadow:0 0 14px rgba(255,46,99,.18)}
+  .vibebox{border-radius:1.1rem;background:#171422;border:1.5px solid rgba(255,255,255,.07);padding:.65rem .75rem;text-align:left;cursor:pointer;transition:all .16s}
+  .vibebox.on{background:linear-gradient(135deg,rgba(255,46,99,.22),rgba(255,107,74,.12));border-color:#FF2E63;box-shadow:0 6px 20px rgba(255,46,99,.16)}
   .navbtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:3.3rem;border:0;background:transparent;color:#8E85A3;font-size:11px;font-weight:600;cursor:pointer;transition:color .15s}
-  .navbtn.on{color:#FF3864}
-  .ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #FF3864;opacity:0;animation:pulse 2.4s ease-out infinite}
+  .navbtn.on{color:#FF2E63}
+  .ring{position:absolute;inset:0;border-radius:9999px;border:2px solid #FF2E63;opacity:0;animation:pulse 2.4s ease-out infinite}
   .ring:nth-child(2){animation-delay:.8s}.ring:nth-child(3){animation-delay:1.6s}
   @keyframes pulse{0%{transform:scale(.35);opacity:.6}100%{transform:scale(1.18);opacity:0}}
   @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
@@ -72,6 +72,9 @@ tailwind.config = {
   @keyframes pop{from{transform:scale(.93);opacity:0}to{transform:none;opacity:1}}
   .fheart{position:absolute;bottom:76px;pointer-events:none;z-index:45;animation:floatUp 2.2s ease-out forwards}
   @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:1}100%{transform:translateY(-360px) scale(1.3) rotate(14deg);opacity:0}}
+  .burn-glow{border-color:rgba(244,195,106,.7)!important;box-shadow:0 0 18px rgba(244,195,106,.24)}
+  .pulse-flash{animation:pflash .65s ease-out}
+  @keyframes pflash{0%{box-shadow:inset 0 0 90px rgba(255,46,99,.65)}100%{box-shadow:inset 0 0 0 transparent}}
   .safe-b{padding-bottom:max(.7rem,env(safe-area-inset-bottom))}
   input,button,textarea,select{font-family:inherit}
   ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
@@ -92,36 +95,32 @@ tailwind.config = {
 
   <!-- ANA DATING KOKPİTİ -->
   <section id="scr-home" class="screen flex absolute inset-0 flex-col">
-    <!-- TOP BAR -->
     <div class="px-4 pt-3.5 pb-2.5 shrink-0 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-pri to-pri2 flex items-center justify-center text-sm shadow-glow">🔥</div>
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-pri to-pri2 flex items-center justify-center text-sm shadow-glow">💋</div>
         <span class="font-display text-2xl font-extrabold tracking-tight">kulis<span class="text-pri">.</span></span>
+        <span class="text-[10px] font-bold text-pri bg-pric border border-pri/30 rounded-full px-2 py-0.5">18+</span>
       </div>
       <div class="flex items-center gap-2">
         <button id="btnSound" class="w-8 h-8 rounded-full bg-surf2 border border-white/10 flex items-center justify-center text-xs cursor-pointer">🔊</button>
-        <span class="text-[11px] font-semibold bg-secc text-sec border border-sec/30 rounded-full px-3 py-1">● <span id="onlineN">1</span> çevrimiçi</span>
+        <span id="onlinePill" class="text-[11px] font-semibold bg-surf2 text-mute border border-white/10 rounded-full px-3 py-1">● bağlanıyor…</span>
       </div>
     </div>
 
-    <!-- İÇERİK -->
     <div class="flex-1 overflow-y-auto px-4 pb-4">
-      <!-- TAB 1: KEŞFET / EŞLEŞ (DATING CARD UI) -->
+      <!-- TAB 1: EŞLEŞ -->
       <div id="tabPlay" class="space-y-3.5 pt-1">
-        <!-- DATING PROFILE CARD -->
         <div class="dcard overflow-hidden">
-          <!-- Aura Gradient Banner -->
           <div id="cardBanner" class="h-24 relative p-3.5 flex items-start justify-between transition-all duration-300">
-            <span class="text-[11px] font-semibold bg-black/35 backdrop-blur-md text-white rounded-full px-3 py-1 border border-white/15">⚡ Hesapsız • Anlık</span>
+            <span class="text-[11px] font-semibold bg-black/35 backdrop-blur-md text-white rounded-full px-3 py-1 border border-white/15">🔥 Hesapsız • Gizli • 18+</span>
             <button id="btnAura" type="button" class="text-[11px] font-semibold bg-black/35 backdrop-blur-md text-white rounded-full px-3 py-1 border border-white/15 cursor-pointer active:scale-95 transition">🎨 Renk</button>
           </div>
 
           <div class="px-4 pb-4 -mt-9 relative">
-            <!-- Avatar + Name Row -->
             <div class="flex items-end gap-3">
-              <div id="auraOrb" class="w-18 h-18 w-[72px] h-[72px] rounded-3xl border-4 border-[#171422] flex items-center justify-center font-display font-extrabold text-3xl text-white shrink-0 shadow-card">K</div>
+              <div id="auraOrb" class="w-[72px] h-[72px] rounded-3xl border-4 border-[#171422] flex items-center justify-center font-display font-extrabold text-3xl text-white shrink-0 shadow-card">K</div>
               <div class="flex-1 min-w-0 pb-0.5">
-                <div class="text-[10px] font-semibold uppercase tracking-wider text-mute">Kart Adın</div>
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-mute">Kod Adın</div>
                 <div class="flex items-center gap-1.5 mt-0.5">
                   <input id="nick" maxlength="16" autocomplete="off" placeholder="İsim yaz…" class="flex-1 min-w-0 h-9 rounded-xl bg-surf2 border border-white/10 px-3 text-sm font-bold text-white outline-none focus:border-pri">
                   <button id="dice" type="button" class="shrink-0 w-9 h-9 rounded-xl bg-surf3 border border-white/10 text-base active:scale-95 transition cursor-pointer">🎲</button>
@@ -129,7 +128,6 @@ tailwind.config = {
               </div>
             </div>
 
-            <!-- Ben & Aradığım -->
             <div class="grid grid-cols-2 gap-2.5 mt-4">
               <div>
                 <div class="text-[10px] font-semibold uppercase tracking-wider text-mute mb-1.5">Ben</div>
@@ -140,7 +138,7 @@ tailwind.config = {
                 </div>
               </div>
               <div>
-                <div class="text-[10px] font-semibold uppercase tracking-wider text-mute mb-1.5">Eşleş</div>
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-mute mb-1.5">Aradığım</div>
                 <div id="wants" class="grid grid-cols-3 gap-1">
                   <button data-w="any" class="pillseg text-[11px]">Herkes</button>
                   <button data-w="m" class="pillseg">♂</button>
@@ -149,23 +147,20 @@ tailwind.config = {
               </div>
             </div>
 
-            <!-- Modlar -->
             <div class="mt-4">
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-mute mb-1.5">Modunu Seç</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-mute mb-1.5">Modun</div>
               <div id="modesBox" class="grid grid-cols-2 gap-2"></div>
             </div>
 
-            <!-- Büyük Eşleşme Butonu -->
             <button id="btnFind" class="btn btn-fill w-full h-14 mt-4 text-base">🔥 Eşleşme Bul</button>
           </div>
         </div>
 
-        <!-- ÖZELLİK ÖZETİ -->
         <div class="grid grid-cols-4 gap-1.5">
           <div class="card p-2.5 text-center"><div class="text-base">📸</div><div class="text-[10px] font-semibold mt-0.5 text-mute">Tek Foto</div></div>
+          <div class="card p-2.5 text-center"><div class="text-base">💣</div><div class="text-[10px] font-semibold mt-0.5 text-mute">Yanan Not</div></div>
           <div class="card p-2.5 text-center"><div class="text-base">🎙️</div><div class="text-[10px] font-semibold mt-0.5 text-mute">Ses Gizle</div></div>
           <div class="card p-2.5 text-center"><div class="text-base">🎰</div><div class="text-[10px] font-semibold mt-0.5 text-mute">Çark</div></div>
-          <div class="card p-2.5 text-center"><div class="text-base">🎨</div><div class="text-[10px] font-semibold mt-0.5 text-mute">Çizim</div></div>
         </div>
       </div>
 
@@ -179,7 +174,6 @@ tailwind.config = {
       </div>
     </div>
 
-    <!-- MODERN DATING APP ALT NAV BAR -->
     <div class="shrink-0 glass border-t border-white/10 safe-b px-6 flex items-center">
       <button data-tab="play" class="navbtn on">
         <span class="text-xl leading-none">🔥</span>
@@ -199,10 +193,10 @@ tailwind.config = {
       <div id="sIcon" class="relative w-24 h-24 rounded-full bg-pric border border-pri/40 flex items-center justify-center text-4xl shadow-glow beat">🔥</div>
     </div>
     <h2 id="sTitle" class="font-display text-3xl font-extrabold mt-6">Eşleşme aranıyor…</h2>
-    <p id="sSub" class="text-mute text-sm mt-1.5">Çevrimiçi kişilerle eşleştiriliyorsun</p>
+    <p id="sSub" class="text-mute text-sm mt-1.5">Uygun frekans taranıyor</p>
     <p class="text-xs text-mute mt-3"><span class="text-sec">●</span> <span id="onlineS">1</span> kişi aktif <span id="sCount"></span></p>
     <div id="sBotBox" class="hidden card p-4 mt-6 w-full pop">
-      <p class="text-sm text-mute leading-relaxed">Şu an sırada başka biri yok gibi. İstersen AI ile tek gösterimlik foto, ses gizleme ve çarkı test edebilirsin.</p>
+      <p class="text-sm text-mute leading-relaxed">Şu an sırada kimse yok gibi. Beklerken tek foto, yanan mesaj ve çarkı AI karakterle test edebilirsin.</p>
       <button id="btnBot" class="btn btn-vio w-full mt-3">🤖 AI Karakterle Dene</button>
     </div>
     <button id="sCancel" class="btn btn-soft mt-6">Vazgeç</button>
@@ -211,7 +205,7 @@ tailwind.config = {
   <!-- 1-ON-1 SOHBET ODASI -->
   <section id="scr-chat" class="screen hidden absolute inset-0 flex-col">
     <div class="glass px-3 pt-3 pb-2.5 shrink-0 z-10 border-b border-white/10">
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <div id="chAvatar" class="w-10 h-10 rounded-2xl flex items-center justify-center font-display font-bold text-lg text-white shrink-0"></div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5">
@@ -220,7 +214,8 @@ tailwind.config = {
           </div>
           <div id="chatStatus" class="text-xs text-sec truncate">● bağlı</div>
         </div>
-        <button id="btnReceipt" title="Gece Fişi / X'te Paylaş" class="w-8 h-8 rounded-full bg-surf2 border border-white/10 text-sm flex items-center justify-center cursor-pointer shrink-0">📸</button>
+        <button id="btnReceipt" title="Gece Fişi" class="w-8 h-8 rounded-full bg-surf2 border border-white/10 text-xs flex items-center justify-center cursor-pointer shrink-0">📸</button>
+        <button id="btnReport" title="Şikayet" class="w-8 h-8 rounded-full bg-errc border border-err/30 text-xs flex items-center justify-center cursor-pointer shrink-0">🚩</button>
         <button id="btnFriend" class="btn btn-sec btn-sm shrink-0">➕ Ekle</button>
       </div>
 
@@ -234,11 +229,11 @@ tailwind.config = {
 
       <!-- ARAÇ ÇUBUĞU -->
       <div class="grid grid-cols-5 gap-1.5 mt-2.5">
-        <button id="btnWheel" class="btn btn-vio btn-sm px-1 text-[11.5px]">🎰 Çark</button>
-        <button id="btnDilemma" class="btn btn-gold btn-sm px-1 text-[11.5px]">⚖️ İkilem</button>
-        <button id="btnDoodle" class="btn btn-tonal btn-sm px-1 text-[11.5px]">🎨 Çiz</button>
-        <button id="btnNew" class="btn btn-soft btn-sm px-1 text-[11.5px]">🔄 Geç</button>
-        <button id="btnReport" class="btn btn-sm px-1 text-[11.5px] bg-errc text-err border border-err/30">🚩</button>
+        <button id="btnWheel" class="btn btn-vio btn-sm px-1">🎰 Çark</button>
+        <button id="btnCards" class="btn btn-tonal btn-sm px-1">🌶️ Kart</button>
+        <button id="btnDilemma" class="btn btn-gold btn-sm px-1">⚖️ İkilem</button>
+        <button id="btnDoodle" class="btn btn-soft btn-sm px-1">🎨 Çiz</button>
+        <button id="btnNew" class="btn btn-soft btn-sm px-1">🔄 Geç</button>
       </div>
     </div>
 
@@ -259,13 +254,14 @@ tailwind.config = {
       </div>
     </div>
 
-    <form id="chatForm" class="shrink-0 px-3 pt-2 safe-b flex items-center gap-1.5 glass border-t border-white/5">
-      <button id="btnPhoto" type="button" title="Tek gösterimlik fotoğraf" class="shrink-0 w-10 h-10 rounded-full bg-surf2 border border-white/10 text-base flex items-center justify-center cursor-pointer active:scale-90 transition">📷</button>
-      <button id="btnMic" type="button" title="Sesli not (12 sn)" class="shrink-0 w-10 h-10 rounded-full bg-surf2 border border-white/10 text-base flex items-center justify-center cursor-pointer active:scale-90 transition">🎙️</button>
-      <input id="chatInput" maxlength="300" autocomplete="off" placeholder="Mesaj yaz…" class="flex-1 min-w-0 h-10 rounded-full bg-surf2 border border-white/10 px-4 text-sm text-white outline-none focus:border-pri">
-      <button id="btnHeart" type="button" title="Kalp" class="shrink-0 w-9 h-9 rounded-full bg-pric border border-pri/30 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">❤️</button>
+    <form id="chatForm" class="shrink-0 px-2.5 pt-2 safe-b flex items-center gap-1 glass border-t border-white/5">
+      <button id="btnPhoto" type="button" title="Tek gösterimlik fotoğraf" class="shrink-0 w-9 h-9 rounded-full bg-surf2 border border-white/10 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">📷</button>
+      <button id="btnBomb" type="button" title="8 sn sonra kül olan mesaj" class="shrink-0 w-9 h-9 rounded-full bg-surf2 border border-white/10 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">💣</button>
+      <button id="btnMic" type="button" title="Sesli not (12 sn)" class="shrink-0 w-9 h-9 rounded-full bg-surf2 border border-white/10 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">🎙️</button>
+      <input id="chatInput" maxlength="300" autocomplete="off" placeholder="Fısılda…" class="flex-1 min-w-0 h-10 rounded-full bg-surf2 border border-white/10 px-3.5 text-sm text-white outline-none focus:border-pri transition">
+      <button id="btnPulse" type="button" title="Nabız & Dokunuş" class="shrink-0 w-9 h-9 rounded-full bg-pric border border-pri/30 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">💋</button>
       <button type="submit" class="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-pri to-pri2 text-white flex items-center justify-center shadow-glow border-0 cursor-pointer active:scale-95 transition">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </form>
   </section>
@@ -300,13 +296,13 @@ tailwind.config = {
       </div>
     </div>
 
-    <form id="dmForm" class="shrink-0 px-3 pt-2 safe-b flex items-center gap-1.5 glass border-t border-white/5">
-      <button id="dmPhoto" type="button" title="Tek gösterimlik fotoğraf" class="shrink-0 w-10 h-10 rounded-full bg-surf2 border border-white/10 text-base flex items-center justify-center cursor-pointer active:scale-90 transition">📷</button>
-      <button id="dmMic" type="button" title="Sesli not" class="shrink-0 w-10 h-10 rounded-full bg-surf2 border border-white/10 text-base flex items-center justify-center cursor-pointer active:scale-90 transition">🎙️</button>
+    <form id="dmForm" class="shrink-0 px-2.5 pt-2 safe-b flex items-center gap-1.5 glass border-t border-white/5">
+      <button id="dmPhoto" type="button" title="Tek gösterimlik fotoğraf" class="shrink-0 w-9 h-9 rounded-full bg-surf2 border border-white/10 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">📷</button>
+      <button id="dmMic" type="button" title="Sesli not" class="shrink-0 w-9 h-9 rounded-full bg-surf2 border border-white/10 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">🎙️</button>
       <input id="dmInput" maxlength="300" autocomplete="off" placeholder="Mesaj yaz…" class="flex-1 min-w-0 h-10 rounded-full bg-surf2 border border-white/10 px-4 text-sm text-white outline-none focus:border-pri">
-      <button id="dmHeart" type="button" class="shrink-0 w-9 h-9 rounded-full bg-pric border border-pri/30 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">❤️</button>
+      <button id="dmHeart" type="button" class="shrink-0 w-9 h-9 rounded-full bg-pric border border-pri/30 text-sm flex items-center justify-center cursor-pointer active:scale-90 transition">💋</button>
       <button type="submit" class="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-pri to-pri2 text-white flex items-center justify-center shadow-glow border-0 cursor-pointer active:scale-95 transition">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </form>
   </section>
@@ -342,27 +338,73 @@ tailwind.config = {
   <!-- GİZLİ FOTOĞRAF INPUT -->
   <input id="photoInput" type="file" accept="image/*" class="hidden">
 
+  <!-- 🔞 +18 & KVKK DOĞRULAMA KAPISI -->
+  <div id="modalGate" class="hidden absolute inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-5">
+    <div class="dcard p-6 w-full pop border border-pri/35">
+      <div class="flex items-center justify-between">
+        <span class="font-display text-2xl font-extrabold">kulis<span class="text-pri">.</span></span>
+        <span class="text-xs font-bold text-pri bg-pric border border-pri/30 rounded-full px-3 py-1">🔞 +18 Giriş</span>
+      </div>
+      <h2 class="font-display text-xl font-bold mt-4">Devam etmeden önce onayla</h2>
+      <p class="text-xs text-mute mt-1 leading-relaxed">Bu platform yetişkinlere yönelik anonim, kayıt tutmayan bir sosyalleşme alanıdır.</p>
+
+      <div class="mt-4 space-y-2.5">
+        <label class="flex items-start gap-3 bg-surf2/80 rounded-2xl p-3 border border-white/10 cursor-pointer">
+          <input id="chk18" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#FF2E63] shrink-0">
+          <span class="text-xs leading-snug"><b>18 yaşından büyüğüm.</b> Yetişkin sohbet ve +18 içeriklerle karşılaşabileceğimi kabul ediyorum.</span>
+        </label>
+
+        <label class="flex items-start gap-3 bg-surf2/80 rounded-2xl p-3 border border-white/10 cursor-pointer">
+          <input id="chkKvkk" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#FF2E63] shrink-0">
+          <span class="text-xs leading-snug"><b>KVKK Aydınlatma Metni & Topluluk Kurallarını</b> okudum ve onaylıyorum.</span>
+        </label>
+      </div>
+
+      <button id="btnReadKvkk" type="button" class="text-[11px] text-gold underline mt-2.5 bg-transparent border-0 cursor-pointer">📄 KVKK & Gizlilik Metnini Oku</button>
+      <div id="kvkkBox" class="hidden mt-2 max-h-32 overflow-y-auto rounded-xl bg-bg p-3 text-[11px] text-mute leading-relaxed border border-white/10">
+        <b>KVKK & Veri Politikası:</b> kulis. üyelik, telefon numarası, e-posta veya konum talep etmez. Sohbetler, tek gösterimlik fotoğraflar ve ses kayıtları sunucu veritabanında depolanmaz; yalnızca anlık canlı yayın üzerinden iletilir ve kapatıldığında bellekten silinir. Yalnızca kötüye kullanım, taciz ve yasa dışı içerik şikayetlerinde moderasyon amacıyla anonim cihaz kimliği (device_id) ve şikayet anındaki son yazılı metinler incelenebilir. Tehdit, şantaj, rızasız görüntü paylaşımı ve 18 yaş altı kullanım kesinlikle yasaktır.
+      </div>
+
+      <button id="btnGateOk" disabled class="btn btn-fill w-full mt-4">🔥 Onayla & Giriş Yap</button>
+    </div>
+  </div>
+
   <!-- 🎰 ETKİLEŞİMLİ KADER ÇARKI MODALI -->
   <div id="modalWheel" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-5">
     <div class="card p-5 w-full pop text-center border border-vio/40">
       <div class="flex items-center justify-between mb-2">
-        <div class="font-display font-bold text-lg">🎰 Kader Çarkı</div>
+        <div class="font-display font-bold text-lg">🎰 +18 Kader Çarkı</div>
         <button id="whClose" class="text-mute bg-transparent border-0 text-lg cursor-pointer">✕</button>
       </div>
-      <p id="whSub" class="text-xs text-mute">Çevir! İkinizin de göreceği bir görev seçilsin.</p>
+      <p id="whSub" class="text-xs text-mute">Çevir! Çıkan görev sohbete düşecek ve 2 dk bekleme süren başlayacak.</p>
 
-      <!-- ÇARK SVG + ÜST OK -->
       <div class="relative w-64 h-64 mx-auto my-4 flex items-center justify-center">
         <div class="absolute -top-2 z-20 text-2xl drop-shadow">🔻</div>
-        <svg id="whSvg" viewBox="0 0 200 200" class="w-full h-full rounded-full shadow-card border-4 border-white/15" style="transition:transform 3.5s cubic-bezier(.15,.88,.18,1)">
+        <svg id="whSvg" viewBox="0 0 200 200" class="w-full h-full rounded-full shadow-card border-4 border-white/15" style="transition:transform 3.4s cubic-bezier(.15,.88,.18,1)">
           <g id="whSlices"></g>
           <circle cx="100" cy="100" r="18" fill="#12101B" stroke="#fff" stroke-width="3"/>
-          <text x="100" y="104" text-anchor="middle" font-size="13">⚡</text>
+          <text x="100" y="104" text-anchor="middle" font-size="13">🔥</text>
         </svg>
       </div>
 
       <div id="whResult" class="hidden rounded-2xl bg-surf2 border border-gold/40 p-3 text-sm font-semibold text-ink mb-3 pop"></div>
       <button id="whSpin" class="btn btn-fill w-full">Çarkı Çevir 🎰</button>
+    </div>
+  </div>
+
+  <!-- 🌶️ CESUR KART MODALI -->
+  <div id="modalCards" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="card p-5 w-full pop">
+      <div class="flex items-center justify-between">
+        <div class="font-display font-bold text-lg">🌶️ Masaya Kart Bırak</div>
+        <button id="cardsClose" class="text-mute bg-transparent border-0 text-lg cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-mute mt-1">Seviyeyi seç, cesur soru direkt sohbete düşsün:</p>
+      <div class="flex flex-col gap-2.5 mt-4">
+        <button data-card="flirt" class="btn btn-sec w-full justify-between px-4"><span>🥂 Yakınlaşma & Flört</span><span class="text-xs opacity-75">At →</span></button>
+        <button data-card="bold" class="btn btn-tonal w-full justify-between px-4"><span>🔥 Cesur & Çekici</span><span class="text-xs opacity-75">At →</span></button>
+        <button data-card="spicy" class="btn btn-fill w-full justify-between px-4"><span>🌶️ +18 Tutku & Sınır Yok</span><span class="text-xs opacity-85">At →</span></button>
+      </div>
     </div>
   </div>
 
@@ -381,7 +423,7 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- 📸 TEK GÖSTERİMLİK FOTO TAM EKRAN GÖRÜNTÜLEYİCİ (INSTAGRAM MANTIĞI) -->
+  <!-- 📸 TEK GÖSTERİMLİK FOTO TAM EKRAN GÖRÜNTÜLEYİCİ -->
   <div id="modalPhotoView" class="hidden absolute inset-0 z-50 bg-black flex flex-col p-4 select-none" oncontextmenu="return false;">
     <div class="flex items-center justify-between z-10">
       <span class="text-xs font-semibold text-pri bg-pric border border-pri/40 rounded-full px-3 py-1">👁️ Tek Gösterim — Kapatınca Silinir</span>
@@ -394,7 +436,7 @@ tailwind.config = {
     <button id="pvDone" class="btn btn-soft w-full safe-b">Kapat & İmha Et 💣</button>
   </div>
 
-  <!-- 🎨 KARALAMA (DOODLE) MODALI -->
+  <!-- 🎨 KARALAMA MODALI -->
   <div id="modalDoodle" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="card p-4 w-full pop">
       <div class="flex items-center justify-between mb-2">
@@ -404,7 +446,7 @@ tailwind.config = {
       <canvas id="ddCanvas" width="320" height="320" class="w-full aspect-square rounded-2xl bg-[#0D0B14] border border-white/15 touch-none cursor-crosshair"></canvas>
       <div class="flex items-center justify-between mt-3">
         <div id="ddColors" class="flex gap-2">
-          <button type="button" data-col="#FF3864" class="w-7 h-7 rounded-full border-2 border-white" style="background:#FF3864"></button>
+          <button type="button" data-col="#FF2E63" class="w-7 h-7 rounded-full border-2 border-white" style="background:#FF2E63"></button>
           <button type="button" data-col="#F4C36A" class="w-7 h-7 rounded-full border border-white/20" style="background:#F4C36A"></button>
           <button type="button" data-col="#2DD4BF" class="w-7 h-7 rounded-full border border-white/20" style="background:#2DD4BF"></button>
           <button type="button" data-col="#FFFFFF" class="w-7 h-7 rounded-full border border-white/20" style="background:#FFFFFF"></button>
@@ -417,18 +459,18 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- 📸 GECE FİŞİ / X PAYLAŞIMI -->
+  <!-- 📸 GECE FİŞİ -->
   <div id="modalReceipt" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
     <div class="w-full pop space-y-3">
       <div class="card p-6 border border-pri/30">
         <div class="flex items-center justify-between">
-          <div class="font-display text-xl font-extrabold">kulis<span class="text-pri">.</span> <span class="text-xs font-normal text-mute ml-1">FREKANS FİŞİ</span></div>
+          <div class="font-display text-xl font-extrabold">kulis<span class="text-pri">.</span> <span class="text-xs font-normal text-mute ml-1">GECE FİŞİ</span></div>
           <span id="rcTime" class="text-xs text-gold font-mono"></span>
         </div>
         <div class="mt-4 py-4 border-y border-dashed border-white/15 space-y-2 text-sm">
           <div class="flex justify-between"><span class="text-mute">Mod</span><span id="rcMode" class="font-semibold"></span></div>
           <div class="flex justify-between"><span class="text-mute">Kimya Seviyesi</span><span id="rcChem" class="font-semibold text-pri"></span></div>
-          <div class="flex justify-between"><span class="text-mute">Tek Gösterimlik Foto</span><span id="rcPhotos" class="font-semibold text-gold"></span></div>
+          <div class="flex justify-between"><span class="text-mute">Tek Foto & Yanan Not</span><span id="rcPhotos" class="font-semibold text-gold"></span></div>
           <div class="flex justify-between"><span class="text-mute">Ses & Çizim</span><span id="rcMedia" class="font-semibold text-vio"></span></div>
         </div>
         <div id="rcQuote" class="mt-4 text-center font-display text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-pri to-gold"></div>
@@ -532,6 +574,23 @@ function getDeviceId() {
 const DEVICE_ID = getDeviceId();
 const SESSION_ID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
+/* ================= +18 & KVKK KAPISI ================= */
+const GATE_KEY = 'kulis_gate_v1';
+function initGate() {
+  let accepted = false;
+  try { accepted = localStorage.getItem(GATE_KEY) === '1'; } catch (e) {}
+  if (!accepted) $('modalGate').classList.remove('hidden');
+}
+function syncGateBtn() { $('btnGateOk').disabled = !($('chk18').checked && $('chkKvkk').checked); }
+$('chk18').onchange = syncGateBtn;
+$('chkKvkk').onchange = syncGateBtn;
+$('btnReadKvkk').onclick = () => $('kvkkBox').classList.toggle('hidden');
+$('btnGateOk').onclick = () => {
+  try { localStorage.setItem(GATE_KEY, '1'); } catch (e) {}
+  $('modalGate').classList.add('hidden');
+  playSfx('match');
+};
+
 /* ================= SES EFEKTLERİ ================= */
 let soundOn = true;
 try { soundOn = localStorage.getItem('kulis2_sound') !== '0'; } catch (e) {}
@@ -554,6 +613,7 @@ function playSfx(type) {
     if (type === 'pop') tone(560, 0.07, 0, 0.045);
     else if (type === 'tick') tone(920, 0.03, 0, 0.035, 'triangle');
     else if (type === 'msg') tone(700, 0.09, 0, 0.045);
+    else if (type === 'burn') { tone(420, 0.12, 0, 0.05, 'triangle'); tone(240, 0.2, 0.08, 0.04, 'triangle'); }
     else if (type === 'shutter') { tone(900, 0.05, 0, 0.05, 'triangle'); tone(600, 0.06, 0.04, 0.04); }
     else if (type === 'heart') { tone(587, 0.12, 0, 0.05); tone(880, 0.16, 0.08, 0.05); }
     else if (type === 'spark') { tone(523, 0.12, 0, 0.055); tone(659, 0.12, 0.09, 0.055); tone(784, 0.2, 0.18, 0.055); }
@@ -567,65 +627,90 @@ $('btnSound').onclick = () => {
   syncSoundBtn(); if (soundOn) playSfx('pop');
 };
 
-/* ================= VERİ & SABİTLER ================= */
+/* ================= VERİ & +18 CESUR İÇERİK ================= */
 const AURAS = [
-  'linear-gradient(135deg,#FF3864,#FF7A59)',
+  'linear-gradient(135deg,#FF2E63,#FF6B4A)',
   'linear-gradient(135deg,#8B5CF6,#EC4899)',
-  'linear-gradient(135deg,#06B6D4,#3B82F6)',
+  'linear-gradient(135deg,#D946EF,#F43F5E)',
   'linear-gradient(135deg,#F59E0B,#EF4444)',
-  'linear-gradient(135deg,#10B981,#14B8A6)',
-  'linear-gradient(135deg,#6366F1,#A855F7)'
+  'linear-gradient(135deg,#06B6D4,#6366F1)',
+  'linear-gradient(135deg,#E11D48,#7C3AED)'
 ];
 const MODES = [
-  { id: 'free', title: '⚡ Serbest', sub: 'Akışına bırak' },
-  { id: 'flirt', title: '🔥 Flört', sub: 'Çekim & cesaret' },
-  { id: 'night', title: '🖤 Gece', sub: 'Derin sohbet' },
-  { id: 'play', title: '🎲 Oyun', sub: 'Çark & tek foto' }
+  { id: 'flirt', title: '🔥 Ateşli Flört', sub: 'Yakınlaşma & çekim' },
+  { id: 'spicy', title: '🌶️ +18 Sınır Yok', sub: 'Cesur & filtresiz' },
+  { id: 'night', title: '🖤 Gece Yarısı', sub: 'Loş & derin sohbet' },
+  { id: 'free', title: '⚡ Serbest', sub: 'Akışına bırak' }
 ];
 const ALIASES = [
   'Nova','Kuzey','Vesper','Karan','Mira','Rüzgar','Aura','Gece','Lumen','Siren',
-  'Kıvılcım','Vortex','Frekans','Mavi','Alev','Gölge','Kaos','Echo'
+  'Kıvılcım','Vortex','Frekans','Alev','Gölge','Kaos','Echo','Nyx'
 ];
 
 const WHEEL_SEGMENTS = [
-  { short: '📸 Tek Foto', col: '#FF3864', task: '📸 Şu an önündeki veya etrafındaki bir şeyi tek gösterimlik foto olarak at!' },
-  { short: '🎙️ Ses Notu', col: '#8B5CF6', task: '🎙️ 5 saniyelik bir ses kaydıyla şu anki ruh halini anlat (istersen ses gizle).' },
-  { short: '🎨 Çizim', col: '#06B6D4', task: '🎨 "Çiz" butonunu açıp 10 saniyede karşı tarafı veya o anı çiz!' },
-  { short: '🔥 Cesur Soru', col: '#F59E0B', task: '🔥 Karşı tarafa cevabını çok merak ettiğin, filtresiz 1 soru sor.' },
-  { short: '🖤 İtiraf', col: '#EC4899', task: '🖤 Bugüne kadar kimseye söylemediğin tek bir gerçek yaz.' },
-  { short: '👀 Son Kare', col: '#10B981', task: '👀 Galerindeki en son fotoğrafın ne olduğunu anlat (ya da tek foto at!).' },
-  { short: '❤️ İltifat', col: '#E11D48', task: '❤️ Karşı tarafın en hoşuna giden özelliğini / enerjisini söyle.' },
-  { short: '⚡ Meydan Oku', col: '#6366F1', task: '⚡ İkiniz de sırayla birer kelime yazın, 5 kelimelik hikaye kurun!' }
+  { short: '📸 Tek Foto', col: '#FF2E63', task: '📸 Şu anki halinden veya etrafından tek gösterimlik bir fotoğraf at!' },
+  { short: '🎙️ Fısıltı', col: '#8B5CF6', task: '🎙️ Yakın ve kısık bir ses tonuyla 5 saniyelik cesur bir cümle fısılda!' },
+  { short: '💋 İtiraf', col: '#E11D48', task: '💋 Bugüne kadar yaşadığın en ateşli veya unutamadığın yakınlaşmayı anlat!' },
+  { short: '🌶️ +18 Soru', col: '#F59E0B', task: '🌶️ Karşı tarafa hiç sansürsüz, cevabını çok merak ettiğin +18 bir soru sor!' },
+  { short: '⚡ 3 Kelime', col: '#EC4899', task: '⚡ Şu an karşı tarafa ne yapmak istediğini sadece 3 kelimeyle yaz!' },
+  { short: '🎨 Çiz', col: '#06B6D4', task: '🎨 "Çiz" butonuna basıp 10 saniyede aklından geçeni ekrana çiz!' },
+  { short: '🖤 Zayıf Nokta', col: '#6366F1', task: '🖤 Seni anında etkileyen ve asla hayır diyemediğin o hareketi söyle!' },
+  { short: '👑 Kural Yok', col: '#10B981', task: '👑 2 dakika boyunca karşı tarafın soracağı her soruya tamamen dürüst cevap ver!' }
 ];
 
+const SPICY_CARDS = {
+  flirt: [
+    'Karşındaki insanda seni ilk saniyede tahrik eden veya çeken detay nedir?',
+    'Şu an aynı odada loş ışıkta olsaydık ilk ne yapardın?',
+    'Sence iyi bir öpücük yavaş ve gerilimli mi olmalı, yoksa tutkulu ve ani mi?',
+    'Gece saat 2\'de sana gelen hangi mesajı okusan hemen uyanıp cevap yazarsın?',
+    'Flörtte ses tonu mu, dokunuş mu seni daha hızlı etkiler?'
+  ],
+  bold: [
+    'Bugüne kadar yaşadığın en riskli veya yakalanmaya en yakın olduğun an hangisiydi?',
+    'Birlikte olduğun kişide en çok hangi fiziksel temastan hoşlanırsın?',
+    'Şu an benden tek bir şey isteme hakkın olsa ne isterdin?',
+    'İnsanların senden hiç beklemediği en gizli ve cesur huyun ne?',
+    'İplerin sende olmasını mı seversin, yoksa karşı tarafın seni yönetmesini mi?'
+  ],
+  spicy: [
+    'Yatakta / yakınlaşmada asla vazgeçemediğin kırmızı çizgin veya fetişin nedir?',
+    'Hiç tanımadığın biriyle tek gecelik bir kaçamak yaşasan kuralın ne olurdu?',
+    'Seni en çok çıldırtan dokunuş noktası neresi? (Boyun, bel, kulak…)',
+    'En son ne zaman aşırı tutku dolu bir gece geçirdin ve hala aklında mı?',
+    'Şu an yanımda olsan kulağıma ne fısıldardın? Sansürsüz yaz.'
+  ]
+};
+
 const DILEMMAS = [
-  { q: 'Hangisini seçerdin?', a: 'Eski bir mesajının ortaya çıkması', b: 'En yakın arkadaşının sırrını öğrenmek' },
-  { q: 'Bir hak:', a: 'Sesini sonsuza kadar gizlemek', b: 'Yüzünü kimseye göstermemek' },
-  { q: 'Gece 03:00…', a: 'Tek foto atıp uyumak', b: 'Sabaha kadar sesli konuşmak' },
-  { q: 'Flörtte hangisi daha tehlikeli?', a: 'Göz teması', b: 'Gece gelen sesli mesaj' },
-  { q: 'İlişkide hangisi affedilmez?', a: 'Gizli mesajlaşma', b: 'Aniden soğuyup kaybolmak' },
-  { q: 'Hangisi sensin?', a: 'Merakına yenik düşen', b: 'Her şeyi içinde tutan' }
+  { q: 'Hangisini seçerdin?', a: 'Loş ışıkta yavaş ve uzun gerilim', b: 'Aniden kontrolü kaybeden tutku' },
+  { q: 'Kontrol kimde olsun?', a: 'İpler tamamen bende olsun', b: 'Karşı taraf beni yönlendirsin' },
+  { q: 'Hangisi seni daha çok çeker?', a: 'Kulağına fısıldanan cesur bir ses', b: 'Boynuna yakın hissedilen sıcak nefes' },
+  { q: 'Yasak mı, spontane mi?', a: 'Kimsenin bilmediği gizli kaçamak', b: 'Her an yakalanma riski olan heyecan' },
+  { q: 'Hangisinden vazgeçemezsin?', a: 'Göz teması hiç kesilmeden yakınlaşma', b: 'Sözlerin bittiği sert dokunuşlar' },
+  { q: 'Gece 03:00…', a: 'Tek gösterimlik cesur bir kare atmak', b: 'Sesli fısıldaşarak sabahlamak' }
 ];
 
 const AI_REPLIES = [
-  'Bunu beklemiyordum yalnız 👀 devam et!',
-  'Haha çok iyi ya 😂 peki bir sonraki hamlen ne?',
-  'Şu an gerçekten aynı frekanstayız gibi hissediyorum 🔥',
-  'Bir tek gösterimlik foto veya çizim atsana, merak ettim!',
-  'Kader çarkını çevirsek mi? Bakalım ne düşecek 🎰',
-  'Sesi gizleyip bir şeyler söylesene 🎙️ çok garip ve eğlenceli oluyor.'
+  'Bu bayağı cesurdu yalnız 🔥 devam et, dinliyorum…',
+  'Şu an aynı odada olsak atmosfer bayağı gerilirdi bence 😏',
+  'Sesi gizleyip yakın bir fısıltı atsana 🎙️ merak ettim ses tonunu.',
+  'Bir tek gösterimlik foto ya da yanan mesaj 💣 at bakalım ne saklıyorsun?',
+  'Haha bu hoşuma gitti 👀 peki sınırların nerede başlıyor?',
+  'Bir 🌶️ Kart çekelim mi? Bakalım kime ne çıkacak!'
 ];
-const REACTS = ['❤️','🔥','😂','👀','🖤'];
+const REACTS = ['❤️','🔥','😈','👀','💋'];
 
 /* ================= DURUM ================= */
 const S = {
-  aura: 0, name: '', gender: 'u', want: 'any', mode: 'free',
+  aura: 0, name: '', gender: 'u', want: 'any', mode: 'flirt',
   opp: null, bot: false, room: null, channel: null, lobby: null, leader: false,
   msgs: [], phase: 'home', oppLeft: false, matched: false, roomReady: false, searching: false, ending: false,
-  trackedOnce: false, lobbyTs: 0, offerSentAt: {},
+  lobbyTs: 0, seekPeers: new Map(), offerSentAt: {}, seekIv: null, readyIv: null,
   botTimer: null, joinTimer: null, syncIv: null, frTimer: null, typT: null,
-  lastTyp: 0, lastHeart: 0, friendSent: false, pendingFriend: false, chatTok: 0,
-  chem: 6, photoCount: 0, mediaCount: 0, wheelRot: 0, wheelSpinning: false,
+  lastTyp: 0, lastPulse: 0, friendSent: false, pendingFriend: false, chatTok: 0,
+  chem: 8, photoCount: 0, mediaCount: 0, bombMode: false,
+  wheelRot: 0, wheelSpinning: false, wheelCooldownUntil: 0, wheelCdIv: null,
   dmFriend: null, dmCh: null, dmTypT: null, dmLastTyp: 0
 };
 
@@ -682,34 +767,81 @@ function setTab(t) {
 }
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { playSfx('pop'); setTab(b.dataset.tab); });
 
-/* ================= ÇEVRİMİÇİ PRESENCE & KALICI DM ================= */
+/* ================= ÇEVRİMİÇİ PRESENCE + BROADCAST HEARTBEAT ================= */
 const FR_KEY = 'kulis2_friends_v1';
 const UNREAD_KEY = 'kulis2_unread_v1';
-let globalCh = null, globalOk = false, onlineSet = new Set();
+let globalCh = null, globalOk = false, onlineSet = new Set(), livePeers = new Map(), presenceCount = 1, hbIv = null;
 
+function updateOnlineCounts() {
+  const now = Date.now();
+  livePeers.forEach((ts, sid) => { if (now - ts > 11000) livePeers.delete(sid); });
+  const c = Math.max(1, presenceCount, livePeers.size + 1);
+  if (globalOk) {
+    $('onlinePill').textContent = '● ' + c + ' çevrimiçi';
+    $('onlinePill').className = 'text-[11px] font-semibold bg-secc text-sec border border-sec/30 rounded-full px-3 py-1';
+  }
+  $('onlineS').textContent = c;
+}
 function trackGlobalPresence() {
   if (!globalCh || !globalOk || !S.name) return;
   try { globalCh.track({ dev: DEVICE_ID, sid: SESSION_ID, name: S.name, aura: S.aura }); } catch (e) {}
+  sendGlobal('hb', { sid: SESSION_ID, dev: DEVICE_ID });
 }
 function startPresence() {
-  globalCh = sb.channel('kulis2-online-v1', { config: { broadcast: { self: false }, presence: { key: SESSION_ID } } });
+  globalCh = sb.channel('kulis-live-v4', { config: { broadcast: { self: false }, presence: { key: SESSION_ID } } });
   globalCh
     .on('presence', { event: 'sync' }, () => {
       const st = globalCh.presenceState();
       onlineSet = new Set(); let n = 0;
-      for (const k in st) { n++; st[k].forEach(m => { if (m && m.dev) onlineSet.add(m.dev); }); }
-      const c = Math.max(1, n);
-      $('onlineN').textContent = c; $('onlineS').textContent = c;
+      for (const k in st) {
+        n++;
+        st[k].forEach(m => {
+          if (m && m.dev) onlineSet.add(m.dev);
+          if (m && m.sid && m.sid !== SESSION_ID) livePeers.set(m.sid, Date.now());
+        });
+      }
+      presenceCount = Math.max(1, n);
+      updateOnlineCounts();
       if (S.phase === 'home') renderFriends();
       updateDmOnlineStatus();
     })
     .on('broadcast', { event: 'g' }, ({ payload }) => {
-      if (payload.t === 'dm_ping' && payload.d && payload.d.toDev === DEVICE_ID) onIncomingDmPing(payload.d);
+      const t = payload.t, d = payload.d || {};
+      if (t === 'hb' && d.sid && d.sid !== SESSION_ID) {
+        livePeers.set(d.sid, Date.now());
+        if (d.dev) onlineSet.add(d.dev);
+        updateOnlineCounts();
+      } else if (t === 'who' && d.sid !== SESSION_ID) {
+        if (d.sid) livePeers.set(d.sid, Date.now());
+        if (d.dev) onlineSet.add(d.dev);
+        sendGlobal('hb', { sid: SESSION_ID, dev: DEVICE_ID });
+        updateOnlineCounts();
+      } else if (t === 'dm_ping' && d.toDev === DEVICE_ID) {
+        onIncomingDmPing(d);
+      }
     })
-    .subscribe(st => { if (st === 'SUBSCRIBED') { globalOk = true; trackGlobalPresence(); } });
+    .subscribe(st => {
+      if (st === 'SUBSCRIBED') {
+        globalOk = true;
+        trackGlobalPresence();
+        sendGlobal('who', { sid: SESSION_ID, dev: DEVICE_ID });
+        updateOnlineCounts();
+      } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') {
+        globalOk = false;
+        $('onlinePill').textContent = '⚠ Bağlantı zayıf';
+        $('onlinePill').className = 'text-[11px] font-semibold bg-errc text-err border border-err/30 rounded-full px-3 py-1';
+      }
+    });
+
+  clearInterval(hbIv);
+  hbIv = setInterval(() => {
+    if (globalOk) sendGlobal('hb', { sid: SESSION_ID, dev: DEVICE_ID });
+    updateOnlineCounts();
+  }, 3500);
 }
 function sendGlobal(t, d) { if (globalCh && globalOk) try { globalCh.send({ type: 'broadcast', event: 'g', payload: { t, d } }).catch(() => {}); } catch (e) {} }
 
+/* ================= KALICI DM & ARKADAŞLAR ================= */
 function getFriends() { try { return JSON.parse(localStorage.getItem(FR_KEY) || '[]'); } catch (e) { return []; } }
 function saveFriends(a) { try { localStorage.setItem(FR_KEY, JSON.stringify(a)); } catch (e) {} }
 function isFriend(dev) { return getFriends().some(f => f.device === dev); }
@@ -816,7 +948,7 @@ function onDmNet(t, d) {
   } else if (t === 'doodle') {
     const msg = { id: d.id, mine: false, doodle: true, data: d.data, ts: Date.now() };
     if (saveDmMsg(S.dmFriend.device, msg)) { playSfx('msg'); renderDmMsgs(); }
-  } else if (t === 'heart') { spawnHearts(6); playSfx('heart'); }
+  } else if (t === 'heart') { triggerScreenPulse(); spawnHearts(6); playSfx('heart'); }
   else if (t === 'typ') { $('dmStatus').textContent = 'yazıyor…'; clearTimeout(S.dmTypT); S.dmTypT = setTimeout(updateDmOnlineStatus, 2200); }
   else if (t === 'react') { applyDmReaction(d.id, d.emoji); }
 }
@@ -854,7 +986,7 @@ $('dmForm').addEventListener('submit', e => {
   sendGlobal('dm_ping', { toDev: S.dmFriend.device, fromDev: DEVICE_ID, fromName: S.name, fromAura: S.aura, msg: { id: msg.id, text, ts: msg.ts } });
 });
 $('dmInput').addEventListener('input', () => { if (Date.now() - S.dmLastTyp < 2000) return; S.dmLastTyp = Date.now(); sendDmNet('typ', {}); });
-$('dmHeart').onclick = () => { if (Date.now() - S.lastHeart < 600) return; S.lastHeart = Date.now(); sendDmNet('heart', {}); spawnHearts(6); playSfx('heart'); };
+$('dmHeart').onclick = () => { if (Date.now() - S.lastPulse < 600) return; S.lastPulse = Date.now(); sendDmNet('heart', {}); spawnHearts(6); playSfx('heart'); };
 
 function applyDmReaction(id, emoji) {
   if (!S.dmFriend || !REACTS.includes(emoji)) return;
@@ -872,46 +1004,51 @@ function renderDmMsgs() {
 }
 $('dmMsgs').addEventListener('click', e => handleMsgListClick(e, 'dm'));
 
-/* ================= EŞLEŞME LOBİSİ (GARANTİLİ HANDSHAKE) ================= */
+/* ================= BULLETPROOF EŞLEŞME (BROADCAST-FIRST + PRESENCE) ================= */
 const wantOk = (w, g) => w === 'any' || g === 'u' || w === g;
 const compatible = (a, b, relaxMode) => wantOk(a.want, b.gender) && wantOk(b.want, a.gender) && (relaxMode || a.mode === b.mode || a.mode === 'free' || b.mode === 'free');
 
 $('btnFind').onclick = () => {
   saveProfile();
-  if (S.name.length < 2) { toast('En az 2 harfli bir kart adı yaz'); return; }
+  if (S.name.length < 2) { toast('En az 2 harfli bir kod adı yaz'); return; }
   playSfx('pop'); startSearch();
 };
 
 function resetSearchUi() {
-  $('sTitle').textContent = 'Eşleşme aranıyor…'; $('sSub').textContent = 'Çevrimiçi kişilerle eşleştiriliyorsun';
+  $('sTitle').textContent = 'Eşleşme aranıyor…'; $('sSub').textContent = 'Uygun frekans taranıyor';
   $('sIcon').textContent = '🔥'; $('sBotBox').classList.add('hidden'); $('sCancel').classList.remove('hidden'); $('sCount').textContent = '';
 }
 function resetSession() {
   Bot.token++; clearTimeout(S.joinTimer); clearTimeout(S.frTimer); clearTimeout(S.typT);
+  clearInterval(S.seekIv); clearInterval(S.readyIv); clearInterval(S.wheelCdIv);
   stopRec(false);
   Object.assign(S, {
     opp: null, bot: false, room: null, msgs: [], phase: 'search', oppLeft: false, matched: false, roomReady: false,
-    ending: false, friendSent: false, pendingFriend: false, offerSentAt: {}, chatTok: S.chatTok + 1,
-    chem: 6, photoCount: 0, mediaCount: 0, wheelSpinning: false
+    ending: false, friendSent: false, pendingFriend: false, seekPeers: new Map(), offerSentAt: {}, chatTok: S.chatTok + 1,
+    chem: 8, photoCount: 0, mediaCount: 0, bombMode: false, wheelSpinning: false, wheelCooldownUntil: 0
   });
-  $('frBanner').classList.add('hidden'); $('modalWheel').classList.add('hidden'); $('msgs').innerHTML = '';
-  $('chatInput').disabled = false; $('chatInput').placeholder = 'Mesaj yaz…'; $('chatInput').value = '';
+  $('frBanner').classList.add('hidden'); $('modalWheel').classList.add('hidden'); $('modalCards').classList.add('hidden');
+  $('msgs').innerHTML = '';
+  $('chatInput').disabled = false; $('chatInput').placeholder = 'Fısılda…'; $('chatInput').value = '';
   $('chatStatus').textContent = '● bağlı';
-  updateChemUi(); syncFriendBtn();
+  syncBombBtn(); syncWheelBtn(); updateChemUi(); syncFriendBtn();
 }
+
 let lobbyOk = false;
 function leaveLobby() {
-  S.searching = false; clearTimeout(S.botTimer); clearInterval(S.syncIv);
+  S.searching = false; clearTimeout(S.botTimer); clearInterval(S.syncIv); clearInterval(S.seekIv);
   if (S.lobby && lobbyOk) { try { S.lobby.untrack(); } catch (e) {} }
 }
 function myLobbyProfile() {
   return { dev: DEVICE_ID, sid: SESSION_ID, name: S.name, aura: S.aura, gender: S.gender, want: S.want, mode: S.mode, ts: S.lobbyTs };
 }
-async function trackLobby() {
-  if (!S.searching || !lobbyOk || !S.lobby) return;
-  try { await S.lobby.track(myLobbyProfile()); } catch (e) {}
+function sendSeek() {
+  if (!S.searching || S.matched || !lobbyOk || !S.lobby) return;
+  try { S.lobby.send({ type: 'broadcast', event: 'l', payload: { t: 'seek', d: myLobbyProfile() } }).catch(() => {}); } catch (e) {}
+  try { S.lobby.track(myLobbyProfile()); } catch (e) {}
 }
 async function leaveRoom(notify) {
+  clearInterval(S.readyIv);
   const ch = S.channel; S.channel = null;
   if (ch) {
     try { if (notify && !S.bot) await ch.send({ type: 'broadcast', event: 'm', payload: { t: 'bye', d: {} } }); } catch (e) {}
@@ -920,81 +1057,78 @@ async function leaveRoom(notify) {
 }
 function startSearch() {
   leaveLobby(); resetSession(); resetSearchUi(); show('scr-search');
-  S.searching = true; S.trackedOnce = false; S.lobbyTs = Date.now();
+  S.searching = true; S.lobbyTs = Date.now();
   if (S.lobby && !lobbyOk) { try { sb.removeChannel(S.lobby); } catch (e) {} S.lobby = null; }
   if (!S.lobby) {
-    S.lobby = sb.channel('kulis3-lobby-v1', { config: { broadcast: { self: false }, presence: { key: SESSION_ID } } });
+    S.lobby = sb.channel('kulis-lobby-v4', { config: { broadcast: { self: false }, presence: { key: SESSION_ID } } });
     S.lobby
-      .on('presence', { event: 'sync' }, onLobbySync)
+      .on('presence', { event: 'sync' }, () => {
+        if (!S.lobby) return;
+        const st = S.lobby.presenceState();
+        for (const k in st) {
+          const m = st[k] && st[k][st[k].length - 1];
+          if (m && m.sid && m.sid !== SESSION_ID) S.seekPeers.set(m.sid, { ...m, seen: Date.now() });
+        }
+        tryMatch();
+      })
       .on('broadcast', { event: 'l' }, ({ payload }) => onLobbyBroadcast(payload.t, payload.d))
       .subscribe(st => {
-        if (st === 'SUBSCRIBED') { lobbyOk = true; trackLobby(); }
+        if (st === 'SUBSCRIBED') { lobbyOk = true; sendSeek(); }
         else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') {
           lobbyOk = false;
           if (S.searching && st !== 'CLOSED') { $('sSub').textContent = 'Bağlantı kurulamadı. AI ile deneyebilirsin.'; $('sBotBox').classList.remove('hidden'); }
         }
       });
-  } else if (lobbyOk) setTimeout(trackLobby, 150);
-  S.syncIv = setInterval(onLobbySync, 1400);
-  S.botTimer = setTimeout(() => { if (S.phase === 'search' && !S.matched) $('sBotBox').classList.remove('hidden'); }, 5500);
+  } else if (lobbyOk) {
+    setTimeout(sendSeek, 120);
+  }
+  S.seekIv = setInterval(sendSeek, 1200);
+  S.syncIv = setInterval(tryMatch, 900);
+  S.botTimer = setTimeout(() => { if (S.phase === 'search' && !S.matched) $('sBotBox').classList.remove('hidden'); }, 6000);
 }
 
 function sendLobby(t, d) {
   if (S.lobby && lobbyOk) { try { S.lobby.send({ type: 'broadcast', event: 'l', payload: { t, d } }).catch(() => {}); } catch (e) {} }
 }
 
-function onLobbySync() {
-  if (S.matched || !S.searching || !S.lobby) return;
-  const st = S.lobby.presenceState(), list = [];
-  for (const k in st) {
-    const arr = st[k];
-    const m = arr && arr[arr.length - 1];
-    if (m && m.sid && m.ts) list.push(m);
-  }
-  S.lobbyCount = list.length;
-  $('sCount').textContent = S.lobbyCount > 1 ? '• ' + S.lobbyCount + ' kişi sırada' : '';
+function tryMatch() {
+  if (S.matched || !S.searching) return;
+  const now = Date.now();
+  S.seekPeers.forEach((v, k) => { if (now - v.seen > 5500) S.seekPeers.delete(k); });
 
-  const meInLobby = list.some(m => m.sid === SESSION_ID);
-  if (!meInLobby) {
-    if (lobbyOk && !S.trackedOnce) { S.trackedOnce = true; trackLobby(); }
-    return;
-  }
+  const list = Array.from(S.seekPeers.values());
+  $('sCount').textContent = list.length ? '• ' + (list.length + 1) + ' kişi sırada' : '';
+  if (!list.length) return;
 
-  const waitedMs = Date.now() - S.lobbyTs;
-  const relaxMode = waitedMs > 2200; // 2.2 sn sonra farklı modda bekleyenlerle de eşleş
+  const me = myLobbyProfile();
+  const relaxMode = (now - S.lobbyTs) > 2000;
+  const candidates = list.filter(p => compatible(me, p, relaxMode));
+  if (!candidates.length) return;
 
-  list.sort((a, b) => (a.ts - b.ts) || (a.sid < b.sid ? -1 : 1));
-  const used = new Set();
-  let partner = null;
-  for (let i = 0; i < list.length; i++) {
-    if (used.has(list[i].sid)) continue;
-    for (let j = i + 1; j < list.length; j++) {
-      if (used.has(list[j].sid) || !compatible(list[i], list[j], relaxMode)) continue;
-      used.add(list[i].sid); used.add(list[j].sid);
-      if (list[i].sid === SESSION_ID) { partner = list[j]; break; }
-      if (list[j].sid === SESSION_ID) { partner = list[i]; break; }
-    }
-    if (partner) break;
-  }
-  if (!partner) return;
+  candidates.sort((a, b) => (a.ts - b.ts) || (a.sid < b.sid ? -1 : 1));
+  const partner = candidates[0];
 
-  // Sadece deterministik lider (sid küçük olan) teklif gönderir -> yarış durumu yok!
+  // Lider teklif gönderir; diğer taraf biraz gecikirse de 2.5sn sonra kendi seek'ini yeniler
   if (SESSION_ID < partner.sid) {
-    const now = Date.now();
-    if (now - (S.offerSentAt[partner.sid] || 0) < 2000) return;
+    if (now - (S.offerSentAt[partner.sid] || 0) < 900) return;
     S.offerSentAt[partner.sid] = now;
-    const roomId = 'k3r-' + [SESSION_ID, partner.sid].sort().join('-') + '-' + now.toString(36);
-    sendLobby('match_offer', { toSid: partner.sid, from: myLobbyProfile(), roomId });
+    const roomId = 'k4r-' + [SESSION_ID, partner.sid].sort().join('-') + '-' + now.toString(36);
+    sendLobby('match_offer', { toSid: partner.sid, from: me, roomId });
   }
 }
 
 function onLobbyBroadcast(t, d) {
-  if (!d || d.toSid !== SESSION_ID || !S.searching || S.matched) return;
-  if (t === 'match_offer') {
+  if (!d || !S.searching || S.matched) return;
+  if (t === 'seek' && d.sid && d.sid !== SESSION_ID) {
+    S.seekPeers.set(d.sid, { ...d, seen: Date.now() });
+    tryMatch();
+  } else if (t === 'match_offer' && d.toSid === SESSION_ID) {
     S.matched = true;
-    sendLobby('match_accept', { toSid: d.from.sid, from: myLobbyProfile(), roomId: d.roomId });
+    const me = myLobbyProfile();
+    sendLobby('match_accept', { toSid: d.from.sid, from: me, roomId: d.roomId });
+    setTimeout(() => sendLobby('match_accept', { toSid: d.from.sid, from: me, roomId: d.roomId }), 220);
     enterRoom(d.from, d.roomId);
-  } else if (t === 'match_accept') {
+  } else if (t === 'match_accept' && d.toSid === SESSION_ID) {
     S.matched = true;
     enterRoom(d.from, d.roomId);
   }
@@ -1013,11 +1147,15 @@ function enterRoom(p, roomId) {
   S.channel = ch;
   const markReady = () => {
     if (S.roomReady || S.ending) return;
-    S.roomReady = true; clearTimeout(S.joinTimer); openChat();
+    S.roomReady = true; clearInterval(S.readyIv); clearTimeout(S.joinTimer); openChat();
   };
   ch.on('broadcast', { event: 'm' }, ({ payload }) => {
-    if (payload.t === 'room_ready') markReady();
-    else onNet(payload.t, payload.d);
+    if (payload.t === 'room_ready') {
+      try { ch.send({ type: 'broadcast', event: 'm', payload: { t: 'room_ack', d: {} } }); } catch (e) {}
+      markReady();
+    } else if (payload.t === 'room_ack') {
+      markReady();
+    } else onNet(payload.t, payload.d);
   })
   .on('presence', { event: 'sync' }, () => {
     if (S.roomReady || !S.channel) return;
@@ -1027,7 +1165,10 @@ function enterRoom(p, roomId) {
   .subscribe(async st => {
     if (st === 'SUBSCRIBED') {
       try { await ch.track({ sid: SESSION_ID }); } catch (e) {}
-      try { await ch.send({ type: 'broadcast', event: 'm', payload: { t: 'room_ready', d: {} } }); } catch (e) {}
+      const pingReady = () => { if (!S.roomReady && S.channel === ch) try { ch.send({ type: 'broadcast', event: 'm', payload: { t: 'room_ready', d: {} } }); } catch (e) {} };
+      pingReady();
+      clearInterval(S.readyIv);
+      S.readyIv = setInterval(pingReady, 450);
     }
   });
   S.joinTimer = setTimeout(async () => { if (!S.roomReady) { await leaveRoom(false); startSearch(); } }, 10000);
@@ -1049,17 +1190,19 @@ function send(t, d) {
 function onNet(t, d) {
   d = d || {};
   switch (t) {
-    case 'chat': addMsg(false, String(d.text || '').slice(0, 300), d.id); break;
+    case 'chat': addMsg(false, String(d.text || '').slice(0, 300), d.id, d.burn); break;
+    case 'burn_ack': onRemoteBurnOpen(d.id); break;
     case 'photo': addPhotoMsg(false, d.id, d.data, d.cap); break;
     case 'photo_opened': markMatchPhotoOpened(d.id); break;
     case 'audio': addAudioMsg(false, d.id, d.data, d.disguise, d.dur); break;
     case 'doodle': addDoodleMsg(false, d.id, d.data); break;
     case 'wheel_spin': onRemoteWheelSpin(d); break;
+    case 'card': addCardMsg(String(d.q || ''), d.cat); break;
     case 'dil_drop': addDilemmaMsg(d.id, d.q, d.a, d.b); break;
     case 'dil_pick': onOppDilemmaPick(d.id, d.choice); break;
     case 'react': applyMatchReaction(d.id, d.emoji); break;
     case 'typ': onTyping(); break;
-    case 'heart': if (S.phase === 'chat') { spawnHearts(6); playSfx('heart'); boostChem(3); } break;
+    case 'pulse': if (S.phase === 'chat') { triggerScreenPulse(); spawnHearts(7); playSfx('heart'); boostChem(4); } break;
     case 'fr': onFriendReq(); break;
     case 'frr': onFriendReply(d); break;
     case 'bye': oppGone(); break;
@@ -1071,24 +1214,25 @@ const Bot = {
   token: 0, ct: null,
   recv(t, d) {
     const tk = this.token;
-    if (t === 'chat' || t === 'photo' || t === 'audio' || t === 'doodle' || t === 'wheel_spin') {
+    if (t === 'chat' || t === 'photo' || t === 'audio' || t === 'doodle' || t === 'wheel_spin' || t === 'card') {
       clearTimeout(this.ct); $('chatStatus').textContent = 'yazıyor…';
       if (t === 'photo') setTimeout(() => { if (S.bot && this.token === tk) onNet('photo_opened', { id: d.id }); }, 1600);
-      if (d && d.id && Math.random() < 0.35) setTimeout(() => { if (S.bot && this.token === tk) onNet('react', { id: d.id, emoji: pick(['🔥','❤️','👀']) }); }, 800);
+      if (d && d.id && Math.random() < 0.35) setTimeout(() => { if (S.bot && this.token === tk) onNet('react', { id: d.id, emoji: pick(['🔥','😈','💋']) }); }, 800);
       this.ct = setTimeout(() => {
         if (!S.bot || this.token !== tk || S.oppLeft) return;
         $('chatStatus').textContent = '● bağlı';
         const line = t === 'photo' ? 'Vay be, tek seferlik foto efsaneymiş 🔥 iyi ki kapanmadan gördüm!'
-          : t === 'audio' ? (d.disguise ? 'Ses gizleme çok ürkütücü ama havalı olmuş 🕶️😂' : 'Ses tonun bayağı iyiymiş 👀')
+          : t === 'audio' ? (d.disguise ? 'Ses gizleme çok gizemli ama tahrik edici olmuş 🕶️🔥' : 'Ses tonun bayağı çekiciymiş 👀')
           : t === 'doodle' ? 'Sanat eseri resmen 😂🎨'
-          : t === 'wheel_spin' ? 'Çark güzel görev attı, hadi yapalım 🎰'
-          : pick(AI_REPLIES);
+          : t === 'wheel_spin' ? 'Çark cesur bir görev attı, hadi yerine getir 🎰🔥'
+          : t === 'card' ? 'Sert soruymuş 👀 Ben dürüstçe cevaplıyorum: kesinlikle evet. Senin cevabın ne?'
+          : (d.burn ? 'Okudum ve kül olmadan hafızaya aldım 👀 Çok cesurdu!' : pick(AI_REPLIES));
         onNet('chat', { id: 'ai-' + Date.now(), text: line });
-      }, t === 'wheel_spin' ? 3800 : 1200 + Math.random() * 1400);
+      }, t === 'wheel_spin' ? 4200 : 1200 + Math.random() * 1400);
     } else if (t === 'dil_drop') {
       setTimeout(() => { if (S.bot && this.token === tk) onNet('dil_pick', { id: d.id, choice: Math.random() < 0.5 ? 'a' : 'b' }); }, 1200);
-    } else if (t === 'heart') {
-      setTimeout(() => { if (S.bot && this.token === tk && S.phase === 'chat') onNet('heart', {}); }, 700);
+    } else if (t === 'pulse') {
+      setTimeout(() => { if (S.bot && this.token === tk && S.phase === 'chat') onNet('pulse', {}); }, 700);
     }
   }
 };
@@ -1105,19 +1249,18 @@ function openChat() {
   syncFriendBtn(); updateChemUi();
 
   S.msgs = [];
-  addSys('Bağlandınız 🔥 📷 Tek foto, 🎙️ Ses gizleme, 🎰 Dönen Çark ve 🎨 Çizim hazır!');
-  if (!S.bot) send('room_ready', {});
+  addSys('Frekans bağlandı 🔥 📷 Tek foto, 💣 8sn yanan mesaj, 🎙️ Ses gizleme ve 🎰 +18 Çark hazır!');
   const tok = S.chatTok;
-  if (S.bot) setTimeout(() => { if (S.bot && S.chatTok === tok && !S.oppLeft) onNet('chat', { id: 'ai-hi', text: 'Selam ' + S.name + '! Çarkı çevirip başlamaya ne dersin? 🎰' }); }, 1000);
+  if (S.bot) setTimeout(() => { if (S.bot && S.chatTok === tok && !S.oppLeft) onNet('chat', { id: 'ai-hi', text: 'Selam ' + S.name + '… Çarkı çevirip ya da 🌶️ Kart çekip havayı ısıtmak ister misin? 🔥' }); }, 1000);
   setTimeout(() => $('chatInput').focus(), 100);
 }
 function boostChem(pts) { S.chem = Math.min(100, S.chem + pts); updateChemUi(); }
 function updateChemUi() {
-  const lbl = S.chem >= 85 ? `🌋 %${S.chem} Patlama` : S.chem >= 55 ? `🔥 %${S.chem} Alev` : S.chem >= 25 ? `✨ %${S.chem} Kıvılcım` : `❄️ %${S.chem}`;
+  const lbl = S.chem >= 85 ? `🌋 %${S.chem} Patlama` : S.chem >= 60 ? `🌶️ %${S.chem} Tutku` : S.chem >= 35 ? `🔥 %${S.chem} Alev` : `❄️ %${S.chem}`;
   $('chemLabel').textContent = lbl; $('chemBar').style.width = S.chem + '%';
 }
 
-/* ================= 🎰 ETKİLEŞİMLİ DÖNEN ÇARK ================= */
+/* ================= 🎰 ETKİLEŞİMLİ ÇARK (2 DK COOLDOWN + OTO-SOHBETE DÖNÜŞ) ================= */
 function buildWheelSvg() {
   const n = WHEEL_SEGMENTS.length, slice = 360 / n;
   const rad = d => (d - 90) * Math.PI / 180;
@@ -1128,29 +1271,60 @@ function buildWheelSvg() {
     const x2 = 100 + 96 * Math.cos(rad(end)), y2 = 100 + 96 * Math.sin(rad(end));
     const tx = 100 + 62 * Math.cos(rad(mid)), ty = 100 + 62 * Math.sin(rad(mid));
     html += `<path d="M100,100 L${x1.toFixed(1)},${y1.toFixed(1)} A96,96 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${WHEEL_SEGMENTS[i].col}" stroke="#08070D" stroke-width="2"/>`;
-    html += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#fff" font-size="8.2" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(${mid + 90}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${esc(WHEEL_SEGMENTS[i].short)}</text>`;
+    html += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#fff" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(${mid + 90}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${esc(WHEEL_SEGMENTS[i].short)}</text>`;
   }
   $('whSlices').innerHTML = html;
 }
 
+function getWheelLeftSec() { return Math.max(0, Math.ceil((S.wheelCooldownUntil - Date.now()) / 1000)); }
+function fmtMinSec(sec) { return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+
+function syncWheelBtn() {
+  const left = getWheelLeftSec();
+  const btn = $('btnWheel'), spinBtn = $('whSpin');
+  if (left > 0) {
+    const t = fmtMinSec(left);
+    btn.textContent = '⏳ ' + t;
+    spinBtn.disabled = true;
+    spinBtn.textContent = '⏳ ' + t + ' sonra tekrar çevirebilirsin';
+  } else {
+    btn.textContent = '🎰 Çark';
+    spinBtn.disabled = S.wheelSpinning;
+    spinBtn.textContent = 'Çarkı Çevir 🎰';
+  }
+}
+function startWheelCooldown() {
+  S.wheelCooldownUntil = Date.now() + 120000; // 2 dakika
+  syncWheelBtn();
+  clearInterval(S.wheelCdIv);
+  S.wheelCdIv = setInterval(() => {
+    syncWheelBtn();
+    if (getWheelLeftSec() <= 0) clearInterval(S.wheelCdIv);
+  }, 1000);
+}
+
 $('btnWheel').onclick = () => {
   if (S.oppLeft) { toast('Karşı taraf ayrıldı'); return; }
+  const left = getWheelLeftSec();
+  if (left > 0) { toast('Çarkı tekrar çevirmek için ' + fmtMinSec(left) + ' beklemelisin ⏳'); return; }
   $('whResult').classList.add('hidden');
-  $('whSpin').disabled = S.wheelSpinning;
-  $('whSub').textContent = 'Çevir! İkinizin de göreceği bir görev seçilsin.';
+  $('whSub').textContent = 'Çevir! Çıkan görev sohbete düşecek ve 2 dk bekleme süren başlayacak.';
+  syncWheelBtn();
   $('modalWheel').classList.remove('hidden');
 };
-$('whClose').onclick = () => $('modalWheel').classList.add('hidden');
+$('whClose').onclick = () => { if (!S.wheelSpinning) $('modalWheel').classList.add('hidden'); };
 
 function spinWheelAnim(idx, byName, remote) {
   if (S.wheelSpinning) return;
   S.wheelSpinning = true;
   $('whSpin').disabled = true;
   $('whResult').classList.add('hidden');
-  $('whSub').textContent = (remote ? byName + ' çarkı çevirdi! ' : '') + 'Dönüyor…';
+  $('whSub').textContent = (remote ? byName + ' çarkı çevirdi! ' : '') + 'Çark dönüyor…';
+
+  if (!remote) startWheelCooldown(); // Çeviren kişiye 2 dk kuralı!
 
   const n = WHEEL_SEGMENTS.length, slice = 360 / n;
-  const targetOffset = 360 - (idx * slice + slice / 2); // Üstteki oka (0°) denk gelsin
+  const targetOffset = 360 - (idx * slice + slice / 2);
   const baseMod = S.wheelRot % 360;
   const extra = (targetOffset - baseMod + 360) % 360;
   S.wheelRot += 360 * 5 + extra;
@@ -1160,29 +1334,34 @@ function spinWheelAnim(idx, byName, remote) {
   void svg.offsetWidth;
   svg.style.transform = `rotate(${S.wheelRot}deg)`;
 
-  // Tıkırtı sesleri
   let ticks = 0;
   const tickIv = setInterval(() => {
     ticks++;
-    if (ticks < 18) playSfx('tick');
-    else clearInterval(tickIv);
+    if (ticks < 18) playSfx('tick'); else clearInterval(tickIv);
   }, 170);
 
   setTimeout(() => {
     clearInterval(tickIv);
     S.wheelSpinning = false;
-    $('whSpin').disabled = false;
+    syncWheelBtn();
     const seg = WHEEL_SEGMENTS[idx];
     $('whResult').textContent = seg.task;
     $('whResult').classList.remove('hidden');
     playSfx('spark');
-    boostChem(9);
+    boostChem(10);
     addWheelMsg(seg.task, byName);
+
+    // 2.2 saniye sonra otomatik sohbete dön
+    setTimeout(() => {
+      if (!$('modalWheel').classList.contains('hidden')) {
+        $('modalWheel').classList.add('hidden');
+      }
+    }, 2200);
   }, 3450);
 }
 
 $('whSpin').onclick = () => {
-  if (S.wheelSpinning || S.oppLeft) return;
+  if (S.wheelSpinning || S.oppLeft || getWheelLeftSec() > 0) return;
   const idx = rnd(0, WHEEL_SEGMENTS.length - 1);
   spinWheelAnim(idx, S.name, false);
   send('wheel_spin', { idx, by: S.name });
@@ -1195,15 +1374,55 @@ function onRemoteWheelSpin(d) {
 }
 function addWheelMsg(task, by) { S.msgs.push({ wheel: true, task, by, ts: Date.now() }); renderMsgs(); }
 
-/* ================= 📸 TEK GÖSTERİMLİK FOTOĞRAF (INSTAGRAM MANTIĞI) ================= */
+/* ================= 🌶️ CESUR KARTLAR & 💣 YANAN MESAJ ================= */
+$('btnCards').onclick = () => { if (S.oppLeft) { toast('Karşı taraf ayrıldı'); return; } $('modalCards').classList.remove('hidden'); };
+$('cardsClose').onclick = () => $('modalCards').classList.add('hidden');
+$('modalCards').addEventListener('click', e => {
+  const b = e.target.closest('button[data-card]'); if (!b) return;
+  const cat = b.dataset.card, q = pick(SPICY_CARDS[cat]);
+  $('modalCards').classList.add('hidden'); playSfx('pop'); boostChem(8);
+  addCardMsg(q, cat); send('card', { q, cat });
+});
+function addCardMsg(q, cat) { if (!q) return; S.msgs.push({ card: true, cat, text: q, ts: Date.now() }); renderMsgs(); }
+
+function syncBombBtn() {
+  const b = $('btnBomb'), inp = $('chatInput');
+  b.classList.toggle('bg-gold/25', S.bombMode);
+  b.classList.toggle('border-gold/70', S.bombMode);
+  inp.classList.toggle('burn-glow', S.bombMode);
+  inp.placeholder = S.bombMode ? '💣 8 sn sonra kül olacak…' : 'Fısılda…';
+}
+$('btnBomb').onclick = () => {
+  S.bombMode = !S.bombMode; syncBombBtn(); playSfx('pop');
+  if (S.bombMode) toast('💣 Yanan mesaj aktif (okunduktan 8 sn sonra silinir)');
+};
+function startBurnCountdown(msgId, fromSender) {
+  const m = S.msgs.find(x => x.id === msgId);
+  if (!m || m.burned || m.burning) return;
+  m.burning = true; m.opened = true; S.photoCount++;
+  playSfx('burn'); renderMsgs();
+  if (!fromSender) send('burn_ack', { id: msgId });
+  let left = 8;
+  const iv = setInterval(() => {
+    left--;
+    const cd = document.getElementById('bcd-' + msgId);
+    if (cd) cd.textContent = left + 's';
+    if (left <= 0) { clearInterval(iv); m.burned = true; m.burning = false; m.text = ''; renderMsgs(); }
+  }, 1000);
+}
+function onRemoteBurnOpen(id) {
+  const m = S.msgs.find(x => x.id === id);
+  if (m && m.burn && !m.burning && !m.burned) startBurnCountdown(id, true);
+}
+
+/* ================= 📸 TEK GÖSTERİMLİK FOTOĞRAF ================= */
 let photoTargetMode = 'match', pendingPhotoData = null, viewingPhotoMsg = null, viewingPhotoMode = null;
 
 $('btnPhoto').onclick = () => { if (S.oppLeft) { toast('Karşı taraf ayrıldı'); return; } photoTargetMode = 'match'; $('photoInput').click(); };
 $('dmPhoto').onclick = () => { photoTargetMode = 'dm'; $('photoInput').click(); };
 
 $('photoInput').addEventListener('change', e => {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = '';
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
   if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
@@ -1215,12 +1434,10 @@ $('photoInput').addEventListener('change', e => {
         if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
         else { w = Math.round(w * maxDim / h); h = maxDim; }
       }
-      const cv = document.createElement('canvas');
-      cv.width = w; cv.height = h;
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       cv.getContext('2d').drawImage(img, 0, 0, w, h);
       pendingPhotoData = cv.toDataURL('image/jpeg', 0.62);
-      $('ppImg').src = pendingPhotoData;
-      $('ppCap').value = '';
+      $('ppImg').src = pendingPhotoData; $('ppCap').value = '';
       $('modalPhotoPreview').classList.remove('hidden');
     };
     img.src = ev.target.result;
@@ -1232,19 +1449,15 @@ $('ppClose').onclick = () => { pendingPhotoData = null; $('modalPhotoPreview').c
 $('ppSend').onclick = () => {
   if (!pendingPhotoData) return;
   const data = pendingPhotoData, cap = $('ppCap').value.trim().slice(0, 60);
-  pendingPhotoData = null;
-  $('modalPhotoPreview').classList.add('hidden');
+  pendingPhotoData = null; $('modalPhotoPreview').classList.add('hidden');
   playSfx('shutter');
   const id = SESSION_ID + '-ph-' + Date.now();
   if (photoTargetMode === 'match') {
     S.photoCount++; boostChem(14);
-    addPhotoMsg(true, id, data, cap);
-    send('photo', { id, data, cap });
+    addPhotoMsg(true, id, data, cap); send('photo', { id, data, cap });
   } else if (photoTargetMode === 'dm' && S.dmFriend) {
-    const msg = { id, mine: true, photo: true, data: null, cap, opened: false, ts: Date.now() };
-    saveDmMsg(S.dmFriend.device, msg);
-    sendDmNet('photo', { id, data, cap });
-    renderDmMsgs();
+    saveDmMsg(S.dmFriend.device, { id, mine: true, photo: true, data: null, cap, opened: false, ts: Date.now() });
+    sendDmNet('photo', { id, data, cap }); renderDmMsgs();
   }
 };
 
@@ -1254,17 +1467,14 @@ function addPhotoMsg(mine, id, data, cap) {
   renderMsgs();
 }
 function markMatchPhotoOpened(id) {
-  const m = S.msgs.find(x => x.id === id);
-  if (!m) return;
-  m.opened = true; m.data = null;
-  renderMsgs();
+  const m = S.msgs.find(x => x.id === id); if (!m) return;
+  m.opened = true; m.data = null; renderMsgs();
 }
 function openSinglePhoto(id, mode) {
   let m;
   if (mode === 'match') m = S.msgs.find(x => x.id === id);
   else if (mode === 'dm' && S.dmFriend) m = getDmMsgs(S.dmFriend.device).find(x => x.id === id);
   if (!m || m.mine || m.opened || !m.data) return;
-
   viewingPhotoMsg = m; viewingPhotoMode = mode;
   $('pvImg').src = m.data;
   if (m.cap) { $('pvCap').textContent = m.cap; $('pvCap').classList.remove('hidden'); }
@@ -1277,8 +1487,7 @@ function closeSinglePhoto() {
   const id = viewingPhotoMsg.id, mode = viewingPhotoMode;
   viewingPhotoMsg.opened = true; viewingPhotoMsg.data = null;
   viewingPhotoMsg = null; viewingPhotoMode = null;
-  $('pvImg').src = '';
-  $('modalPhotoView').classList.add('hidden');
+  $('pvImg').src = ''; $('modalPhotoView').classList.add('hidden');
   if (mode === 'match') { send('photo_opened', { id }); renderMsgs(); }
   else if (mode === 'dm') { markDmPhotoOpened(id); sendDmNet('photo_opened', { id }); }
   toast('💣 Fotoğraf silindi, bir daha açılamaz');
@@ -1288,7 +1497,6 @@ $('pvDone').onclick = closeSinglePhoto;
 
 /* ================= 🎙️ SESLİ MESAJ + SES GİZLEME ================= */
 let mediaRec = null, recChunks = [], recTimerIv = null, recSec = 0, recTarget = 'match', recStream = null;
-
 async function startRec(target) {
   if (target === 'match' && S.oppLeft) { toast('Karşı taraf ayrıldı'); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('Tarayıcı ses kaydını desteklemiyor'); return; }
@@ -1303,8 +1511,7 @@ async function startRec(target) {
     bar.classList.remove('hidden'); tm.textContent = '0:00';
     clearInterval(recTimerIv);
     recTimerIv = setInterval(() => {
-      recSec++;
-      tm.textContent = '0:' + String(recSec).padStart(2, '0');
+      recSec++; tm.textContent = '0:' + String(recSec).padStart(2, '0');
       if (recSec >= 12) stopRec(true);
     }, 1000);
     playSfx('pop');
@@ -1327,12 +1534,10 @@ function stopRec(sendIt) {
       playSfx('pop');
       if (recTarget === 'match') {
         S.mediaCount++; boostChem(12);
-        addAudioMsg(true, id, data, disguise, dur);
-        send('audio', { id, data, disguise, dur });
+        addAudioMsg(true, id, data, disguise, dur); send('audio', { id, data, disguise, dur });
       } else if (recTarget === 'dm' && S.dmFriend) {
         const msg = { id, mine: true, audio: true, data, disguise, dur, ts: Date.now() };
-        saveDmMsg(S.dmFriend.device, msg); renderDmMsgs();
-        sendDmNet('audio', { id, data, disguise, dur });
+        saveDmMsg(S.dmFriend.device, msg); renderDmMsgs(); sendDmNet('audio', { id, data, disguise, dur });
       }
     };
     fr.readAsDataURL(blob);
@@ -1359,17 +1564,14 @@ function playVoice(id, mode, btn) {
   if (!m || !m.data) return;
   if (activeAudio) { activeAudio.pause(); activeAudio = null; }
   const au = new Audio(m.data);
-  if (m.disguise) {
-    au.preservesPitch = false; au.mozPreservesPitch = false; au.webkitPreservesPitch = false;
-    au.playbackRate = 0.76;
-  }
+  if (m.disguise) { au.preservesPitch = false; au.mozPreservesPitch = false; au.webkitPreservesPitch = false; au.playbackRate = 0.76; }
   activeAudio = au; btn.textContent = '🔊 Çalıyor…';
   au.onended = () => { btn.textContent = (m.disguise ? '🕶️ Dinle (' : '▶️ Dinle (') + m.dur + ')'; activeAudio = null; };
   au.play().catch(() => toast('Ses oynatılamadı'));
 }
 
-/* ================= 🎨 ANLIK KARALAMA (DOODLE) ================= */
-let ddTarget = 'match', ddDrawing = false, ddColor = '#FF3864', ddHasInk = false;
+/* ================= 🎨 ANLIK KARALAMA ================= */
+let ddTarget = 'match', ddDrawing = false, ddColor = '#FF2E63', ddHasInk = false;
 const ddCv = $('ddCanvas'), ddCtx = ddCv.getContext('2d');
 function resetDoodleCanvas() { ddCtx.fillStyle = '#0D0B14'; ddCtx.fillRect(0, 0, ddCv.width, ddCv.height); ddHasInk = false; }
 function openDoodle(target) {
@@ -1382,19 +1584,11 @@ $('ddClose').onclick = () => $('modalDoodle').classList.add('hidden');
 $('ddClear').onclick = resetDoodleCanvas;
 $('ddColors').addEventListener('click', e => {
   const b = e.target.closest('button[data-col]'); if (!b) return;
-  ddColor = b.dataset.col;
-  $('ddColors').querySelectorAll('button').forEach(x => x.classList.toggle('border-2', x === b));
+  ddColor = b.dataset.col; $('ddColors').querySelectorAll('button').forEach(x => x.classList.toggle('border-2', x === b));
 });
-function ddPos(e) {
-  const r = ddCv.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e;
-  return { x: (pt.clientX - r.left) * (ddCv.width / r.width), y: (pt.clientY - r.top) * (ddCv.height / r.height) };
-}
+function ddPos(e) { const r = ddCv.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; return { x: (pt.clientX - r.left) * (ddCv.width / r.width), y: (pt.clientY - r.top) * (ddCv.height / r.height) }; }
 function ddStart(e) { e.preventDefault(); ddDrawing = true; ddHasInk = true; const p = ddPos(e); ddCtx.beginPath(); ddCtx.moveTo(p.x, p.y); }
-function ddMove(e) {
-  if (!ddDrawing) return; e.preventDefault();
-  const p = ddPos(e); ddCtx.strokeStyle = ddColor; ddCtx.lineWidth = 5; ddCtx.lineCap = 'round'; ddCtx.lineJoin = 'round';
-  ddCtx.lineTo(p.x, p.y); ddCtx.stroke();
-}
+function ddMove(e) { if (!ddDrawing) return; e.preventDefault(); const p = ddPos(e); ddCtx.strokeStyle = ddColor; ddCtx.lineWidth = 5; ddCtx.lineCap = 'round'; ddCtx.lineJoin = 'round'; ddCtx.lineTo(p.x, p.y); ddCtx.stroke(); }
 function ddEnd() { ddDrawing = false; }
 ddCv.addEventListener('mousedown', ddStart); ddCv.addEventListener('mousemove', ddMove); window.addEventListener('mouseup', ddEnd);
 ddCv.addEventListener('touchstart', ddStart, { passive: false }); ddCv.addEventListener('touchmove', ddMove, { passive: false }); window.addEventListener('touchend', ddEnd);
@@ -1403,33 +1597,20 @@ $('ddSend').onclick = () => {
   if (!ddHasInk) { toast('Önce bir şeyler çiz 🎨'); return; }
   const data = ddCv.toDataURL('image/jpeg', 0.72), id = SESSION_ID + '-dd-' + Date.now();
   $('modalDoodle').classList.add('hidden'); playSfx('pop');
-  if (ddTarget === 'match') {
-    S.mediaCount++; boostChem(10);
-    addDoodleMsg(true, id, data); send('doodle', { id, data });
-  } else if (ddTarget === 'dm' && S.dmFriend) {
-    const msg = { id, mine: true, doodle: true, data, ts: Date.now() };
-    saveDmMsg(S.dmFriend.device, msg); renderDmMsgs();
-    sendDmNet('doodle', { id, data });
-  }
+  if (ddTarget === 'match') { S.mediaCount++; boostChem(10); addDoodleMsg(true, id, data); send('doodle', { id, data }); }
+  else if (ddTarget === 'dm' && S.dmFriend) { saveDmMsg(S.dmFriend.device, { id, mine: true, doodle: true, data, ts: Date.now() }); renderDmMsgs(); sendDmNet('doodle', { id, data }); }
 };
-function addDoodleMsg(mine, id, data) {
-  S.msgs.push({ id, mine, doodle: true, data, ts: Date.now() });
-  if (!mine) { S.mediaCount++; playSfx('msg'); boostChem(10); }
-  renderMsgs();
-}
+function addDoodleMsg(mine, id, data) { S.msgs.push({ id, mine, doodle: true, data, ts: Date.now() }); if (!mine) { S.mediaCount++; playSfx('msg'); boostChem(10); } renderMsgs(); }
 
 /* ================= ⚖️ İKİLEM ================= */
 $('btnDilemma').onclick = () => {
   if (S.oppLeft) { toast('Karşı taraf ayrıldı'); return; }
   const d = pick(DILEMMAS), id = 'dil-' + Date.now();
-  playSfx('pop'); boostChem(6);
-  addDilemmaMsg(id, d.q, d.a, d.b);
-  send('dil_drop', { id, q: d.q, a: d.a, b: d.b });
+  playSfx('pop'); boostChem(6); addDilemmaMsg(id, d.q, d.a, d.b); send('dil_drop', { id, q: d.q, a: d.a, b: d.b });
 };
 function addDilemmaMsg(id, q, a, b) {
   if (S.msgs.some(m => m.id === id)) return;
-  S.msgs.push({ id, dilemma: true, q, a, b, myPick: null, oppPick: null, ts: Date.now() });
-  renderMsgs();
+  S.msgs.push({ id, dilemma: true, q, a, b, myPick: null, oppPick: null, ts: Date.now() }); renderMsgs();
 }
 function pickDilemma(id, choice) {
   const m = S.msgs.find(x => x.id === id); if (!m || m.myPick) return;
@@ -1440,11 +1621,11 @@ function onOppDilemmaPick(id, choice) {
   m.oppPick = choice; if (m.myPick) { playSfx('spark'); boostChem(8); } renderMsgs();
 }
 
-/* ================= MESAJ RENDER & TEPKİ ================= */
-function addMsg(mine, text, id) {
+/* ================= MESAJ RENDER & TEPKİ & NABIZ ================= */
+function addMsg(mine, text, id, burn) {
   if (!text) return;
   const msgId = id || (SESSION_ID + '-' + Date.now() + '-' + rnd(10, 99));
-  S.msgs.push({ id: msgId, mine, text, ts: Date.now() });
+  S.msgs.push({ id: msgId, mine, text, burn: !!burn, opened: mine, burning: false, burned: false, ts: Date.now() });
   if (!mine) { $('chatStatus').textContent = '● bağlı'; playSfx('msg'); }
   boostChem(4); renderMsgs(); return msgId;
 }
@@ -1460,10 +1641,19 @@ function renderBubbleHtml(m, mode) {
     </div>`;
   }
 
+  if (m.card) {
+    const style = m.cat === 'spicy' ? 'bg-pric border-pri/45 text-pri' : m.cat === 'bold' ? 'bg-vioc border-vio/40 text-vio' : 'bg-secc border-sec/35 text-sec';
+    const label = m.cat === 'spicy' ? '🌶️ +18 Tutku Kartı' : m.cat === 'bold' ? '🔥 Cesur Kart' : '🥂 Flört Kartı';
+    return `<div class="mx-1 rounded-2xl px-4 py-3 text-center pop border ${style}">
+      <div class="text-[10px] font-bold uppercase tracking-wider">${label}</div>
+      <div class="font-medium mt-1 leading-snug text-ink text-sm">${esc(m.text)}</div>
+    </div>`;
+  }
+
   if (m.dilemma) {
     const done = m.myPick && m.oppPick, same = done && m.myPick === m.oppPick;
     return `<div class="mx-1 rounded-2xl p-3.5 pop bg-surf2 border border-gold/30">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-gold text-center">⚖️ İkilem • ${esc(m.q)}</div>
+      <div class="text-[10px] font-bold uppercase tracking-wider text-gold text-center">⚖️ +18 İkilem • ${esc(m.q)}</div>
       <div class="grid grid-cols-1 gap-2 mt-2.5">
         ${['a', 'b'].map(k => {
           const txt = k === 'a' ? m.a : m.b;
@@ -1474,38 +1664,30 @@ function renderBubbleHtml(m, mode) {
         }).join('')}
       </div>
       <div class="text-[11px] text-center mt-2 ${done ? (same ? 'text-sec font-semibold' : 'text-pri font-semibold') : 'text-mute'}">
-        ${done ? (same ? '✨ Aynı şeyi seçtiniz!' : '⚡ Farklı taraflardasınız!') : m.myPick ? 'Karşı tarafın seçimi bekleniyor…' : 'Seçimini yap, ikiniz seçince açılır'}
+        ${done ? (same ? '🔥 Aynı tutkudasınız!' : '⚡ Zıt arzular!') : m.myPick ? 'Karşı tarafın seçimi bekleniyor…' : 'Seçimini yap, ikiniz seçince açılır'}
       </div>
     </div>`;
   }
 
+  if (m.burn) {
+    if (m.burned) return `<div class="flex ${m.mine ? 'justify-end' : 'justify-start'}"><div class="px-3.5 py-2 rounded-2xl bg-surf2/60 border border-dashed border-white/15 text-xs text-mute italic">💨 Mesaj yanıp kül oldu</div></div>`;
+    if (!m.mine && !m.opened) return `<div class="flex justify-start"><button type="button" data-burn-open="${esc(m.id)}" class="px-4 py-3 rounded-3xl rounded-bl-md bg-gradient-to-r from-gold/20 to-pri/20 border border-gold/50 text-xs font-bold text-gold cursor-pointer active:scale-95 transition">🔒 Yanan Mesaj — Okumak için dokun (8 sn)</button></div>`;
+    return `<div class="flex flex-col ${m.mine ? 'items-end' : 'items-start'}"><div class="max-w-[82%] px-4 py-2.5 text-[14.5px] leading-snug break-words rounded-3xl border border-gold/60 bg-gold/15 text-ink"><div class="flex items-center justify-between gap-3 text-[10px] font-bold text-gold uppercase mb-1"><span>💣 Yanan Not</span><span id="bcd-${esc(m.id)}">${m.burning ? 'yanıyor…' : 'okununca yanar'}</span></div><div>${esc(m.text)}</div></div></div>`;
+  }
+
   if (m.photo) {
-    if (m.mine) {
-      return `<div class="flex justify-end"><div class="px-3.5 py-2.5 rounded-2xl rounded-br-md border ${m.opened ? 'bg-surf2 border-white/10 text-mute' : 'bg-pric border-pri/40 text-pri'} text-xs font-semibold flex items-center gap-1.5">
-        <span>${m.opened ? '👁️ Açıldı' : '💣 Tek gösterimlik foto gönderildi'}</span>
-      </div></div>`;
-    }
-    if (m.opened) {
-      return `<div class="flex justify-start"><div class="px-3.5 py-2 rounded-2xl rounded-bl-md bg-surf2/60 border border-dashed border-white/15 text-xs text-mute italic">💣 Fotoğraf açıldı ve imha edildi</div></div>`;
-    }
-    return `<div class="flex justify-start"><button type="button" data-ph-open="${esc(m.id)}" data-ph-mode="${mode}" class="px-4 py-3 rounded-2xl rounded-bl-md bg-gradient-to-r from-pri/25 to-gold/20 border border-pri/50 text-xs font-bold text-white cursor-pointer active:scale-95 transition flex items-center gap-2 shadow-glow">
-      <span>📸 Tek Gösterimlik Foto</span><span class="text-gold">Aç →</span>
-    </button></div>`;
+    if (m.mine) return `<div class="flex justify-end"><div class="px-3.5 py-2.5 rounded-2xl rounded-br-md border ${m.opened ? 'bg-surf2 border-white/10 text-mute' : 'bg-pric border-pri/40 text-pri'} text-xs font-semibold"><span>${m.opened ? '👁️ Açıldı' : '💣 Tek gösterimlik foto gönderildi'}</span></div></div>`;
+    if (m.opened) return `<div class="flex justify-start"><div class="px-3.5 py-2 rounded-2xl rounded-bl-md bg-surf2/60 border border-dashed border-white/15 text-xs text-mute italic">💣 Fotoğraf açıldı ve imha edildi</div></div>`;
+    return `<div class="flex justify-start"><button type="button" data-ph-open="${esc(m.id)}" data-ph-mode="${mode}" class="px-4 py-3 rounded-2xl rounded-bl-md bg-gradient-to-r from-pri/25 to-gold/20 border border-pri/50 text-xs font-bold text-white cursor-pointer active:scale-95 transition flex items-center gap-2 shadow-glow"><span>📸 Tek Gösterimlik Foto</span><span class="text-gold">Aç →</span></button></div>`;
   }
 
   if (m.audio) {
     const label = (m.disguise ? '🕶️ Dinle (' : '▶️ Dinle (') + esc(m.dur) + ')';
-    return `<div class="flex ${m.mine ? 'justify-end' : 'justify-start'}">
-      <button type="button" data-au-play="${esc(m.id)}" data-au-mode="${mode}" class="px-4 py-2.5 rounded-2xl text-xs font-semibold border cursor-pointer active:scale-95 transition ${m.mine ? 'bg-vioc border-vio/50 text-white rounded-br-md' : 'bg-surf2 border-white/15 text-ink rounded-bl-md'}">${label}</button>
-    </div>`;
+    return `<div class="flex ${m.mine ? 'justify-end' : 'justify-start'}"><button type="button" data-au-play="${esc(m.id)}" data-au-mode="${mode}" class="px-4 py-2.5 rounded-2xl text-xs font-semibold border cursor-pointer active:scale-95 transition ${m.mine ? 'bg-vioc border-vio/50 text-white rounded-br-md' : 'bg-surf2 border-white/15 text-ink rounded-bl-md'}">${label}</button></div>`;
   }
 
   if (m.doodle) {
-    return `<div class="flex ${m.mine ? 'justify-end' : 'justify-start'}">
-      <div class="p-1.5 rounded-2xl border ${m.mine ? 'border-pri/40 bg-pric' : 'border-white/10 bg-surf2'}">
-        <img src="${esc(m.data)}" class="w-44 h-44 rounded-xl object-cover" alt="çizim">
-      </div>
-    </div>`;
+    return `<div class="flex ${m.mine ? 'justify-end' : 'justify-start'}"><div class="p-1.5 rounded-2xl border ${m.mine ? 'border-pri/40 bg-pric' : 'border-white/10 bg-surf2'}"><img src="${esc(m.data)}" class="w-44 h-44 rounded-xl object-cover" alt="çizim"></div></div>`;
   }
 
   const attr = mode === 'dm' ? 'data-r-dm' : 'data-r-m';
@@ -1527,6 +1709,8 @@ function applyMatchReaction(id, emoji) {
   m.react = m.react === emoji ? '' : emoji; renderMsgs();
 }
 function handleMsgListClick(e, mode) {
+  const bo = e.target.closest('[data-burn-open]');
+  if (bo) { startBurnCountdown(bo.dataset.burnOpen, false); return; }
   const po = e.target.closest('[data-ph-open]');
   if (po) { openSinglePhoto(po.dataset.phOpen, po.dataset.phMode); return; }
   const au = e.target.closest('[data-au-play]');
@@ -1548,21 +1732,35 @@ $('msgs').addEventListener('click', e => handleMsgListClick(e, 'match'));
 $('chatForm').addEventListener('submit', e => {
   e.preventDefault();
   const t = $('chatInput').value.trim(); if (!t || S.oppLeft) return;
-  $('chatInput').value = ''; playSfx('pop');
-  const id = addMsg(true, t); send('chat', { id, text: t });
+  $('chatInput').value = '';
+  const burn = S.bombMode;
+  if (S.bombMode) { S.bombMode = false; syncBombBtn(); }
+  playSfx(burn ? 'burn' : 'pop');
+  const id = addMsg(true, t, null, burn); send('chat', { id, text: t, burn });
 });
 $('chatInput').addEventListener('input', () => { if (S.oppLeft || Date.now() - S.lastTyp < 2000) return; S.lastTyp = Date.now(); send('typ', {}); });
 function onTyping() { if (S.phase !== 'chat' || S.oppLeft) return; $('chatStatus').textContent = 'yazıyor…'; clearTimeout(S.typT); S.typT = setTimeout(() => { if (!S.oppLeft) $('chatStatus').textContent = '● bağlı'; }, 2400); }
+
+function triggerScreenPulse() {
+  const el = $('app');
+  el.classList.remove('pulse-flash'); void el.offsetWidth; el.classList.add('pulse-flash');
+  if (navigator.vibrate) try { navigator.vibrate([70, 40, 120]); } catch (e) {}
+}
 function spawnHearts(n) {
   for (let i = 0; i < n; i++) setTimeout(() => {
-    const h = document.createElement('div'); h.className = 'fheart'; h.textContent = pick(['❤️', '🔥', '🖤', '⚡', '✨']);
+    const h = document.createElement('div'); h.className = 'fheart'; h.textContent = pick(['💋', '🔥', '❤️', '😈', '⚡']);
     h.style.left = rnd(12, 82) + '%'; h.style.fontSize = rnd(22, 36) + 'px';
     $('app').appendChild(h); setTimeout(() => h.remove(), 2300);
   }, i * 110);
 }
-$('btnHeart').onclick = () => { if (S.oppLeft) return; if (Date.now() - S.lastHeart < 600) return; S.lastHeart = Date.now(); send('heart', {}); spawnHearts(6); playSfx('heart'); boostChem(3); };
+$('btnPulse').onclick = () => {
+  if (S.oppLeft) return;
+  if (Date.now() - S.lastPulse < 650) return;
+  S.lastPulse = Date.now();
+  send('pulse', {}); spawnHearts(7); playSfx('heart'); boostChem(4);
+};
 
-/* --- 📸 GECE FİŞİ / X PAYLAŞIMI --- */
+/* --- 📸 GECE FİŞİ --- */
 $('btnReceipt').onclick = () => {
   const mObj = MODES.find(x => x.id === S.mode) || MODES[0];
   const now = new Date();
@@ -1571,12 +1769,12 @@ $('btnReceipt').onclick = () => {
   $('rcChem').textContent = '%' + S.chem;
   $('rcPhotos').textContent = S.photoCount + ' adet (imha edildi)';
   $('rcMedia').textContent = S.mediaCount + ' adet';
-  $('rcQuote').textContent = S.chem >= 75 ? '“Frekans tuttu, gece uzun.”' : S.photoCount > 0 ? '“Bazı kareler tek seferliktir.”' : '“İz bırakmadan, anlık.”';
+  $('rcQuote').textContent = S.chem >= 75 ? '“Ateş yükseldi, iz kalmadı.”' : S.photoCount > 0 ? '“Bazı kareler tek seferliktir.”' : '“Karanlıkta anonim dokunuş.”';
   $('modalReceipt').classList.remove('hidden'); playSfx('pop');
 };
 $('rcClose').onclick = () => $('modalReceipt').classList.add('hidden');
 $('rcShareX').onclick = () => {
-  const txt = `kulis.'te kimya %${S.chem} oldu 🔥\n📸 ${S.photoCount} tek gösterimlik foto\n🎙️🎨 ${S.mediaCount} ses & karalama\n\nHesapsız, iz bırakmaz:`;
+  const txt = `kulis.'te kimya %${S.chem} oldu 🔥\n📸💣 ${S.photoCount} tek seferlik foto & yanan not\n🎙️🎨 ${S.mediaCount} fısıltı & çizim\n\n18+, hesapsız, iz bırakmaz:`;
   window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(location.href.split('#')[0]), '_blank');
 };
 
@@ -1619,7 +1817,7 @@ function onFriendReply(d) {
 function oppGone() {
   if (S.oppLeft || S.ending) return;
   S.oppLeft = true; Bot.token++; stopRec(false);
-  $('frBanner').classList.add('hidden'); $('modalWheel').classList.add('hidden');
+  $('frBanner').classList.add('hidden'); $('modalWheel').classList.add('hidden'); $('modalCards').classList.add('hidden');
   S.pendingFriend = false; S.friendSent = false;
   $('chatStatus').textContent = 'ayrıldı'; $('chatInput').disabled = true; $('chatInput').placeholder = 'Karşı taraf ayrıldı';
   addSys('Karşı taraf frekanstan çıktı. "🔄 Geç" ile devam edebilirsin.');
@@ -1647,7 +1845,7 @@ $('btnReport').onclick = () => {
 $('repNo').onclick = () => $('modalReport').classList.add('hidden');
 $('repYes').onclick = async () => {
   if (!repReason) { toast('Lütfen bir sebep seç'); return; }
-  const messages = S.msgs.filter(m => !m.sys && !m.wheel && !m.dilemma).slice(-30).map(m => ({ who: m.mine ? 'reporter' : 'reported', text: m.photo ? '[Tek Foto]' : m.audio ? '[Sesli Not]' : m.doodle ? '[Çizim]' : m.text, ts: m.ts }));
+  const messages = S.msgs.filter(m => !m.sys && !m.wheel && !m.dilemma && !m.burned).slice(-30).map(m => ({ who: m.mine ? 'reporter' : 'reported', text: m.photo ? '[Tek Foto]' : m.audio ? '[Sesli Not]' : m.doodle ? '[Çizim]' : m.text, ts: m.ts }));
   $('repYes').disabled = true;
   try {
     const { error } = await sb.from('reports').insert({ reported_device_id: S.opp.device, reported_name: S.opp.name, reporter_device_id: DEVICE_ID, reason: repReason, messages });
@@ -1727,23 +1925,23 @@ $('admPanel').addEventListener('click', async e => {
   loadAdmin();
 });
 
-/* ================= ANINDA BAŞLAT (0ms BEKLEME) ================= */
+/* ================= ANINDA BAŞLAT ================= */
 function boot() {
   syncSoundBtn();
   buildWheelSvg();
   if (isAdminRoute()) { showAdmin(); return; }
 
-  // Arayüzü anında çiz (bekleme yok)
   initProfile();
   setTab('play');
   renderFriends();
   show('scr-home');
+  initGate();
   startPresence();
 
-  // Ban kontrolünü arka planda çalıştır
   checkBan().then(banned => {
     if (banned) {
       leaveLobby(); leaveRoom(false);
+      $('modalGate').classList.add('hidden');
       $('banDev').textContent = DEVICE_ID;
       show('scr-ban');
     }
@@ -1755,3 +1953,4 @@ boot();
 </script>
 </body>
 </html>
+```
